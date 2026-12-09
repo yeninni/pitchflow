@@ -1,4 +1,4 @@
-# BEARS DATA LAB
+# PITCHFLOW
 
 > Baseball Tracking Data Engineering System  
 > 프로야구 선수·경기 트래킹 데이터 통합 및 전력분석 지원 플랫폼
@@ -199,7 +199,7 @@ erDiagram
 ## 11. GitHub 디렉터리 구조
 
 ```text
-bears-data-lab/
+pitchflow/
 ├── README.md
 ├── PROJECT_SPEC.md
 ├── .gitignore

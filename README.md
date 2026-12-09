@@ -1,7 +1,7 @@
-# BEARS DATA LAB
+# PITCHFLOW
 
-> Baseball Tracking Data Engineering System
-> 프로야구 선수·경기 트래킹 데이터 통합 및 전력분석 지원 플랫폼
+> Baseball Pitch Tracking Data Pipeline
+> 프로야구 투구 트래킹 데이터 수집·정제·적재 및 전력분석 지원 플랫폼
 
 공개 MLB Statcast 데이터를 수집·정제·표준화해 관계형 DB에 적재하고, 분석 API와 데이터 품질 모니터링 화면을 제공하는 개인 포트폴리오 프로젝트입니다.
 
@@ -60,7 +60,7 @@
 ## 구조
 
 ```text
-bears-data-lab/
+pitchflow/
 ├── PROJECT_SPEC.md        # 상세 기획·설계 문서
 ├── docker-compose.yml
 ├── Makefile

@@ -1,4 +1,4 @@
--- BEARS DATA LAB 초기 스키마
+-- PITCHFLOW 초기 스키마
 -- 적용: psql -h $POSTGRES_HOST -U $POSTGRES_USER -d $POSTGRES_DB -f backend/migrations/001_initial.sql
 
 CREATE TABLE IF NOT EXISTS players (

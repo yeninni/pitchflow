@@ -17,7 +17,7 @@ export default function App() {
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", background: "#0b1a33", color: "#fff", minHeight: "100vh" }}>
       <header style={{ padding: "18px 24px", borderBottom: "1px solid #1e3557" }}>
-        <strong>BEARS DATA LAB</strong>
+        <strong>PITCHFLOW</strong>
         <span style={{ marginLeft: 12, fontSize: 12, color: "#8fa8c8" }}>
           개인 포트폴리오 · 두산베어스 공식 서비스 아님
         </span>

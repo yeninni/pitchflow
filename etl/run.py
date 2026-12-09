@@ -120,7 +120,7 @@ def process_day(day: date, raw_dir: Path) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="BEARS DATA LAB ETL")
+    ap = argparse.ArgumentParser(description="PITCHFLOW ETL")
     ap.add_argument("--start", required=True, help="YYYY-MM-DD")
     ap.add_argument("--end", required=True, help="YYYY-MM-DD")
     ap.add_argument("--raw-dir", default="data/raw/statcast")

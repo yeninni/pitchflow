@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from .routers import games, health, overview, pipeline, players
 
 app = FastAPI(
-    title="BEARS DATA LAB API",
+    title="PITCHFLOW API",
     description="MLB Statcast 트래킹 데이터 조회·집계 API (개인 포트폴리오)",
     version="0.1.0",
 )

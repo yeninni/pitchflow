@@ -10,8 +10,8 @@ class Settings(BaseSettings):
 
     postgres_host: str = "localhost"
     postgres_port: int = 5432
-    postgres_db: str = "bears_data_lab"
-    postgres_user: str = "bears"
+    postgres_db: str = "pitchflow"
+    postgres_user: str = "pitchflow"
     postgres_password: str = "change-me"
 
     raw_data_dir: str = "data/raw/statcast"
