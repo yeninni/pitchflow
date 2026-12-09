@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "captured_at": "2026-12-09T09:38:35.078845+00:00",
+  "seasons": [
+    {
+      "league": "KBO",
+      "season": 2023,
+      "games": 720,
+      "pitches": 219839,
+      "pitchers": 285,
+      "velocity_samples": 219839,
+      "avg_velocity_kmh": 135.99,
+      "plate_samples": 215540,
+      "vector_samples": 215540
+    },
+    {
+      "league": "KBO",
+      "season": 2024,
+      "games": 720,
+      "pitches": 223233,
+      "pitchers": 291,
+      "velocity_samples": 223233,
+      "avg_velocity_kmh": 135.83,
+      "plate_samples": 222343,
+      "vector_samples": 222343
+    },
+    {
+      "league": "KBO",
+      "season": 2025,
+      "games": 720,
+      "pitches": 217849,
+      "pitchers": 281,
+      "velocity_samples": 217849,
+      "avg_velocity_kmh": 138.29,
+      "plate_samples": 217766,
+      "vector_samples": 217766
+    },
+    {
+      "league": "KBO",
+      "season": 2026,
+      "games": 720,
+      "pitches": 221530,
+      "pitchers": 296,
+      "velocity_samples": 221530,
+      "avg_velocity_kmh": 138.55,
+      "plate_samples": 221440,
+      "vector_samples": 221440
+    },
+    {
+      "league": "MLB",
+      "season": 2025,
+      "games": 87,
+      "pitches": 25358,
+      "pitchers": 399,
+      "velocity_samples": 25358,
+      "avg_velocity_kmh": 143.3,
+      "plate_samples": 25358,
+      "vector_samples": 0
+    }
+  ],
+  "runs": [
+    {
+      "league": "KBO",
+      "status": "success",
+      "runs": 654,
+      "inserted": 882451,
+      "rejected": 0
+    },
+    {
+      "league": "MLB",
+      "status": "success",
+      "runs": 16,
+      "inserted": 25477,
+      "rejected": 0
+    }
+  ],
+  "sources": [
+    {
+      "league": "KBO",
+      "source": "kbo-playbyplay",
+      "schema_version": "v0-e2cd82b06490",
+      "revision": "e2cd82b064902a4d42de128de6bf9043e62c6d80"
+    },
+    {
+      "league": "MLB",
+      "source": "statcast",
+      "schema_version": "savant-csv-119-v1",
+      "revision": null
+    }
+  ]
+}
