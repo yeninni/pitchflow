@@ -1,0 +1,32 @@
+# 환경
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 데이터 (원본·중간 산출물 커밋 금지)
+data/
+!data/.gitkeep
+
+# 로그·캐시
+*.log
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# 프론트엔드
+node_modules/
+frontend/dist/
+frontend/build/
+
+# OS / 에디터
+.DS_Store
+.idea/
+.vscode/
