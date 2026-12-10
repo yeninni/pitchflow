@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/client.js";
-import { Plot, axes, mint } from "../components/Plot.jsx";
+import { Plot, axes, chartLow, mint } from "../components/Plot.jsx";
 import {
   Heading, Metrics, Panel, PitcherField, Result, SeasonField, Select, Table, code,
   labelPlayer, n, percent, pitchColor, usePitchers, useRequest,
@@ -78,7 +78,7 @@ export default function Matchup({ league, season, catalog, params, setFilters, l
           <Panel title="투구 위치 밀도" note={`동일 기준면에서 비교 가능한 최근 위치 표본 ${n(data.locations.length)}구`} className="span-6">
             {data.locations.length ? <Plot label="맞대결 투구 밀도" data={[{
               type: "histogram2d", x: data.locations.map((r) => r.plate_x_cm), y: data.locations.map((r) => r.plate_z_cm),
-              colorscale: [[0, "#101c2d"], [1, mint]], colorbar: { title: "투구" },
+              colorscale: [[0, chartLow], [1, mint]], colorbar: { title: "투구" },
             }]} layout={axes("가로 (cm)", "높이 (cm)")} /> : <p className="state">일치하는 기준면의 좌표 미제공 · N/A</p>}
           </Panel>
           <Panel title="코스별 헛스윙률" note="30cm 구간 · 분모는 해당 위치의 스윙" className="span-6"
@@ -88,7 +88,7 @@ export default function Matchup({ league, season, catalog, params, setFilters, l
               type: "scatter", mode: "markers", x: eligible.map((r) => r.x), y: eligible.map((r) => r.z),
               customdata: eligible.map((r) => r.swings),
               marker: { symbol: "square", size: 34, color: eligible.map((r) => 100 * r.whiffs / r.swings), cmin: 0, cmax: 100,
-                colorscale: [[0, "#2d5268"], [1, mint]], showscale: true, colorbar: { title: "%" } },
+                colorscale: [[0, chartLow], [1, mint]], showscale: true, colorbar: { title: "%" } },
               hovertemplate: "스윙 %{customdata}회<extra></extra>",
             }]} layout={axes("가로 (cm)", "높이 (cm)")} /> : <p className="state">최소 표본을 충족하는 코스가 없습니다.</p>}
           </Panel>

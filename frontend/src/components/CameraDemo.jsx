@@ -43,23 +43,23 @@ function draw(canvas, points, index, pixels) {
     ctx.stroke();
   };
   ctx.font = "12px system-ui";
-  ctx.fillStyle = "#a1b4cb";
+  ctx.fillStyle = "#4d6479";
   ctx.fillText("영상 y (px)", 12, 18);
   ctx.fillText("영상 x (px)", width - 78, height - 8);
   for (let value = xMin; value <= xMax; value += 20) {
-    line([x(value), y(yMin)], [x(value), y(yMax)], "#26394d");
+    line([x(value), y(yMin)], [x(value), y(yMax)], "#d4e1e8");
     ctx.fillText(String(value), x(value) - 9, y(yMax) + 16);
   }
   for (let value = yMin; value <= yMax; value += 20) {
-    line([x(xMin), y(value)], [x(xMax), y(value)], "#26394d");
+    line([x(xMin), y(value)], [x(xMax), y(value)], "#d4e1e8");
     ctx.fillText(String(value), Math.max(5, x(xMin) - 28), y(value) + 4);
   }
   points.forEach((_, i) => {
     const now = [x(xs[i]), y(ys[i])];
-    if (i) line([x(xs[i - 1]), y(ys[i - 1])], now, i <= index ? "#54d9bb" : "#456179", i <= index ? 2 : 1);
+    if (i) line([x(xs[i - 1]), y(ys[i - 1])], now, i <= index ? "#168372" : "#91a7b3", i <= index ? 2 : 1);
     ctx.beginPath();
     ctx.arc(...now, i === index ? 5 : 2, 0, 2 * Math.PI);
-    ctx.fillStyle = i === index ? "#ffffff" : i < index ? "#54d9bb" : "#69869f";
+    ctx.fillStyle = i === index ? "#163954" : i < index ? "#168372" : "#7b94a8";
     ctx.fill();
   });
 }

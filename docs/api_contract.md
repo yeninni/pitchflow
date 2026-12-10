@@ -53,3 +53,7 @@ make contract
 | `GET /ui/data` | 기간별 실행 상태, 규칙, 최근 성공 출처 대사, 필드 제공 범위 |
 
 신규 경로는 KBO 기본값을 사용한다. 기존 API 기본값은 유지했다. 궤적 응답은 `trajectory.status`로 가용성을 알리고, `ready`일 때 모델 버전, 초 단위 시간, 원본 x와 모델 종점 오차 및 SI 좌표를 반환한다. [좌표 기준과 통계 분모](ui_delivery.md)
+
+`GET /ui/pitches`는 선택적으로 `team`과 `game_date`를 받아 투구를 경기 당시 수비팀과 날짜로 좁힙니다. `replay_candidate`는 필요한 벡터를 갖춘 후보를 표시하며, 최종 재생 가능 여부는 `GET /pitches/{id}/trajectory`의 `trajectory.status`로 확인합니다. 궤적 응답의 `pitch`에는 `league`, `pitcher_team`, `opponent_team`, `balls`, `strikes`가 추가됐습니다. 확인할 수 없는 값은 `null`입니다. [리플레이 사용법](ui_delivery.md)
+
+`GET /games`의 선택적 `pitcher_id`는 지정된 리그와 날짜 범위에서 해당 투수가 실제 투구한 경기만 반환합니다. `team`을 함께 지정하면 해당 투수가 그 구단의 수비팀으로 등판한 경기만 반환합니다. 두 값을 생략하면 기존 경기 목록과 페이지네이션을 사용합니다.

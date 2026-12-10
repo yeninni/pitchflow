@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../api/client.js";
-import { Plot, axes } from "../components/Plot.jsx";
+import { Plot, axes, chartLow, mint } from "../components/Plot.jsx";
+import PlayerSilhouette from "../components/PlayerSilhouette.jsx";
 import {
   Heading, Metrics, Panel, PitcherField, Result, SeasonField, Select, Table, TeamOptions,
   code, labelPlayer, n, percent, pitchColor, pitchSymbol, usePitchers, useRequest,
@@ -27,13 +28,18 @@ export default function PlayerLab({ league, season, catalog, params, setFilters,
   const pitchOptions = useRequest(player && `types:${league}:${season}:${team}:${player}:${other}`, (signal) => Promise.all(
     [player, other].filter(Boolean).map((id) => api.pitchSummary(id, { league, start: `${season}-01-01`, end: `${season}-12-31` }, signal))
   ));
+  const recent = useRequest(player ? `recent:${league}:${season}:${team}:${player}:${pitchType}` : null, (signal) =>
+    api.pitchList({ league, season, team, pitcher_id: player, pitch_type: pitchType, limit: 8 }, signal));
 
   const jump = (point) => {
-    if (point?.customdata) window.location.hash = link("/tracking", { season, pitch: point.customdata });
+    const [pitch, pitcher] = point?.customdata ?? [];
+    if (pitch) window.location.hash = link("/tracking", { season, team, player: pitcher, pitch });
   };
 
   return <>
-    <Heading title="Player Lab">{league} · 구종 구성과 투구 특성 비교</Heading>
+    <Heading title="Player Lab" actions={player && <a className="button" href={link("/tracking", { season, team, player })}>
+      이 투수의 3D 리플레이
+    </a>}>{league} · 구종 구성과 투구 특성 비교</Heading>
     <div className="filters">
       <SeasonField {...{ catalog, season }} setSeason={(value) => setFilters({ season: value, team: "", player: "", compare: "", type: "" })} />
       <Select label="구단" value={team} onChange={(value) => setFilters({ team: value, player: "", compare: "", type: "" })}>
@@ -68,9 +74,10 @@ export default function PlayerLab({ league, season, catalog, params, setFilters,
         }
         return [...groups.entries()].map(([basis, points]) => ({
           type: "scattergl", mode: "markers", name: `${playerName} · ${code(type)}${basis}`,
-          x: points.map((row) => row[x]), y: points.map((row) => row[y]), customdata: points.map((row) => row.pitch_id),
+          x: points.map((row) => row[x]), y: points.map((row) => row[y]),
+          customdata: points.map((row) => [row.pitch_id, idx ? other : player]),
           marker: { color: pitchColor(type), symbol: pitchSymbol(i + idx), size: 6, opacity: idx ? 0.45 : 0.8 },
-          hovertemplate: "%{x:.2f}, %{y:.2f} cm · 투구 %{customdata}<extra>%{fullData.name}</extra>",
+          hovertemplate: "%{x:.2f}, %{y:.2f} cm · 투구 %{customdata[0]}<extra>%{fullData.name}</extra>",
         }));
       }));
       const location = scatter("plate_x_cm", "plate_z_cm");
@@ -78,6 +85,10 @@ export default function PlayerLab({ league, season, catalog, params, setFilters,
       const movement = scatter("movement_x_cm", "movement_z_cm");
       const densityRows = first.points.filter((row) => row.plate_x_cm != null && row.plate_z_cm != null);
       return <>
+        <section className="panel player-profile" aria-label="선택 선수 프로필">
+          <PlayerSilhouette />
+          <div><h2>{name}</h2><p>{league} · {season} 시즌 투구 분석</p></div>
+        </section>
         <Metrics values={[
           ["투수", name, selection?.source ?? league], ["투구", n(total), `비교 ${second ? n(groupTotal(second.groups)) : "—"}`],
           ["평균 구속", n(weighted), `km/h · 표본 ${n(velocityN)}구`], ["최고 구속", top.length ? n(Math.max(...top)) : "—", "km/h"],
@@ -104,7 +115,7 @@ export default function PlayerLab({ league, season, catalog, params, setFilters,
             action={<button onClick={() => setDensity(!density)}>{density ? "투구 점 보기" : "주 투수 밀도 보기"}</button>}>
             {location.length && (!density || densityRows.length) ? <Plot label="홈플레이트 투구 위치" onPick={density ? undefined : jump}
               data={density ? [{type: "histogram2d", x: densityRows.map((r) => r.plate_x_cm), y: densityRows.map((r) => r.plate_z_cm),
-                colorscale: [[0, "#101c2d"], [1, "#54d9bb"]], colorbar: { title: "투구" }}] : location}
+                colorscale: [[0, chartLow], [1, mint]], colorbar: { title: "투구" }}] : location}
               layout={axes("가로 (cm)", "높이 (cm)")} />
               : <p className="state">동일 기준면에서 비교 가능한 좌표가 없습니다. 2023 KBO 개별 투구는 Tracking에서 재구성할 수 있습니다.</p>}
           </Panel>
@@ -134,6 +145,16 @@ export default function PlayerLab({ league, season, catalog, params, setFilters,
                 <td>{n(row.max_velocity_kmh)}</td><td>{percent(row.location_count, row.pitch_count)}</td><td>{n(row.avg_spin_rate_rpm)}</td>
               </tr>))}
             </Table>
+          </Panel>
+          <Panel title="최근 개별 투구" className="span-12" note="투구 링크를 열면 Pitch Tracking에 해당 기록이 선택됩니다.">
+            <Result request={recent}>{({ items }) => items.length ? <Table headers={["투구", "경기 날짜", "구종", "구속 (km/h)", "상대 타자"]}>
+              {items.map((row) => <tr key={row.pitch_id}>
+                <td><a href={link("/tracking", { season, team, player, game: row.game_id, pitch: row.pitch_id })}
+                  aria-label={`투구 ${row.pitch_id} 리플레이 열기`}>#{row.pitch_id}</a></td>
+                <td>{row.game_date}</td><td>{row.pitch_type ?? "N/A"}</td>
+                <td>{row.velocity_kmh == null ? "N/A" : n(row.velocity_kmh)}</td><td>{row.batter_name ?? "N/A"}</td>
+              </tr>)}
+            </Table> : <p className="state">선택한 조건의 투구가 없습니다.</p>}</Result>
           </Panel>
         </div>
       </>;

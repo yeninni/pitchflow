@@ -5,19 +5,22 @@ const views = {
   "자유 시점": [2.17, 1.1],
   "포수 시점": [Math.PI, 1.43],
   "투수 시점": [0, 1.43],
-  "측면 시점": [Math.PI / 2, Math.PI / 2],
+  "1루 측면 시점": [-Math.PI / 2, 1.45],
+  "3루 측면 시점": [Math.PI / 2, 1.45],
+  "상단 시점": [0, 0.035],
 };
 const initialCamera = { theta: views["자유 시점"][0], phi: views["자유 시점"][1], zoom: 1 };
+const playbackRates = [0.25, 0.5, 1, 2];
 const clamp = (value, lo, hi) => Math.max(lo, Math.min(hi, value));
 const point = ({ x_m, y_m, z_m }) => [x_m, y_m, z_m];
 const distance = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
 
 export function toFlightTrack({ pitch, trajectory }) {
   return {
-    id: pitch.pitch_id, name: pitch.pitcher_name, color: pitchColor(pitch.pitch_type),
+    id: pitch.pitch_id, name: pitch.pitcher_name, type: pitch.pitch_type, color: pitchColor(pitch.pitch_type),
     points: trajectory.points, duration: trajectory.duration_s, plane: trajectory.plane_y_m,
     velocity: trajectory.velocity_mps, acceleration: trajectory.acceleration_mps2,
-    zone: [pitch.zone_bottom_cm, pitch.zone_top_cm].map((value) => value == null ? null : value / 100),
+    zone: [pitch.zone_bottom_cm, pitch.zone_top_cm].map((value) => Number.isFinite(value) ? value / 100 : null),
   };
 }
 
@@ -30,7 +33,7 @@ export async function readFlightFile(file) {
   for (const entry of entries) {
     const { pitch, trajectory: arc } = entry ?? {};
     const total = arc?.duration_s;
-    if (!Number.isSafeInteger(pitch?.pitch_id) || arc?.status !== "ready" ||
+    if (!Number.isSafeInteger(pitch?.pitch_id) || pitch.pitch_id < 1 || arc?.status !== "ready" ||
         !Number.isFinite(total) || total <= 0 || total > 5 || !Number.isFinite(arc.plane_y_m) ||
         ![arc.velocity_mps, arc.acceleration_mps2].every((v) => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite)) ||
         !Array.isArray(arc.points) || arc.points.length < 2 || arc.points.length > 1500 ||
@@ -39,7 +42,10 @@ export async function readFlightFile(file) {
         Math.abs(arc.points[0].time_s) > 0.00001 || Math.abs(arc.points.at(-1).time_s - total) > 0.00001) throw invalid();
   }
   if (new Set(entries.map(({ pitch }) => pitch.pitch_id)).size !== entries.length) throw invalid();
-  return entries.map(toFlightTrack);
+  return entries.map(({ pitch, trajectory }) => ({
+    pitch: { ...pitch, pitch_type: typeof pitch.pitch_type === "string" ? pitch.pitch_type : null },
+    trajectory: { ...trajectory, origin_m: point(trajectory.points[0]) },
+  }));
 }
 
 function currentPoint(track, time) {
@@ -70,8 +76,8 @@ function drawProjection(canvas, tracks, time, projection) {
   const zMin = Math.min(0, ...samples.map((p) => Math.floor(p.z_m)));
   const zMax = Math.max(3, ...samples.map((p) => Math.ceil(p.z_m)));
   const front = projection === "front";
-  const yMin = front ? -1 : Math.min(0, ...samples.map((p) => Math.floor(p.y_m)));
-  const yMax = front ? 1 : Math.max(19, ...samples.map((p) => Math.ceil(p.y_m)));
+  const yMin = front ? Math.min(-1, ...samples.map((p) => Math.floor(p.x_m))) : Math.min(0, ...samples.map((p) => Math.floor(p.y_m)));
+  const yMax = front ? Math.max(1, ...samples.map((p) => Math.ceil(p.x_m))) : Math.max(19, ...samples.map((p) => Math.ceil(p.y_m)));
   const horizontal = (value) => 34 + (front ? value - yMin : yMax - value) * (width - 48) / (yMax - yMin);
   const vertical = (z) => height - 34 - (z - zMin) * (height - 60) / (zMax - zMin);
   const trace = (positions, color, lineWidth = 1, stride = []) => {
@@ -84,23 +90,25 @@ function drawProjection(canvas, tracks, time, projection) {
     ctx.setLineDash([]);
   };
   ctx.font = "12px system-ui";
-  ctx.fillStyle = "#a1b4cb";
+  ctx.fillStyle = "#4d6479";
   ctx.fillText("높이 (m)", 12, 18);
   ctx.fillText(front ? "좌우 (m)" : "깊이 (m)", width - 61, height - 7);
   const step = Math.max(1, Math.ceil((zMax - zMin) / 6));
   for (let heightM = zMin; heightM <= zMax; heightM += step) {
-    trace([[0, yMin, heightM], [0, yMax, heightM]], "#23364b");
+    trace([[0, yMin, heightM], [0, yMax, heightM]], "#d7e4e8");
     ctx.fillText(String(heightM), 10, vertical(heightM) + 4);
   }
-  for (let value = front ? -1 : 0; value <= yMax; value += front ? 0.5 : 5) {
-    trace([[value, value, zMin], [value, value, zMax]], "#23364b");
+  const horizontalStep = front ? Math.max(0.5, Math.ceil((yMax - yMin) / 5)) : 5;
+  for (let value = front ? yMin : 0; value <= yMax; value += horizontalStep) {
+    trace([[value, value, zMin], [value, value, zMax]], "#d7e4e8");
     ctx.fillText(String(value), horizontal(value) - 4, height - 17);
   }
-  const [low, high] = tracks[0].zone;
+  const zoneTrack = tracks.find(({ zone: [low, high] }) => Number.isFinite(low) && Number.isFinite(high) && high > low);
+  const [low, high] = zoneTrack?.zone ?? [];
   if (front && Number.isFinite(low) && Number.isFinite(high)) {
     const half = 0.2159;
     trace([[-half, 0, low], [half, 0, low], [half, 0, high],
-      [-half, 0, high], [-half, 0, low]], "#709d91", 1, [3, 3]);
+      [-half, 0, high], [-half, 0, low]], "#2a7867", 1, [3, 3]);
   }
   for (const [index, track] of tracks.entries()) {
     trace(track.points.map(point), track.color, 2, index ? [2 + 2 * index, 3] : []);
@@ -109,13 +117,13 @@ function drawProjection(canvas, tracks, time, projection) {
     ctx.arc(horizontal(front ? x : y), vertical(z), 5, 0, 2 * Math.PI);
     ctx.fillStyle = track.color;
     ctx.fill();
-    ctx.strokeStyle = "#f0f6fb";
+    ctx.strokeStyle = "#ffffff";
     ctx.stroke();
-    ctx.fillStyle = "#a1b4cb";
+    ctx.fillStyle = "#4d6479";
   }
 }
 
-function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback, simulation, projection }) {
+function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback, simulation, projection, onReady }) {
   const canvasRef = useRef(null);
   const renderer = useRef(null);
   const render = useRef(null);
@@ -152,10 +160,13 @@ function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback, simulat
         }
         const { createFlightScene } = await import("./FlightScene.js");
         if (!active) return;
-        renderer.current = createFlightScene(canvas, context, tracks, currentPoint, simulation);
+        renderer.current = createFlightScene(canvas, context, tracks, currentPoint);
         render.current();
         canvas.dataset.ready = "true";
+        onReady();
       }).catch(() => { if (active) fallback(); });
+    } else {
+      onReady();
     }
     // The parent remounts the canvas when the plot mode or track selection changes.
     return () => {
@@ -165,7 +176,7 @@ function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback, simulat
       renderer.current?.dispose();
       renderer.current = null;
     };
-  }, [mode, tracks, fallback, simulation]);
+  }, [mode, tracks, fallback, onReady]);
 
   useEffect(() => { render.current(); }, [time, camera, mode, projection]);
 
@@ -205,7 +216,7 @@ function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback, simulat
     onLostPointerCapture={release} />;
 }
 
-export function FlightPlayer({ tracks, simulation = false }) {
+export function FlightPlayer({ tracks, simulation = false, autoPlay = false }) {
   const [mode, setMode] = useState("3D");
   const [available, setAvailable] = useState(true);
   const [view, setView] = useState("자유 시점");
@@ -218,6 +229,12 @@ export function FlightPlayer({ tracks, simulation = false }) {
   current.current = time;
   const duration = Math.max(...tracks.map((track) => track.duration));
   const fallback = useCallback(() => { setAvailable(false); setMode("2D"); }, []);
+  const started = useRef(false);
+  const onReady = useCallback(() => {
+    if (!autoPlay || started.current) return;
+    started.current = true;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+  }, [autoPlay]);
   const updateCamera = (update) => { setView(""); setCamera(update); };
 
   useEffect(() => {
@@ -241,6 +258,20 @@ export function FlightPlayer({ tracks, simulation = false }) {
     setCamera({ theta, phi, zoom: 1 });
   };
   const zoom = (factor) => updateCamera((old) => ({ ...old, zoom: clamp(old.zoom * factor, 0.65, 5) }));
+  const playback = (
+    <div className="playback">
+      <button className="primary" onClick={() => { if (time >= duration) setTime(0); setPlaying(!playing); }}>
+        {playing ? "일시정지" : "재생"}
+      </button>
+      <button onClick={() => { setTime(0); setPlaying(false); }}>처음으로</button>
+      <label><span className="sr-only">비행 시간</span><input type="range" min="0" max={duration} step="any"
+        value={Math.min(time, duration)} onChange={(event) => { setPlaying(false); setTime(Number(event.target.value)); }} /></label>
+      <output aria-live="off">{Math.round(Math.min(time, duration) * 1000)} / {Math.round(duration * 1000)} ms</output>
+      <Select label="재생 속도" value={rate} onChange={(value) => setRate(Number(value))}>
+        {playbackRates.map((value) => <option key={value} value={value}>{value}x</option>)}
+      </Select>
+    </div>
+  );
   return <div className={`flight-player ${simulation ? "simulation-flight" : ""}`}>
     <div className="flight-tools">
       <div className="segmented" role="group" aria-label="보기 방식">
@@ -251,31 +282,26 @@ export function FlightPlayer({ tracks, simulation = false }) {
         <button aria-label="확대" onClick={() => zoom(1.24)}>＋</button>
         <button aria-label="축소" onClick={() => zoom(1 / 1.24)}>−</button>
       </div>}
-      {simulation && mode === "2D" && <div className="segmented" role="group" aria-label="2D 시점">
+      {mode === "2D" && <div className="segmented" role="group" aria-label="2D 시점">
         <button aria-pressed={projection === "side"} onClick={() => setProjection("side")}>측면</button>
         <button aria-pressed={projection === "front"} onClick={() => setProjection("front")}>포수</button>
       </div>}
     </div>
+    {!simulation && playback}
     <div className="scene flight-scene">
-      <FlightCanvas key={mode} {...{ mode, tracks, camera, time, fallback, simulation, projection }} setCamera={updateCamera} />
+      <FlightCanvas key={mode} {...{ mode, tracks, camera, time, fallback, simulation, projection, onReady }} setCamera={updateCamera} />
       {mode === "3D" && <span className="flight-loading" role="status">3D 장면 불러오는 중…</span>}
     </div>
+    {!simulation && <ul className="flight-legend" aria-label="선택 궤적 범례">
+      {tracks.map((track) => <li key={track.id}><i style={{ background: track.color }} aria-hidden="true" />
+        {track.type ?? "구종 N/A"} · #{track.id}</li>)}
+    </ul>}
     {!available && <p className="footnote" role="status">이 브라우저에서는 WebGL 3D를 사용할 수 없어 2D 궤적을 표시합니다.</p>}
     {mode === "3D" && <p className="footnote">드래그로 회전 · 두 손가락 또는 ＋ / − 버튼으로 확대·축소</p>}
-    <div className="playback">
-      <button className="primary" onClick={() => { if (time >= duration) setTime(0); setPlaying(!playing); }}>
-        {playing ? "일시정지" : "재생"}
-      </button>
-      <label><span className="sr-only">비행 시간</span><input type="range" min="0" max={duration} step="any"
-        value={Math.min(time, duration)} onChange={(event) => { setPlaying(false); setTime(Number(event.target.value)); }} /></label>
-      <output aria-live="off">{Math.round(Math.min(time, duration) * 1000)} / {Math.round(duration * 1000)} ms</output>
-      <Select label="재생 속도" value={rate} onChange={(value) => setRate(Number(value))}>
-        {[0.25, 0.5, 1].map((value) => <option key={value} value={value}>{value}x</option>)}
-      </Select>
-    </div>
+    {simulation && playback}
     {mode === "3D" && <div className="camera-bar">
       {Object.keys(views).map((name) => <button key={name} aria-pressed={view === name} onClick={() => preset(name)}>{name}</button>)}
-      <button onClick={() => { preset("자유 시점"); setTime(0); setPlaying(false); }}>초기화</button>
+      <button onClick={() => preset("자유 시점")}>카메라 초기화</button>
     </div>}
   </div>;
 }

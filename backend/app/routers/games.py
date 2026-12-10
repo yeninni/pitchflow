@@ -5,12 +5,13 @@ from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query
-from sqlalchemy import select, text
+from sqlalchemy import and_, or_, select, text
 from sqlalchemy.orm import Session
 
 from ..db import get_db
 from ..schemas import api as contract
 from ..models.game import Game
+from ..models.pitch import Pitch
 
 from .filters import dates, page, require_in_league
 
@@ -32,6 +33,8 @@ def list_games(
     offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
     league: contract.League = "MLB",
+    pitcher_id: int | None = Query(None, gt=0, le=2_147_483_647, description="경기에 실제 투구한 투수의 내부 ID"),
+    team: str | None = Query(None, min_length=1, max_length=8, description="구단 코드"),
 ) -> dict:
     stmt = select(Game).where(Game.league == league)
     if game_date:
@@ -40,6 +43,20 @@ def list_games(
         stmt = stmt.where(Game.game_date >= window["start"])
     if window["end"] is not None:
         stmt = stmt.where(Game.game_date <= window["end"])
+    if team is not None:
+        stmt = stmt.where(or_(Game.home_team == team, Game.away_team == team))
+    if pitcher_id is not None:
+        pitched = select(Pitch.pitch_id).where(
+            Pitch.game_id == Game.game_id,
+            Pitch.pitcher_id == pitcher_id,
+            Pitch.description.not_in(("automatic_ball", "automatic_strike")),
+        )
+        if team is not None:
+            pitched = pitched.where(or_(
+                and_(Pitch.inning_topbot == "Top", Game.home_team == team),
+                and_(Pitch.inning_topbot == "Bot", Game.away_team == team),
+            ))
+        stmt = stmt.where(pitched.exists())
     stmt = stmt.order_by(Game.game_date.desc(), Game.game_id).limit(limit).offset(offset)
     rows = db.scalars(stmt).all()
     return {

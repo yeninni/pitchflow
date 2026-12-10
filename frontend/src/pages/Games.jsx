@@ -70,7 +70,7 @@ function GameCharts({ league, game, score, pitches, innings, season, link }) {
   });
   if (smooth && pitcher && type) {
     const sample = selected.filter((row) => row.velocity_kmh != null);
-    scatter.push({ type: "scatter", mode: "lines", name: "최근 5구 평균", line: { color: "#f1f6fb", width: 2 }, x: sample.map((row) => row.sequence),
+    scatter.push({ type: "scatter", mode: "lines", name: "최근 5구 평균", line: { color: "#193651", width: 2 }, x: sample.map((row) => row.sequence),
       y: sample.map((_, i) => i < 4 ? null : sample.slice(i - 4, i + 1).reduce((sum, row) => sum + row.velocity_kmh, 0) / 5) });
   }
   const jump = (point) => { if (point?.customdata) window.location.hash = link("/tracking", { season, game: game.game_id, pitch: point.customdata }); };
@@ -136,7 +136,8 @@ function GameCharts({ league, game, score, pitches, innings, season, link }) {
             <td>{row.inning} {row.inning_topbot}</td><td>{row.at_bat_number} / {row.pitch_number}</td>
             <td>{labelPlayer(row.pitcher_name, row.pitcher_id)}</td><td>{labelPlayer(row.batter_name, row.batter_id)}</td>
             <td>{code(row.pitch_type)}</td><td>{n(row.velocity_kmh)}</td><td>{row.description}</td>
-            <td><a href={link("/tracking", { season, game: game.game_id, pitch: row.pitch_id })}>#{row.pitch_id}</a></td>
+            <td><a href={link("/tracking", { season, game: game.game_id, pitch: row.pitch_id })}
+              aria-label={`투구 ${row.pitch_id} 리플레이 열기`}>#{row.pitch_id}</a></td>
           </tr>)}
         </Table>
         <Pager page={page} hasNext={selected.length > (page + 1) * 20} onChange={setPage} />

@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Heading, Metrics, Pager, Panel, Result, Select, Table, n, useRequest } from "../components/shared.jsx";
 import PlayerSilhouette from "../components/PlayerSilhouette.jsx";
 import SimulationDemo from "../components/SimulationDemo.jsx";
 import CameraDemo from "../components/CameraDemo.jsx";
-import { FlightPlayer, readFlightFile } from "../components/PitchFlight.jsx";
+import ReplayDetails from "../components/ReplayDetails.jsx";
+import { FlightPlayer, readFlightFile, toFlightTrack } from "../components/PitchFlight.jsx";
 
 const names = {
   B: "볼", C: "루킹 스트라이크", F: "파울", H: "몸에 맞는 공", I: "고의 볼",
@@ -124,37 +125,49 @@ function Matches({ data, path, params, setFilters, link }) {
 function TrackingDemo() {
   const [loaded, setLoaded] = useState(null);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const version = useRef(0);
+  const tracks = useMemo(() => loaded?.entries.map(toFlightTrack) ?? [], [loaded]);
+
   async function loadFile(event) {
-    const file = event.target.files?.[0];
+    const file = event.currentTarget.files?.[0];
     if (!file) return;
+    event.currentTarget.value = "";
+    const revision = ++version.current;
     setError("");
+    setLoading(true);
     try {
-      const trajectories = await readFlightFile(file);
-      setLoaded((previous) => ({ name: file.name, trajectories, revision: (previous?.revision ?? 0) + 1 }));
+      const entries = await readFlightFile(file);
+      if (revision === version.current) setLoaded({ name: file.name, entries, revision });
     } catch (cause) {
-      setLoaded(null);
-      setError(cause.message);
+      if (revision === version.current) {
+        setLoaded(null);
+        setError(cause instanceof SyntaxError ? "JSON 파일을 읽을 수 없습니다." : cause.message);
+      }
+    } finally {
+      if (revision === version.current) setLoading(false);
     }
-    event.target.value = "";
   }
+
   return <div className="demo-tracking">
-    <CameraDemo />
-    <Panel title="3D 궤적 파일 열기" note="공간 좌표와 운동 벡터가 담긴 PITCHFLOW 투구 궤적 파일이 필요합니다.">
-      <p>3D·2D 재생을 보려면 열람 권한이 있는 PITCHFLOW 투구 궤적 API 응답 JSON을 선택하세요. 파일은 이 브라우저에서만 읽습니다.</p>
-      <label className="field flight-file"><span>궤적 JSON 선택</span>
-        <input type="file" accept=".json,application/json" onChange={loadFile} />
-      </label>
+    <Panel title="실제 선수 3D 리플레이" className="replay-stage"
+      note="트래킹 파라미터 기반 재구성 · 실제 연속 측정 영상 아님">
+      <div className="replay-import">
+        <div><p>승인된 궤적 JSON을 선택하면 최대 5구를 이 브라우저에서 바로 재생합니다.</p>
+          <p className="footnote">공개용 선수별 3D 트래킹의 재배포 권한을 확인하지 못했습니다. 승인된 데이터 서버에 연결하면 선수·구단별 조회를 사용할 수 있습니다.</p></div>
+        <label className="field flight-file"><span>궤적 JSON 선택</span>
+          <input type="file" accept=".json,application/json" onChange={loadFile} />
+        </label>
+      </div>
+      {loading && <p className="state" role="status">궤적 파일을 확인하는 중입니다.</p>}
       {error && <p className="state error" role="alert">{error}</p>}
+      {loaded && <div className="replay-grid imported-replay">
+        <div><p className="footnote">로컬 파일 · {loaded.name} · 파일 제공자가 출처를 확인합니다.</p>
+          <FlightPlayer key={loaded.revision} tracks={tracks} autoPlay /></div>
+        <ReplayDetails entries={loaded.entries} />
+      </div>}
     </Panel>
-    {loaded && <Panel title="투구 궤적 재생" note={`로컬 파일 · ${loaded.name} · 파일의 출처는 제공자가 확인합니다.`}>
-      <FlightPlayer key={loaded.revision} tracks={loaded.trajectories} />
-      <Table headers={["투구", "초기 속도 x / y / z (m/s)", "가속도 x / y / z (m/s²)"]}>
-        {loaded.trajectories.map((track) => <tr key={track.id}>
-          <td>{track.name || `#${track.id}`}</td><td>{track.velocity.map(n).join(" / ")}</td>
-          <td>{track.acceleration.map(n).join(" / ")}</td>
-        </tr>)}
-      </Table>
-    </Panel>}
+    <CameraDemo />
   </div>;
 }
 
@@ -170,6 +183,7 @@ export default function PublicDemo({ path, title, league, params, setFilters, li
     </div>}
     {!real && <SimulationDemo />}
     {real && <>
+      {tracking && <TrackingDemo />}
       {league === "KBO" && <Panel title="KBO 공개 범위">
         <p>공개 사이트의 KBO 데이터는 시즌 집계에서 볼 수 있습니다. 선수·투구별 공개에 필요한 원천 이용 조건을 확인 중입니다.</p>
         <a className="button" href={link(path, { league: "MLB", tab: tracking ? "real" : null })}>MLB 월드시리즈 데모 보기</a>
@@ -188,7 +202,6 @@ export default function PublicDemo({ path, title, league, params, setFilters, li
           </details>
         ) : <Matches {...{ data, path, params, setFilters, link }} />}
       </>}</Result>}
-      {tracking && <TrackingDemo />}
     </>}
   </>;
 }

@@ -6,11 +6,20 @@ export const n = (value) => value == null ? "—" : numeric.format(value);
 export const percent = (part, whole, digits = 1) => whole > 0 ? `${(100 * part / whole).toFixed(digits)}%` : "—";
 export const labelPlayer = (name, id) => name ?? `ID ${id}`;
 export const seasonRange = (year) => ({ start: `${year}-01-01`, end: `${year}-12-31` });
+const kboTeamNames = {
+  HH: "한화 이글스", HT: "KIA 타이거즈", KT: "KT 위즈", LG: "LG 트윈스", LT: "롯데 자이언츠",
+  NC: "NC 다이노스", OB: "두산 베어스", SK: "SSG 랜더스", SS: "삼성 라이온즈", WO: "키움 히어로즈",
+};
+export function teamLabel(league, team) {
+  if (typeof team !== "string" || !team.trim()) return "N/A";
+  const label = league === "KBO" && Object.hasOwn(kboTeamNames, team) ? kboTeamNames[team] : null;
+  return label ? `${label} (${team})` : team;
+}
 export const code = (pitchType) => pitchType ?? "미분류";
 export const pitchColor = (pitchType) => ({
-  FF: "#f47e86", SI: "#e89a66", FC: "#b991ff", SL: "#72aaff", ST: "#8fc3fb",
-  CU: "#f2cd76", KC: "#e6ad53", CH: "#54cdb3", FS: "#a5db79", FO: "#a5db79",
-})[pitchType] ?? "#9caec3";
+  FF: "#297b71", SI: "#b56837", FC: "#7850b2", SL: "#2f60ad", ST: "#567bc8",
+  CU: "#ab6418", KC: "#96601b", CH: "#ac4a74", FS: "#617c2b", FO: "#617c2b",
+})[pitchType] ?? "#5d7188";
 export const pitchSymbol = (index) => ["circle", "diamond", "square", "cross", "x"][index % 5];
 
 export function useRequest(key, request) {
@@ -95,10 +104,10 @@ export function PitcherField({ request, value, onChange, label = "투수", empty
   </Select>;
 }
 
-export function TeamOptions({ rows }) {
+export function TeamOptions({ rows, league }) {
   return <>
     <option value="">전체 구단</option>
-    {[...new Set(rows.map((row) => row.team).filter(Boolean))].sort().map((team) => <option key={team}>{team}</option>)}
+    {[...new Set(rows.map((row) => row.team).filter(Boolean))].sort().map((team) => <option key={team} value={team}>{teamLabel(league, team)}</option>)}
   </>;
 }
 

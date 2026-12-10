@@ -25,7 +25,9 @@ try {
   };
   const navigate = async (hash) => page.goto(new URL(`#${hash}`, base).href);
   const capture = async (filename) => {
-    if (artifacts) await page.screenshot({ path: resolve(artifacts, filename), animations: "disabled" });
+    if (!artifacts) return;
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: resolve(artifacts, filename), animations: "disabled" });
   };
   const launchTime = performance.now();
   await page.goto(base);
@@ -61,26 +63,86 @@ try {
   const [first, second] = good;
   await navigate(`/tracking?league=KBO&season=${kbo.season}&game=${game.game_id}&picks=${first.pitch_id},${second.pitch_id}`);
   await page.getByRole("heading", { name: "Pitch Tracking" }).waitFor();
-  await page.locator(".scene canvas").first().waitFor();
+  await page.locator(".scene canvas[data-ready=true]").waitFor();
+  await page.getByRole("heading", { name: "실제 선수 3D 리플레이" }).waitFor();
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
+  for (const field of ["선수", "구단", "경기 날짜", "상대팀", "구종", "구속", "볼카운트", "이닝", "타자", "투구 결과"]) {
+    await page.locator(".replay-details dt").getByText(field, { exact: true }).first().waitFor();
+  }
   assert.equal(await page.locator(".pitch-detail h3").count(), 2);
   const slider = page.getByRole("slider", { name: "비행 시간" });
   await page.getByRole("button", { name: "재생", exact: true }).click();
   await page.waitForFunction(() => Number(document.querySelector("input[type=range]").value) > 0);
-  await page.getByRole("button", { name: "포수 시점", exact: true }).click();
-  await page.getByRole("button", { name: "자유 시점", exact: true }).click();
+  await page.getByRole("button", { name: "처음으로", exact: true }).click();
+  assert.equal(await slider.inputValue(), "0");
+  for (const rate of ["1", "2", "0.5"]) {
+    await page.getByLabel("재생 속도", { exact: true }).selectOption(rate);
+    assert.equal(await page.getByLabel("재생 속도", { exact: true }).inputValue(), rate);
+  }
+  for (const name of ["포수 시점", "투수 시점", "1루 측면 시점", "3루 측면 시점", "상단 시점", "자유 시점"]) {
+    const camera = page.getByRole("button", { name, exact: true });
+    await camera.click();
+    assert.equal(await camera.getAttribute("aria-pressed"), "true");
+  }
   await capture("tracking.png");
   await page.getByRole("button", { name: "2D", exact: true }).click();
   await page.getByRole("img", { name: "2D 측면 투구 궤적" }).first().waitFor();
+  await page.getByRole("button", { name: "포수", exact: true }).click();
+  await page.getByRole("img", { name: "2D 포수 시점 투구 궤적" }).waitFor();
   assert.equal(await slider.count(), 1);
   await page.reload();
   await page.getByRole("heading", { name: "Pitch Tracking" }).waitFor();
   await page.waitForFunction(() => document.querySelectorAll(".pitch-detail").length === 2);
 
+  const pitcherTeam = first.inning_topbot === "Top" ? first.home_team : first.away_team;
+  await navigate(`/tracking?league=KBO&season=${kbo.season}`);
+  await page.getByLabel("구단", { exact: true }).selectOption(pitcherTeam);
+  await page.waitForURL(new RegExp(`team=${pitcherTeam}`));
+  await page.getByLabel("투수", { exact: true }).selectOption(String(first.pitcher_id));
+  await page.waitForURL(new RegExp(`player=${first.pitcher_id}`));
+  await page.locator(".scene canvas[data-ready=true]").waitFor();
+  const trackingRequests = [];
+  page.on("request", (request) => {
+    if (/\/pitches\/\d+\/trajectory/.test(request.url())) trackingRequests.push(request.url());
+  });
+  const choices = page.locator(".pitch-list button[aria-pressed=false]");
+  for (let count = 2; count <= 5; count++) {
+    await choices.first().click();
+    await page.waitForFunction((expected) => document.querySelectorAll(".replay-details h3").length === expected, count);
+  }
+  assert.equal(await choices.first().isDisabled(), true);
+  const uniqueRequests = new Set(trackingRequests);
+  assert.equal(trackingRequests.length, uniqueRequests.size, "never request an already selected trajectory");
+  assert.ok(uniqueRequests.size >= 2 && uniqueRequests.size <= 4, "request only newly selected, uncached pitches");
+  const requestsBeforeReselect = uniqueRequests.size;
+  const picked = page.locator(".pitch-list button[aria-pressed=true]").last();
+  const text = await picked.locator("span").textContent();
+  await picked.click();
+  await page.waitForFunction(() => document.querySelectorAll(".replay-details h3").length === 4);
+  await page.locator(".pitch-list button").filter({ hasText: text }).click();
+  await page.waitForFunction(() => document.querySelectorAll(".replay-details h3").length === 5);
+  assert.equal(trackingRequests.length, requestsBeforeReselect, "cached trajectory is reused after selection is restored");
+  await page.getByText("경기·날짜·구종 필터", { exact: true }).click();
+  await page.getByLabel("경기", { exact: true }).selectOption(String(game.game_id));
+  await page.waitForURL(new RegExp(`game=${game.game_id}`));
+  await page.getByLabel("구종", { exact: true }).selectOption(first.pitch_type);
+  await page.waitForFunction((type) => {
+    const choices = [...document.querySelectorAll(".pitch-list button span")];
+    return choices.length && choices.every((choice) => choice.textContent.startsWith(`${type} ·`));
+  }, first.pitch_type);
+
   const { items: pitchers } = await get(`analytics/pitchers?league=KBO&season=${kbo.season}&limit=2`);
   await navigate(`/players?league=KBO&season=${kbo.season}&player=${pitchers[0].player_id}&compare=${pitchers[1].player_id}`);
   await page.getByRole("heading", { name: "구종별 상세 지표" }).waitFor();
-  const compared = await page.locator("table tbody tr td:first-child").allTextContents();
+  const detailPanel = page.locator(".panel").filter({ has: page.getByRole("heading", { name: "구종별 상세 지표" }) });
+  const compared = await detailPanel.locator("table tbody tr td:first-child").allTextContents();
   assert.equal(new Set(compared).size, 2);
+  await page.getByRole("img", { name: "선수 기본 실루엣" }).waitFor();
+  const playerPitchLink = page.getByRole("link", { name: /^투구 \d+ 리플레이 열기$/ }).first();
+  const playerPitch = new URL(await playerPitchLink.getAttribute("href"), base).hash.split("pitch=").at(-1);
+  await playerPitchLink.click();
+  await page.locator(".pitch-detail h3").getByText(`#${playerPitch}`, { exact: false }).waitFor();
+  await page.waitForFunction(() => scrollY < 2);
 
   await navigate(`/matchup?league=KBO&season=${kbo.season}&player=${first.pitcher_id}&batter=${first.batter_id}`);
   await page.getByRole("heading", { name: "최근 맞대결 투구" }).waitFor();
@@ -89,9 +151,11 @@ try {
 
   await navigate(`/games?league=KBO&season=${kbo.season}&date=${game.game_date}&game=${game.game_id}`);
   await page.getByRole("heading", { name: "투구 로그" }).waitFor();
-  const firstPitchLink = page.locator("table a").first();
+  const firstPitchLink = page.getByRole("link", { name: `투구 ${first.pitch_id} 리플레이 열기` });
   await firstPitchLink.click();
   await page.getByRole("heading", { name: "Pitch Tracking" }).waitFor();
+  await page.locator(".scene canvas[data-ready=true]").waitFor();
+  await page.locator(".pitch-detail h3").getByText(`#${first.pitch_id}`, { exact: false }).waitFor();
   await page.goBack();
   await page.getByRole("heading", { name: "Game Analysis" }).waitFor();
 
@@ -107,6 +171,11 @@ try {
   assert.equal(await league.getByRole("link", { name: "MLB", exact: true }).getAttribute("aria-current"), "true");
   const mlbSummary = await get(`ui/overview?league=MLB&season=${mlb.season}`);
   assert.equal(await page.locator(".metric dd").nth(1).textContent(), mlbSummary.metrics.pitch_count.toLocaleString("ko-KR"));
+
+  await navigate(`/tracking?league=MLB&season=${mlb.season}`);
+  await page.getByText(/선택한 투구는 3D 재구성을 지원하지 않습니다/).waitFor();
+  assert.equal(await page.locator(".scene canvas").count(), 0);
+  await page.locator(".replay-details dt").getByText("상대팀", { exact: true }).waitFor();
 
   const overviewPath = /\/api\/v1\/ui\/overview/;
   const fakeHeaders = { "access-control-allow-origin": new URL(base).origin };
@@ -134,7 +203,7 @@ try {
   await phone.getByRole("navigation", { name: "주 메뉴" }).getByRole("link", { name: "Overview" }).tap();
   await phone.getByRole("heading", { name: "Overview", exact: true }).waitFor();
 
-  console.log("Live six-page UI, KBO/MLB parity, two real trajectories, playback, mobile controls, history and error states passed.");
+  console.log("Live six-page UI, KBO/MLB parity, team/pitcher filters, five real trajectories, cache, playback and MLB unsupported state, mobile controls, history and error states passed.");
   console.log(`First desktop load: KPIs ${Math.round(metricsTime)} ms, first Plotly SVG ${Math.round(chartTime)} ms.`);
 } finally {
   await browser.close();

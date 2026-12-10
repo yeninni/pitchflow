@@ -60,6 +60,7 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
   const [path] = selected;
+  useEffect(() => { window.scrollTo(0, 0); }, [path]);
   const link = (next, params = {}) => href(next, { league, ...params });
   const trackingTab = isSnapshot && path === "/tracking" ? route.params.get("tab") : null;
   const setFilters = (values) => {

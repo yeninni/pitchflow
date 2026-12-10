@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { api } from "../api/client.js";
-import { Plot, axes, mint } from "../components/Plot.jsx";
+import { Plot, axes, chartMuted, mint } from "../components/Plot.jsx";
 import {
   Heading, Metrics, Panel, Result, SeasonField, Select, SourceNotes, Table, TeamOptions,
   code, labelPlayer, n, percent, pitchColor, usePitchers, useRequest,
@@ -45,7 +45,7 @@ export default function Overview({ league, season, catalog, params, setFilters, 
             <Plot label="시즌별 투구 수 막대 그래프" data={[{
               type: "bar", x: data.seasons.map((row) => String(row.season)), y: data.seasons.map((row) => row.pitch_count),
               customdata: data.seasons.map((row) => row.game_count),
-              marker: { color: data.seasons.map((row) => String(row.season) === season ? mint : "#2e665f") },
+              marker: { color: data.seasons.map((row) => String(row.season) === season ? mint : chartMuted) },
               hovertemplate: "%{x} · %{y:,}구 · %{customdata:,}경기<extra></extra>",
             }]} layout={{ ...axes("시즌", "투구 수"), xaxis: { type: "category", title: "시즌" } }}
             onPick={(point) => point && setFilters({ season: point.x, type: "" })} />
@@ -55,7 +55,7 @@ export default function Overview({ league, season, catalog, params, setFilters, 
               <Plot className="donut" label="유효 구종 구성 도넛" data={[{
                 type: "pie", hole: 0.69, sort: false, textinfo: "none",
                 labels: classified.map((row) => row.pitch_type), values: classified.map((row) => row.pitch_count),
-                marker: { colors: classified.map((row) => pitchColor(row.pitch_type)), line: { color: "#101c2d", width: 2 } },
+                marker: { colors: classified.map((row) => pitchColor(row.pitch_type)), line: { color: "#ffffff", width: 2 } },
                 hovertemplate: "%{label} · %{value:,}구 · %{percent}<extra></extra>", showlegend: false,
               }]} layout={{ margin: { l: 3, r: 3, t: 10, b: 10 }, annotations: [{
                 text: `<b>${n(m.classified_count)}</b><br>분류된 투구`, showarrow: false, font: { size: 13 },

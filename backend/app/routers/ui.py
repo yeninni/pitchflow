@@ -11,7 +11,7 @@ from ..db import get_db
 from ..models.player import Player
 from ..schemas.api import League
 from ..schemas.tracking import TrajectoryReply
-from ..services.trajectory import reconstruct
+from ..services.trajectory import KBO_SCHEMA, reconstruct
 from .analytics import DATE_SCOPE, FIELDING_TEAM, Season, Team, season_window, items
 from .filters import dates, require_in_league
 
@@ -28,6 +28,7 @@ SCOPE = f"""
     WHERE g.league=:league AND {DATE_SCOPE} AND {ACTUAL}
 """
 TEAM_SCOPE = f"AND (CAST(:team AS text) IS NULL OR ({FIELDING_TEAM})=:team)"
+PITCHER_TEAM = "CASE p.inning_topbot WHEN 'Top' THEN g.home_team WHEN 'Bot' THEN g.away_team END"
 TYPE_SCOPE = "AND (CAST(:pitch_type AS text) IS NULL OR p.pitch_type=:pitch_type)"
 COORD_COLUMNS = "t.release_x_cm,t.release_y_cm,t.release_z_cm,t.vx_mps,t.vy_mps,t.vz_mps,t.ax_mps2,t.ay_mps2,t.az_mps2"
 HITS = ("single", "double", "triple", "home_run")
@@ -151,25 +152,34 @@ def pitch_list(
     batter_id: OptionalId = None, pitch_type: PitchType = None, tracking_only: bool = False,
     limit: Limit = 50, offset: Annotated[int, Query(ge=0)] = 0,
     inning: Annotated[int | None, Query(ge=1, le=99)] = None, sort: Literal["sequence","velocity"] = "sequence",
+    team: Team = None, game_date: date | None = None,
 ):
     if game_id is None and pitcher_id is None:
         raise HTTPException(422, "Select a game or pitcher.")
     params = season_window(league, season) | {
         "game_id": game_id, "pitcher_id": pitcher_id, "batter_id": batter_id, "pitch_type": pitch_type,
         "tracking_only": tracking_only, "limit": limit, "offset": offset, "inning": inning, "sort": sort,
+        "team": team, "game_date": game_date, "replay_schema": KBO_SCHEMA,
     }
     result = items(db, f"""
         SELECT p.pitch_id,p.game_id,g.game_date,g.home_team,g.away_team,p.source,p.pitcher_id,p.batter_id,
                pitcher.player_name AS pitcher_name,batter.player_name AS batter_name,p.inning,p.inning_topbot,
                p.at_bat_number,p.pitch_number,p.pitch_type,p.description,p.events,t.velocity_kmh,
                t.plate_x_cm,CASE WHEN {STORED_PAIR} THEN t.plate_z_cm END AS plate_z_cm,
-               c.balls,c.strikes,c.post_home_score,c.post_away_score
+               c.balls,c.strikes,c.post_home_score,c.post_away_score,
+               COALESCE(p.source='kbo-playbyplay' AND p.source_schema_version=:replay_schema
+                 AND t.release_x_cm IS NOT NULL AND t.release_y_cm IS NOT NULL AND t.release_z_cm IS NOT NULL
+                 AND t.vx_mps IS NOT NULL AND t.vy_mps < 0 AND t.vz_mps IS NOT NULL
+                 AND t.ax_mps2 IS NOT NULL AND t.ay_mps2 IS NOT NULL AND t.az_mps2 <= 0
+                 AND t.plate_x_cm IS NOT NULL, FALSE) AS replay_candidate
         FROM games g JOIN pitches p USING (game_id)
         LEFT JOIN tracking_data t USING (pitch_id) LEFT JOIN pitch_context c USING (pitch_id)
         JOIN players pitcher ON p.pitcher_id=pitcher.player_id
         JOIN players batter ON p.batter_id=batter.player_id
         WHERE g.league=:league AND {DATE_SCOPE} AND {ACTUAL} {TYPE_SCOPE}
+          AND (CAST(:team AS text) IS NULL OR ({PITCHER_TEAM})=:team)
           AND (CAST(:game_id AS int) IS NULL OR p.game_id=:game_id)
+          AND (CAST(:game_date AS date) IS NULL OR g.game_date=:game_date)
           AND (CAST(:pitcher_id AS int) IS NULL OR p.pitcher_id=:pitcher_id)
           AND (CAST(:batter_id AS int) IS NULL OR p.batter_id=:batter_id)
           AND (CAST(:inning AS int) IS NULL OR p.inning=:inning)
@@ -185,10 +195,14 @@ def pitch_list(
 def trajectory(pitch_id: Annotated[int, Path(gt=0, le=2_147_483_647)], db: Db, league: League = "KBO"):
     row = db.execute(text(f"""
         SELECT p.pitch_id,p.game_id,g.game_date,p.pitch_type,p.inning,p.inning_topbot,p.at_bat_number,p.pitch_number,
+               {PITCHER_TEAM} AS pitcher_team,
+               CASE p.inning_topbot WHEN 'Top' THEN g.away_team WHEN 'Bot' THEN g.home_team END AS opponent_team,
+               p.league,c.balls,c.strikes,
                p.source,p.source_schema_version,p.description,t.velocity_kmh,t.plate_x_cm,t.plate_z_cm,
                t.zone_top_cm,t.zone_bottom_cm,pitcher.player_name AS pitcher_name,batter.player_name AS batter_name,
                {COORD_COLUMNS}
         FROM pitches p JOIN games g USING (game_id) LEFT JOIN tracking_data t USING (pitch_id)
+        LEFT JOIN pitch_context c USING (pitch_id)
         JOIN players pitcher ON pitcher.player_id=p.pitcher_id
         JOIN players batter ON batter.player_id=p.batter_id
         WHERE p.pitch_id=:id AND p.league=:league AND {ACTUAL}

@@ -77,6 +77,15 @@ async function assertCameraChanges(page, canvas, engine) {
 
 async function verifySimulation(page, engine, width) {
   await page.goto(base);
+  await page.locator(".plot-wrap .main-svg").first().waitFor();
+  const colors = await page.evaluate(() => {
+    const style = getComputedStyle(document.documentElement);
+    const tokens = ["--background", "--panel", "--text", "--mint", "--border", "--muted"];
+    return tokens.map((token) => style.getPropertyValue(token).trim().toLowerCase());
+  });
+  assert.deepEqual(colors, ["#f5f7fa", "#ffffff", "#172b42", "#168c78", "#e2e8f0", "#64748b"]);
+  assert.equal(await page.locator(".plot").first().evaluate((plot) => plot._fullLayout.plot_bgcolor), "#ffffff");
+  await layouts(page);
   const entry = page.getByRole("link", { name: "3D 투구 데모 열기" });
   await entry.waitFor();
   await entry.tap();
@@ -105,7 +114,7 @@ async function verifySimulation(page, engine, width) {
     const { data } = ctx.getImageData(0, 0, pixels.width, pixels.height);
     let green = 0;
     for (let i = 0; i < data.length; i += 4) {
-      if (data[i + 1] > data[i] * 1.4 && data[i + 1] > data[i + 2] * 1.1) green++;
+      if (data[i + 1] > data[i] + 5 && data[i + 1] > data[i + 2] + 3) green++;
     }
     return green / (pixels.width * pixels.height);
   }, initial.toString("base64"));
@@ -197,9 +206,12 @@ for (const engine of browsers) {
 
         await page.goto(to("/tracking?league=MLB"));
         await page.getByRole("button", { name: "실제 데이터", exact: true }).tap();
+        await page.getByRole("heading", { name: "실제 선수 3D 리플레이" }).waitFor();
+        await page.getByText(/공개용 선수별 3D 트래킹의 재배포 권한을 확인하지 못했습니다/).waitFor();
         assert.equal(await page.getByRole("heading", { name: "시뮬레이션 투구장" }).count(), 0);
         await page.getByRole("heading", { name: "실제 투구 2D 영상 궤적" }).waitFor();
         await page.getByRole("img", { name: "2D 영상 투구 궤적" }).waitFor();
+        assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
         await page.getByRole("button", { name: "영상 재생" }).tap();
         await page.waitForFunction(() => Number(document.querySelector("input[type=range]").value) > 1);
         await page.getByLabel("촬영 표본").selectOption("video4_img76-90");
@@ -213,6 +225,8 @@ for (const engine of browsers) {
           await pick.setInputFiles(input);
           const canvas = page.getByRole("img", { name: "3D 재구성 궤적" });
           await page.locator("canvas[data-ready=true]").waitFor();
+          await page.waitForFunction(() => Number(document.querySelector(".flight-player input[type=range]").value) > 0);
+          await page.getByRole("button", { name: "처음으로" }).tap();
           await canvas.scrollIntoViewIfNeeded();
           const image = await canvas.screenshot();
           await assertCameraChanges(page, canvas, engine);
@@ -226,6 +240,10 @@ for (const engine of browsers) {
           await page.getByRole("img", { name: "2D 측면 투구 궤적" }).waitFor();
           await layouts(page);
         }
+        await page.goto(to("/data?league=KBO"));
+        await page.getByRole("heading", { name: "ETL 실행 집계" }).waitFor();
+        assert.ok(await page.locator("table tbody tr").count());
+        await layouts(page);
         assert.deepEqual(apiRequests, []);
         assert.deepEqual(errors, []);
         console.log(`${engine} ${browser.version()} ${width}×${height}: 3D field rendering, silhouette, gestures, pitch comparison, fallback, public routes and frame replay${input ? ", local real 3D and gestures" : ""} passed`);

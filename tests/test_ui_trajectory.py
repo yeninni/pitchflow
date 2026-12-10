@@ -109,3 +109,54 @@ def test_real_overview_matchup_and_context(real_client):
     data = real_client.get("/api/v1/ui/data?league=KBO").json()
     record = next(row for row in data["reconciliation"] if row["source"] == "kbo-playbyplay")
     assert (record["fetched"], record["accepted"], record["non_pitch"]) == (882837, 882451, 386)
+
+
+def test_replay_filters_and_selected_metadata_match_postgresql(real_client):
+    with engine.connect() as conn:
+        expected = conn.execute(text("""
+            SELECT p.pitch_id,p.pitcher_id,g.game_id,g.game_date,g.home_team,g.away_team,c.balls,c.strikes,
+                   pitcher.player_name AS pitcher_name,batter.player_name AS batter_name
+            FROM pitches p JOIN games g USING (game_id) JOIN tracking_data t USING (pitch_id)
+            LEFT JOIN pitch_context c USING (pitch_id)
+            JOIN players pitcher ON pitcher.player_id=p.pitcher_id
+            JOIN players batter ON batter.player_id=p.batter_id
+            WHERE p.league='KBO' AND p.inning_topbot='Top' AND g.home_team='HH'
+              AND g.game_date >= DATE '2026-01-01' AND t.release_y_cm IS NOT NULL
+            ORDER BY g.game_date DESC,p.game_id,p.at_bat_number,p.pitch_number LIMIT 1
+        """)).mappings().one()
+    params = {"league": "KBO", "season": 2026, "game_date": expected["game_date"], "pitcher_id": expected["pitcher_id"]}
+    game_params = {key: params[key] for key in ("league", "game_date", "pitcher_id")}
+    games = real_client.get("/api/v1/games", params=game_params | {"team": expected["home_team"]})
+    assert games.status_code == 200
+    assert expected["game_id"] in {game["game_id"] for game in games.json()["items"]}
+    opposing_games = real_client.get("/api/v1/games", params=game_params | {"team": expected["away_team"]}).json()["items"]
+    assert expected["game_id"] not in {game["game_id"] for game in opposing_games}
+    assert real_client.get("/api/v1/games", params={"league": "MLB", "pitcher_id": expected["pitcher_id"]}).json()["items"] == []
+    response = real_client.get("/api/v1/ui/pitches", params=params | {"team": expected["home_team"]})
+    assert response.status_code == 200
+    rows = response.json()["items"]
+    assert rows and all(row["game_date"] == str(expected["game_date"]) and row["home_team"] == "HH" for row in rows)
+    assert real_client.get("/api/v1/ui/pitches", params=params | {"team": "NO_TEAM"}).json()["items"] == []
+    reply = real_client.get(f"/api/v1/pitches/{expected['pitch_id']}/trajectory", params={"league": "KBO"}).json()
+    pitch = reply["pitch"]
+    assert pitch["league"] == "KBO"
+    assert pitch["pitcher_team"] == expected["home_team"] and pitch["opponent_team"] == expected["away_team"]
+    for field in ("balls", "strikes", "pitcher_name", "batter_name"):
+        assert pitch[field] == expected[field]
+    assert next(row for row in rows if row["pitch_id"] == pitch["pitch_id"])["replay_candidate"] is True
+    assert reply["trajectory"]["status"] == "ready"
+
+
+def test_mlb_metadata_remains_available_with_unsupported_replay(real_client):
+    season = real_client.get("/api/v1/ui/catalog", params={"league": "MLB"}).json()["items"][0]["season"]
+    game = real_client.get("/api/v1/games", params={"league": "MLB", "limit": 1}).json()["items"][0]
+    rows = real_client.get("/api/v1/ui/pitches", params={
+        "league": "MLB", "season": season, "game_id": game["game_id"], "limit": 1,
+    }).json()["items"]
+    row = rows[0]
+    assert row["replay_candidate"] is False
+    reply = real_client.get(f"/api/v1/pitches/{row['pitch_id']}/trajectory", params={"league": "MLB"}).json()
+    assert reply["trajectory"]["status"] == "unavailable"
+    assert reply["pitch"]["league"] == "MLB"
+    assert reply["pitch"]["pitcher_team"] in (game["home_team"], game["away_team"])
+    assert reply["pitch"]["balls"] == row["balls"]

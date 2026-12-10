@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from .api import League
+
 
 class PitchParameters(BaseModel):
     pitch_id: int
@@ -34,6 +36,11 @@ class PitchParameters(BaseModel):
     ax_mps2: float | None
     ay_mps2: float | None
     az_mps2: float | None
+    league: League | None = None
+    pitcher_team: str | None = None
+    opponent_team: str | None = None
+    balls: int | None = None
+    strikes: int | None = None
 
 
 class PathPoint(BaseModel):

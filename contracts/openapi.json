@@ -1061,6 +1061,17 @@
             ],
             "title": "Az Mps2"
           },
+          "balls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balls"
+          },
           "batter_name": {
             "anyOf": [
               {
@@ -1114,6 +1125,32 @@
             ],
             "title": "Inning Topbot"
           },
+          "league": {
+            "anyOf": [
+              {
+                "enum": [
+                  "KBO",
+                  "MLB"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "League"
+          },
+          "opponent_team": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opponent Team"
+          },
           "pitch_id": {
             "title": "Pitch Id",
             "type": "integer"
@@ -1143,6 +1180,17 @@
               }
             ],
             "title": "Pitcher Name"
+          },
+          "pitcher_team": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pitcher Team"
           },
           "plate_x_cm": {
             "anyOf": [
@@ -1213,6 +1261,17 @@
               }
             ],
             "title": "Source Schema Version"
+          },
+          "strikes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strikes"
           },
           "velocity_kmh": {
             "anyOf": [
@@ -2715,6 +2774,46 @@
               ],
               "title": "League",
               "type": "string"
+            }
+          },
+          {
+            "description": "경기에 실제 투구한 투수의 내부 ID",
+            "in": "query",
+            "name": "pitcher_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "maximum": 2147483647,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "경기에 실제 투구한 투수의 내부 ID",
+              "title": "Pitcher Id"
+            }
+          },
+          {
+            "description": "구단 코드",
+            "in": "query",
+            "name": "team",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "구단 코드",
+              "title": "Team"
             }
           },
           {
@@ -4538,6 +4637,41 @@
               ],
               "title": "Sort",
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "team",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Team"
+            }
+          },
+          {
+            "in": "query",
+            "name": "game_date",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Game Date"
             }
           }
         ],
