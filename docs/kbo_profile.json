@@ -1,0 +1,1366 @@
+{
+  "2023": {
+    "rows": 219934,
+    "games": 720,
+    "columns": 48,
+    "pitch_rows": 219839,
+    "no_pitch_rows": 95,
+    "date_min": "2023-04-01",
+    "date_max": "2023-10-17",
+    "duplicate_key_excess_rows": 0,
+    "duplicate_exact_excess_rows": 0,
+    "schema": {
+      "game_pk": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "game_date": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "home_team": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "away_team": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "inning": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "inning_topbot": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "at_bat_number": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitch_number": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "batter": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitcher": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "batter_name": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitcher_name": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "balls": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "strikes": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "outs_when_up": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "on_1b": {
+        "arrow_type": "large_string",
+        "null_rows": 138961,
+        "null_pct": 63.18305
+      },
+      "on_2b": {
+        "arrow_type": "large_string",
+        "null_rows": 174198,
+        "null_pct": 79.20467
+      },
+      "on_3b": {
+        "arrow_type": "string",
+        "null_rows": 196784,
+        "null_pct": 89.47411
+      },
+      "home_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "away_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitch_result": {
+        "arrow_type": "large_string",
+        "null_rows": 95,
+        "null_pct": 0.04319
+      },
+      "type": {
+        "arrow_type": "large_string",
+        "null_rows": 95,
+        "null_pct": 0.04319
+      },
+      "pitch_type": {
+        "arrow_type": "large_string",
+        "null_rows": 95,
+        "null_pct": 0.04319
+      },
+      "pitch_name": {
+        "arrow_type": "large_string",
+        "null_rows": 95,
+        "null_pct": 0.04319
+      },
+      "_naver_pitch_name": {
+        "arrow_type": "large_string",
+        "null_rows": 95,
+        "null_pct": 0.04319
+      },
+      "release_speed_kmh": {
+        "arrow_type": "double",
+        "null_rows": 95,
+        "null_pct": 0.04319
+      },
+      "plate_x": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "sz_top": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "sz_bot": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "release_pos_x": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "release_pos_y": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "release_pos_z": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "vx0": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "vy0": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "vz0": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "ax": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "ay": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "az": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "stand": {
+        "arrow_type": "large_string",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "plate_z": {
+        "arrow_type": "double",
+        "null_rows": 4394,
+        "null_pct": 1.99787
+      },
+      "events": {
+        "arrow_type": "large_string",
+        "null_rows": 419,
+        "null_pct": 0.19051
+      },
+      "post_home_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_away_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_outs": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "runs_scored": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_on_1b": {
+        "arrow_type": "large_string",
+        "null_rows": 114639,
+        "null_pct": 52.12427
+      },
+      "post_on_2b": {
+        "arrow_type": "large_string",
+        "null_rows": 158637,
+        "null_pct": 72.12937
+      },
+      "post_on_3b": {
+        "arrow_type": "string",
+        "null_rows": 188117,
+        "null_pct": 85.53339
+      }
+    },
+    "measurement_ranges_in_source_units": {
+      "plate_x": {
+        "min": -6.80308,
+        "p01": -1.9354961,
+        "median": 0.0015635,
+        "p99": 1.9630121999999997,
+        "max": 6.29304
+      },
+      "plate_z": {
+        "min": -3.1970601727893975,
+        "p01": -0.10175610986833551,
+        "median": 2.302416932448559,
+        "p99": 4.610925395684498,
+        "max": 7.62835166346877
+      },
+      "release_pos_x": {
+        "min": -4.26722,
+        "p01": -3.183701,
+        "median": -1.0970900000000001,
+        "p99": 2.5617022,
+        "max": 3.98272
+      },
+      "release_pos_y": {
+        "min": 50.0,
+        "p01": 50.0,
+        "median": 50.0,
+        "p99": 50.0,
+        "max": 50.0
+      },
+      "release_pos_z": {
+        "min": 1.40046,
+        "p01": 2.1274658,
+        "median": 5.75829,
+        "p99": 6.554637599999998,
+        "max": 8.56849
+      },
+      "vx0": {
+        "min": -16.3431,
+        "p01": -10.125366,
+        "median": 3.35249,
+        "p99": 11.848161,
+        "max": 20.2116
+      },
+      "vy0": {
+        "min": -145.388,
+        "p01": -138.00661,
+        "median": -124.294,
+        "p99": -102.44678000000002,
+        "max": -62.4357
+      },
+      "vz0": {
+        "min": -16.8895,
+        "p01": -10.013322,
+        "median": -3.60505,
+        "p99": 7.562017199999979,
+        "max": 16.5013
+      },
+      "ax": {
+        "min": -30.0386,
+        "p01": -20.324125,
+        "median": -3.19142,
+        "p99": 19.900702999999968,
+        "max": 33.2865
+      },
+      "ay": {
+        "min": 1.38244,
+        "p01": 15.136217,
+        "median": 26.4869,
+        "p99": 39.748848999999986,
+        "max": 50.2717
+      },
+      "az": {
+        "min": -55.6757,
+        "p01": -42.7767,
+        "median": -21.933950000000003,
+        "p99": -7.2921368000000015,
+        "max": 0.535531
+      },
+      "release_speed_kmh": {
+        "min": 69.0,
+        "p01": 113.0,
+        "median": 137.0,
+        "p99": 152.0,
+        "max": 160.0
+      }
+    },
+    "positive_az": 1,
+    "nonfinite_vectors": 0
+  },
+  "2024": {
+    "rows": 223326,
+    "games": 720,
+    "columns": 48,
+    "pitch_rows": 223233,
+    "no_pitch_rows": 93,
+    "date_min": "2024-03-23",
+    "date_max": "2024-10-01",
+    "duplicate_key_excess_rows": 0,
+    "duplicate_exact_excess_rows": 0,
+    "schema": {
+      "game_pk": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "game_date": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "home_team": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "away_team": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "inning": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "inning_topbot": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "at_bat_number": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitch_number": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "batter": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitcher": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "batter_name": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitcher_name": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "balls": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "strikes": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "outs_when_up": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "on_1b": {
+        "arrow_type": "large_string",
+        "null_rows": 140327,
+        "null_pct": 62.83505
+      },
+      "on_2b": {
+        "arrow_type": "large_string",
+        "null_rows": 177563,
+        "null_pct": 79.50843
+      },
+      "on_3b": {
+        "arrow_type": "string",
+        "null_rows": 198893,
+        "null_pct": 89.05949
+      },
+      "home_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "away_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitch_result": {
+        "arrow_type": "large_string",
+        "null_rows": 93,
+        "null_pct": 0.04164
+      },
+      "type": {
+        "arrow_type": "large_string",
+        "null_rows": 93,
+        "null_pct": 0.04164
+      },
+      "pitch_type": {
+        "arrow_type": "large_string",
+        "null_rows": 104,
+        "null_pct": 0.04657
+      },
+      "pitch_name": {
+        "arrow_type": "large_string",
+        "null_rows": 104,
+        "null_pct": 0.04657
+      },
+      "_naver_pitch_name": {
+        "arrow_type": "large_string",
+        "null_rows": 104,
+        "null_pct": 0.04657
+      },
+      "release_speed_kmh": {
+        "arrow_type": "double",
+        "null_rows": 93,
+        "null_pct": 0.04164
+      },
+      "plate_x": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "sz_top": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "sz_bot": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "release_pos_x": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "release_pos_y": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "release_pos_z": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "vx0": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "vy0": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "vz0": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "ax": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "ay": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "az": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "stand": {
+        "arrow_type": "large_string",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "plate_z": {
+        "arrow_type": "double",
+        "null_rows": 983,
+        "null_pct": 0.44016
+      },
+      "events": {
+        "arrow_type": "large_string",
+        "null_rows": 359,
+        "null_pct": 0.16075
+      },
+      "post_home_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_away_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_outs": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "runs_scored": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_on_1b": {
+        "arrow_type": "large_string",
+        "null_rows": 116417,
+        "null_pct": 52.12873
+      },
+      "post_on_2b": {
+        "arrow_type": "large_string",
+        "null_rows": 162036,
+        "null_pct": 72.55582
+      },
+      "post_on_3b": {
+        "arrow_type": "string",
+        "null_rows": 189916,
+        "null_pct": 85.03981
+      }
+    },
+    "measurement_ranges_in_source_units": {
+      "plate_x": {
+        "min": -6.12635,
+        "p01": -1.9651238,
+        "median": 0.014054,
+        "p99": 1.9985479999999989,
+        "max": 6.48673
+      },
+      "plate_z": {
+        "min": -3.258742264993571,
+        "p01": -0.07972296011228425,
+        "median": 2.397112544971388,
+        "p99": 4.786082594316429,
+        "max": 7.769741839429604
+      },
+      "release_pos_x": {
+        "min": -3.95637,
+        "p01": -3.0122522000000003,
+        "median": -1.0671,
+        "p99": 2.8798858,
+        "max": 3.86112
+      },
+      "release_pos_y": {
+        "min": 50.0,
+        "p01": 50.0,
+        "median": 50.0,
+        "p99": 50.0,
+        "max": 50.0
+      },
+      "release_pos_z": {
+        "min": 1.61066,
+        "p01": 3.3341726,
+        "median": 5.74743,
+        "p99": 6.633681199999999,
+        "max": 7.30026
+      },
+      "vx0": {
+        "min": -17.6743,
+        "p01": -11.143758,
+        "median": 3.14347,
+        "p99": 11.422573999999996,
+        "max": 21.3772
+      },
+      "vy0": {
+        "min": -143.772,
+        "p01": -137.38631999999998,
+        "median": -124.487,
+        "p99": -101.898,
+        "max": -75.5298
+      },
+      "vz0": {
+        "min": -22.8935,
+        "p01": -9.8166638,
+        "median": -3.3595,
+        "p99": 6.335670799999978,
+        "max": 14.023
+      },
+      "ax": {
+        "min": -33.7192,
+        "p01": -20.480463999999998,
+        "median": -3.10522,
+        "p99": 20.58019199999997,
+        "max": 49.6435
+      },
+      "ay": {
+        "min": 7.67103,
+        "p01": 15.899762,
+        "median": 25.5785,
+        "p99": 38.3333,
+        "max": 62.464
+      },
+      "az": {
+        "min": -54.9684,
+        "p01": -43.027206,
+        "median": -22.2577,
+        "p99": -6.7805342,
+        "max": 33.1373
+      },
+      "release_speed_kmh": {
+        "min": 0.0,
+        "p01": 112.0,
+        "median": 137.0,
+        "p99": 151.0,
+        "max": 158.0
+      }
+    },
+    "positive_az": 7,
+    "nonfinite_vectors": 0
+  },
+  "2025": {
+    "rows": 217971,
+    "games": 720,
+    "columns": 48,
+    "pitch_rows": 217849,
+    "no_pitch_rows": 122,
+    "date_min": "2025-03-22",
+    "date_max": "2025-10-04",
+    "duplicate_key_excess_rows": 0,
+    "duplicate_exact_excess_rows": 0,
+    "schema": {
+      "game_pk": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "game_date": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "home_team": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "away_team": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "inning": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "inning_topbot": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "at_bat_number": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitch_number": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "batter": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitcher": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "batter_name": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitcher_name": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "balls": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "strikes": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "outs_when_up": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "on_1b": {
+        "arrow_type": "large_string",
+        "null_rows": 139981,
+        "null_pct": 64.22001
+      },
+      "on_2b": {
+        "arrow_type": "large_string",
+        "null_rows": 174785,
+        "null_pct": 80.18727
+      },
+      "on_3b": {
+        "arrow_type": "string",
+        "null_rows": 195337,
+        "null_pct": 89.61605
+      },
+      "home_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "away_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitch_result": {
+        "arrow_type": "large_string",
+        "null_rows": 122,
+        "null_pct": 0.05597
+      },
+      "type": {
+        "arrow_type": "large_string",
+        "null_rows": 122,
+        "null_pct": 0.05597
+      },
+      "pitch_type": {
+        "arrow_type": "large_string",
+        "null_rows": 122,
+        "null_pct": 0.05597
+      },
+      "pitch_name": {
+        "arrow_type": "large_string",
+        "null_rows": 122,
+        "null_pct": 0.05597
+      },
+      "_naver_pitch_name": {
+        "arrow_type": "large_string",
+        "null_rows": 122,
+        "null_pct": 0.05597
+      },
+      "release_speed_kmh": {
+        "arrow_type": "double",
+        "null_rows": 122,
+        "null_pct": 0.05597
+      },
+      "plate_x": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "sz_top": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "sz_bot": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "release_pos_x": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "release_pos_y": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "release_pos_z": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "vx0": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "vy0": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "vz0": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "ax": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "ay": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "az": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "stand": {
+        "arrow_type": "large_string",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "plate_z": {
+        "arrow_type": "double",
+        "null_rows": 205,
+        "null_pct": 0.09405
+      },
+      "events": {
+        "arrow_type": "large_string",
+        "null_rows": 375,
+        "null_pct": 0.17204
+      },
+      "post_home_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_away_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_outs": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "runs_scored": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_on_1b": {
+        "arrow_type": "large_string",
+        "null_rows": 116893,
+        "null_pct": 53.62778
+      },
+      "post_on_2b": {
+        "arrow_type": "large_string",
+        "null_rows": 159136,
+        "null_pct": 73.00788
+      },
+      "post_on_3b": {
+        "arrow_type": "string",
+        "null_rows": 187057,
+        "null_pct": 85.81738
+      }
+    },
+    "measurement_ranges_in_source_units": {
+      "plate_x": {
+        "min": -8.92334,
+        "p01": -1.9316975,
+        "median": 0.023784,
+        "p99": 1.99253,
+        "max": 4.51835
+      },
+      "plate_z": {
+        "min": -3.428808902717359,
+        "p01": -0.1560465493129381,
+        "median": 2.3886054790548092,
+        "p99": 4.768221281915857,
+        "max": 7.759708898171722
+      },
+      "release_pos_x": {
+        "min": -3.91436,
+        "p01": -2.9179809999999997,
+        "median": -1.04173,
+        "p99": 2.6052735,
+        "max": 3.72999
+      },
+      "release_pos_y": {
+        "min": 50.0,
+        "p01": 50.0,
+        "median": 50.0,
+        "p99": 50.0,
+        "max": 50.0
+      },
+      "release_pos_z": {
+        "min": 1.55657,
+        "p01": 3.510088,
+        "median": 5.8097,
+        "p99": 6.7199205,
+        "max": 7.3934
+      },
+      "vx0": {
+        "min": -17.5494,
+        "p01": -10.223569999999999,
+        "median": 3.112625,
+        "p99": 11.063145000000016,
+        "max": 17.9962
+      },
+      "vy0": {
+        "min": -145.001,
+        "p01": -139.03235,
+        "median": -125.6435,
+        "p99": -101.72594999999998,
+        "max": -77.0546
+      },
+      "vz0": {
+        "min": -27.8404,
+        "p01": -10.268435,
+        "median": -3.50526,
+        "p99": 6.382395000000001,
+        "max": 14.7845
+      },
+      "ax": {
+        "min": -38.4737,
+        "p01": -21.628235,
+        "median": -3.494975,
+        "p99": 20.11457,
+        "max": 34.4159
+      },
+      "ay": {
+        "min": 6.75171,
+        "p01": 15.793745,
+        "median": 26.06845,
+        "p99": 38.806940000000004,
+        "max": 70.3419
+      },
+      "az": {
+        "min": -56.7407,
+        "p01": -45.0582,
+        "median": -22.5555,
+        "p99": -5.212239499999996,
+        "max": 51.1641
+      },
+      "release_speed_kmh": {
+        "min": 86.0,
+        "p01": 113.0,
+        "median": 140.0,
+        "p99": 155.0,
+        "max": 161.0
+      }
+    },
+    "positive_az": 54,
+    "nonfinite_vectors": 0
+  },
+  "2026": {
+    "rows": 221606,
+    "games": 720,
+    "columns": 48,
+    "pitch_rows": 221530,
+    "no_pitch_rows": 76,
+    "date_min": "2026-03-28",
+    "date_max": "2026-10-12",
+    "duplicate_key_excess_rows": 0,
+    "duplicate_exact_excess_rows": 0,
+    "schema": {
+      "game_pk": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "game_date": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "home_team": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "away_team": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "inning": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "inning_topbot": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "at_bat_number": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitch_number": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "batter": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitcher": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "batter_name": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitcher_name": {
+        "arrow_type": "large_string",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "balls": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "strikes": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "outs_when_up": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "on_1b": {
+        "arrow_type": "large_string",
+        "null_rows": 139589,
+        "null_pct": 62.98972
+      },
+      "on_2b": {
+        "arrow_type": "large_string",
+        "null_rows": 177027,
+        "null_pct": 79.88367
+      },
+      "on_3b": {
+        "arrow_type": "string",
+        "null_rows": 197516,
+        "null_pct": 89.12936
+      },
+      "home_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "away_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "pitch_result": {
+        "arrow_type": "large_string",
+        "null_rows": 76,
+        "null_pct": 0.0343
+      },
+      "type": {
+        "arrow_type": "large_string",
+        "null_rows": 76,
+        "null_pct": 0.0343
+      },
+      "pitch_type": {
+        "arrow_type": "large_string",
+        "null_rows": 77,
+        "null_pct": 0.03475
+      },
+      "pitch_name": {
+        "arrow_type": "large_string",
+        "null_rows": 77,
+        "null_pct": 0.03475
+      },
+      "_naver_pitch_name": {
+        "arrow_type": "large_string",
+        "null_rows": 77,
+        "null_pct": 0.03475
+      },
+      "release_speed_kmh": {
+        "arrow_type": "double",
+        "null_rows": 76,
+        "null_pct": 0.0343
+      },
+      "plate_x": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "sz_top": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "sz_bot": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "release_pos_x": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "release_pos_y": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "release_pos_z": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "vx0": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "vy0": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "vz0": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "ax": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "ay": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "az": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "stand": {
+        "arrow_type": "large_string",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "plate_z": {
+        "arrow_type": "double",
+        "null_rows": 166,
+        "null_pct": 0.07491
+      },
+      "events": {
+        "arrow_type": "large_string",
+        "null_rows": 377,
+        "null_pct": 0.17012
+      },
+      "post_home_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_away_score": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_outs": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "runs_scored": {
+        "arrow_type": "int64",
+        "null_rows": 0,
+        "null_pct": 0.0
+      },
+      "post_on_1b": {
+        "arrow_type": "large_string",
+        "null_rows": 115131,
+        "null_pct": 51.95302
+      },
+      "post_on_2b": {
+        "arrow_type": "large_string",
+        "null_rows": 161326,
+        "null_pct": 72.79857
+      },
+      "post_on_3b": {
+        "arrow_type": "string",
+        "null_rows": 189013,
+        "null_pct": 85.29237
+      }
+    },
+    "measurement_ranges_in_source_units": {
+      "plate_x": {
+        "min": -5.90197,
+        "p01": -1.9633254,
+        "median": 0.0099905,
+        "p99": 1.9922892999999982,
+        "max": 5.5184
+      },
+      "plate_z": {
+        "min": -2.885434774006679,
+        "p01": -0.18555883653775185,
+        "median": 2.369370523481554,
+        "p99": 4.730371415135619,
+        "max": 7.862291468472128
+      },
+      "release_pos_x": {
+        "min": -4.21401,
+        "p01": -2.9690035,
+        "median": -1.1458599999999999,
+        "p99": 2.862052999999996,
+        "max": 5.27598
+      },
+      "release_pos_y": {
+        "min": 50.0,
+        "p01": 50.0,
+        "median": 50.0,
+        "p99": 55.0,
+        "max": 55.0
+      },
+      "release_pos_z": {
+        "min": 2.26158,
+        "p01": 3.2458778999999995,
+        "median": 5.797915,
+        "p99": 6.693786599999999,
+        "max": 7.25821
+      },
+      "vx0": {
+        "min": -20.6057,
+        "p01": -10.722842,
+        "median": 3.2222850000000003,
+        "p99": 10.928009999999986,
+        "max": 17.9655
+      },
+      "vy0": {
+        "min": -145.722,
+        "p01": -139.226,
+        "median": -126.092,
+        "p99": -102.692,
+        "max": -77.6608
+      },
+      "vz0": {
+        "min": -28.2352,
+        "p01": -10.117361,
+        "median": -3.2820549999999997,
+        "p99": 6.849741999999983,
+        "max": 13.6926
+      },
+      "ax": {
+        "min": -33.2084,
+        "p01": -20.017205,
+        "median": -2.81102,
+        "p99": 21.094643999999995,
+        "max": 36.2694
+      },
+      "ay": {
+        "min": 2.33535,
+        "p01": 13.861739,
+        "median": 24.8043,
+        "p99": 38.334261,
+        "max": 67.327
+      },
+      "az": {
+        "min": -54.9238,
+        "p01": -43.322061,
+        "median": -21.97255,
+        "p99": -5.1377970000000035,
+        "max": 60.5989
+      },
+      "release_speed_kmh": {
+        "min": 86.0,
+        "p01": 114.0,
+        "median": 140.0,
+        "p99": 154.0,
+        "max": 162.0
+      }
+    },
+    "positive_az": 91,
+    "nonfinite_vectors": 0
+  }
+}

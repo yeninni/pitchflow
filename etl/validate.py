@@ -1,105 +1,117 @@
-"""데이터 품질 규칙. 경고와 적재 차단을 분리한다."""
+"""Validate a Statcast batch and distinguish rejection, deduplication and warnings."""
 
-from __future__ import annotations
+from dataclasses import dataclass, field
+from datetime import date
+import json
+from pathlib import Path
 
-from dataclasses import dataclass
-
+import numpy as np
 import pandas as pd
 
+from .collect import OBSERVED_COLUMNS, REQUIRED_COLUMNS
+from .transform import MEASUREMENTS, PITCH_KEY, numeric
 
-@dataclass
+RANGES = json.loads(Path(__file__).with_name("quality_ranges.json").read_text())
+PITCH_TYPES = set("CH CS CU EP FA FC FF FO FS FT KC KN PO SC SI SL ST SV".split())
+CONTACT_RESULTS = {"hit_into_play", "foul", "foul_bunt", "foul_tip", "bunt_foul_tip"}
+
+
+@dataclass(frozen=True)
 class CheckResult:
     rule: str
-    severity: str  # "error" | "warning"
+    severity: str
     evaluated: int
     failed: int
 
     @property
     def status(self) -> str:
-        if self.failed == 0:
-            return "pass"
-        return "fail" if self.severity == "error" else "warn"
+        return "pass" if self.failed == 0 else {"error": "fail", "warning": "warn"}[self.severity]
 
 
-REQUIRED_COLUMNS = ["game_id", "pitcher_id", "batter_id", "at_bat_number", "pitch_number", "game_date"]
+@dataclass
+class Validation:
+    checks: list[CheckResult]
+    rejected: dict[int, list[str]]
+    duplicates: set[int]
+    non_pitch: set[int] = field(default_factory=set)
 
 
-def check_required_columns(df: pd.DataFrame) -> CheckResult:
-    """DQ01: 필수 컬럼 누락."""
-    missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
-    return CheckResult("DQ01_required_columns", "error", len(REQUIRED_COLUMNS), len(missing))
+def check_required_columns(raw: pd.DataFrame, required=REQUIRED_COLUMNS) -> CheckResult:
+    return CheckResult("DQ01_required_columns", "error", len(required),
+                       len(required - set(raw.columns)))
 
 
-def check_key_types(df: pd.DataFrame) -> list[CheckResult]:
-    """DQ02~DQ04: 키 결측·타입, 순번 비양수."""
-    results = []
-    for col, rule in (
-        ("game_id", "DQ02_game_id"),
-        ("pitcher_id", "DQ03_pitcher_id"),
-        ("batter_id", "DQ03_batter_id"),
-    ):
-        failed = int(df[col].isna().sum()) if col in df else len(df)
-        results.append(CheckResult(rule, "error", len(df), failed))
+def run_all(
+    raw: pd.DataFrame, std: pd.DataFrame, day: date, *,
+    source_raw=None, required=REQUIRED_COLUMNS, observed=OBSERVED_COLUMNS,
+    measurements=MEASUREMENTS, pitch_types=PITCH_TYPES,
+) -> Validation:
+    original = raw if source_raw is None else source_raw
+    validation = Validation([check_required_columns(original, required)], {}, set())
 
-    if "at_bat_number" in df and "pitch_number" in df:
-        bad = (df["at_bat_number"].fillna(0) <= 0) | (df["pitch_number"].fillna(0) <= 0)
-        results.append(CheckResult("DQ04_sequence", "error", len(df), int(bad.sum())))
+    def record(rule: str, mask: pd.Series, *, severity="error", evaluated=len(raw), quarantine=True):
+        failures = mask.fillna(False)
+        validation.checks.append(CheckResult(rule, severity, evaluated, int(failures.sum())))
+        if severity == "error" and quarantine:
+            for index in failures[failures].index:
+                validation.rejected.setdefault(index, []).append(rule)
 
-    return results
-
-
-def check_duplicates(df: pd.DataFrame) -> tuple[CheckResult, pd.DataFrame]:
-    """DQ05: 투구 복합키 중복. 첫 행만 남긴다."""
-    keys = ["game_id", "at_bat_number", "pitch_number"]
-    if not all(k in df.columns for k in keys):
-        return CheckResult("DQ05_duplicate_key", "error", len(df), len(df)), df.iloc[0:0]
-
-    dup_mask = df.duplicated(subset=keys, keep="first")
-    return (
-        CheckResult("DQ05_duplicate_key", "error", len(df), int(dup_mask.sum())),
-        df[dup_mask],
+    record("DQ02_game_id", std.game_id.isna())
+    record("DQ03_player_ids", std[["pitcher_id", "batter_id"]].isna().any(axis=1))
+    record("DQ04_sequence", std[["at_bat_number", "pitch_number"]].isna().any(axis=1))
+    record("DQ06_requested_date", std.game_date.ne(day))
+    invalid_context = (
+        std.inning.isna() | ~std.inning_topbot.isin(["Top", "Bot"])
+        | std.description.isna() | ~raw["type"].isin(["B", "S", "X"])
+        | std.home_team.isna() | std.away_team.isna() | std.home_team.eq(std.away_team)
     )
+    for col, length in {"home_team": 8, "away_team": 8, "pitch_type": 8, "description": 64, "events": 64}.items():
+        invalid_context |= std[col].astype("string").str.len().gt(length).fillna(False)
+    record("DQ13_game_context", invalid_context)
 
+    conversion_error = pd.Series(False, index=raw.index)
+    for target, (source, factor) in measurements.items():
+        if source not in raw:
+            continue
+        converted = std[target].astype(float)
+        source_values = numeric(raw, source).astype(float)
+        # Match the scale and precision of the database numeric columns.
+        limit = 10_000 if target in {"velocity_kmh", "exit_velocity_kmh", "launch_angle_deg"} else 100_000
+        valid = np.isfinite(converted) & (converted.abs() < limit - 0.005)
+        valid &= np.isclose(converted / factor, source_values, rtol=1e-12, atol=1e-12)
+        conversion_error |= raw[source].notna() & ~valid
+    record("DQ10_measurement_conversion", conversion_error)
 
-def check_ranges(df: pd.DataFrame) -> list[CheckResult]:
-    """DQ07~DQ08: 구속·회전수·좌표 비정상 범위. 경고만."""
-    results = []
+    eligible = std.drop(index=list(validation.rejected))
+    teams = eligible.groupby("game_id")[["home_team", "away_team"]].transform("nunique")
+    record("DQ13_conflicting_game_teams", teams.gt(1).any(axis=1), evaluated=len(eligible))
+    eligible = std.drop(index=list(validation.rejected))
+    repeated = eligible.duplicated(PITCH_KEY, keep=False)
+    same_row = original.loc[eligible.index].duplicated(keep="first")
+    distinct = eligible.loc[~same_row]
+    conflicting_keys = distinct[distinct.duplicated(PITCH_KEY, keep=False)][PITCH_KEY]
+    conflicts = pd.MultiIndex.from_frame(eligible[PITCH_KEY]).isin(pd.MultiIndex.from_frame(conflicting_keys))
+    conflict_mask = pd.Series(conflicts, index=eligible.index)
+    record("DQ05_conflicting_key", conflict_mask, evaluated=len(eligible))
+    removed = repeated & same_row & ~conflict_mask
+    record("DQ05_exact_duplicate", removed, severity="warning", evaluated=len(eligible))
+    validation.duplicates = set(removed[removed].index)
 
-    if "velocity_kmh" in df:
-        v = df["velocity_kmh"]
-        bad = v.notna() & ((v < 80) | (v > 180))
-        results.append(CheckResult("DQ07_velocity_range", "warning", int(v.notna().sum()), int(bad.sum())))
+    for col in ("velocity_kmh", "spin_rate_rpm"):
+        values = std[col]
+        record(f"DQ07_{col}", values.notna() & ~values.between(*RANGES[col]),
+               severity="warning", evaluated=int(values.notna().sum()))
 
-    if "spin_rate_rpm" in df:
-        s = df["spin_rate_rpm"]
-        bad = s.notna() & ((s < 500) | (s > 4000))
-        results.append(CheckResult("DQ07_spin_range", "warning", int(s.notna().sum()), int(bad.sum())))
-
-    if "plate_x_cm" in df:
-        x = df["plate_x_cm"]
-        bad = x.notna() & (x.abs() > 150)
-        results.append(CheckResult("DQ08_plate_x_range", "warning", int(x.notna().sum()), int(bad.sum())))
-
-    return results
-
-
-def run_all(df: pd.DataFrame) -> tuple[list[CheckResult], pd.DataFrame]:
-    """모든 규칙을 실행하고 (결과 목록, 격리할 행)을 돌려준다."""
-    results = [check_required_columns(df)]
-    if results[0].failed:
-        return results, df.iloc[0:0]
-
-    results.extend(check_key_types(df))
-    dup_result, dup_rows = check_duplicates(df)
-    results.append(dup_result)
-    results.extend(check_ranges(df))
-
-    # 차단 규칙에 걸린 행을 격리 대상으로 모은다
-    bad_mask = (
-        df["game_id"].isna()
-        | df["pitcher_id"].isna()
-        | df["batter_id"].isna()
-        | (df["at_bat_number"].fillna(0) <= 0)
-        | (df["pitch_number"].fillna(0) <= 0)
-    )
-    return results, df[bad_mask]
+    positions = [col for col in RANGES if col.endswith("_cm")]
+    outside = pd.DataFrame({col: std[col].notna() & ~std[col].between(*RANGES[col]) for col in positions})
+    record("DQ08_position_range", outside.any(axis=1), severity="warning",
+           evaluated=int(std[positions].notna().any(axis=1).sum()))
+    contact_measured = std[["exit_velocity_kmh", "launch_angle_deg", "distance_m"]].notna().any(axis=1)
+    record("DQ09_contact_measurements", contact_measured & ~std.description.isin(CONTACT_RESULTS) & ~std.is_batted_ball,
+           severity="warning", evaluated=int(contact_measured.sum()))
+    if pitch_types is not None:
+        record("DQ12_pitch_type", std.pitch_type.notna() & ~std.pitch_type.isin(pitch_types),
+               severity="warning", evaluated=int(std.pitch_type.notna().sum()))
+    validation.checks.append(CheckResult("DQ12_schema_drift", "warning", len(observed | set(original)),
+                                         len(observed.symmetric_difference(original.columns))))
+    return validation

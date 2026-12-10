@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-09",
+  "environment": "Codex Cloud · PostgreSQL 16.16 · 로컬 HTTP",
+  "method": "경로별 1회 예열 후 12회 순차 요청 · p95 nearest-rank · 브라우저 검증 병행",
+  "scope": "KBO 4시즌 적재 후",
+  "items": [
+    {
+      "path": "/analytics/seasons?league=KBO",
+      "rows": 4,
+      "p50_ms": 2275.0,
+      "p95_ms": 4827.0
+    },
+    {
+      "path": "/analytics/teams?league=KBO&season=2025",
+      "rows": 10,
+      "p50_ms": 420.0,
+      "p95_ms": 587.6
+    },
+    {
+      "path": "/analytics/pitchers?league=KBO&season=2025&team=HH",
+      "rows": 23,
+      "p50_ms": 122.1,
+      "p95_ms": 201.3
+    },
+    {
+      "path": "/analytics/vectors?league=KBO&season=2026&team=HH",
+      "rows": 19,
+      "p50_ms": 182.4,
+      "p95_ms": 293.0
+    }
+  ]
+}

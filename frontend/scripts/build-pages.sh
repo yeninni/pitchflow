@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Build the static Pages artifact from a committed frontend and an approved aggregate snapshot.
+set -euo pipefail
+
+if [[ $# -ne 2 ]]; then
+  echo "Usage: $0 OUTPUT_DIRECTORY SUMMARY_JSON" >&2
+  exit 2
+fi
+
+repo="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+output="$(realpath -m "$1")"
+summary="$(realpath "$2")"
+source_commit="$(git -C "$repo" rev-parse HEAD)"
+source_tree="$(git -C "$repo" rev-parse 'HEAD^{tree}')"
+if [[ -n "$(git -C "$repo" status --porcelain --untracked-files=all -- frontend)" ]]; then
+  echo "Commit the frontend before building Pages." >&2
+  exit 1
+fi
+if [[ -d "$output" && -n "$(find "$output" -mindepth 1 -maxdepth 1 -print -quit)" ]]; then
+  echo "Choose an empty build output directory." >&2
+  exit 1
+fi
+
+node -e 'const s = JSON.parse(require("fs").readFileSync(process.argv[1])); if (s.version !== 1 || !s.seasons?.length || !Array.isArray(s.runs) || !Array.isArray(s.sources)) throw Error("Invalid summary snapshot");' "$summary"
+PAGES_BASE="${PAGES_BASE:-/pitchflow/}" VITE_DATA_MODE=snapshot npm --prefix "$repo/frontend" run build -- --outDir "$output"
+cp "$summary" "$output/summary.json"
+printf '{"version":1,"mode":"snapshot","source_commit":"%s","source_tree":"%s"}\n' \
+  "$source_commit" "$source_tree" > "$output/build-info.json"
+touch "$output/.nojekyll"

@@ -2,6 +2,8 @@
 
 from functools import lru_cache
 
+from sqlalchemy import URL
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,13 +16,20 @@ class Settings(BaseSettings):
     postgres_user: str = "pitchflow"
     postgres_password: str = "change-me"
 
+    cors_origins: list[str] = []
+    public_ui_only: bool = False
+
     raw_data_dir: str = "data/raw/statcast"
 
     @property
-    def database_url(self) -> str:
-        return (
-            f"postgresql+psycopg://{self.postgres_user}:{self.postgres_password}"
-            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
+    def database_url(self) -> URL:
+        return URL.create(
+            "postgresql+psycopg",
+            username=self.postgres_user,
+            password=self.postgres_password,
+            host=self.postgres_host,
+            port=self.postgres_port,
+            database=self.postgres_db,
         )
 
 

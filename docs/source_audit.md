@@ -1,0 +1,29 @@
+# KBO 데이터 출처 감사
+
+조사일 2026-12-09 UTC. 공개 사이트의 일정·기록, 이용약관, 저장소 README·파일 목록·스키마 설명과 데이터 카드를 확인했다. 처음에는 KBO 및 중계 사이트의 직접 입수를 보류했다. 이후 사용자가 지정한 CC BY 4.0 구조화 데이터셋의 게시본만 별도로 확인해 내려받았다.
+
+| 출처 | 확인한 범위와 필드 | 자동 수집 · 저장/가공 · 재배포 |
+|---|---|---|
+| KBO 공식 | 공개 일정 및 선수 타격 기록 화면을 확인했다. 경기 일정과 시즌 집계에 접근할 수 있었다. 이 조사에서 공개 투구 단위 다운로드, 구종·구속·좌표 피드, 공식 API 이용권은 확인하지 못했다. [경기 일정](https://www.koreabaseball.com/Schedule/Schedule.aspx) · [선수 기록](https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx) | 제16조의 자동화 수집 조항에서 사전 서면 동의 또는 공식 API 없이 대량·반복 수집을 금지한다. 수집 데이터의 재판매·재배포·타 플랫폼 연동·2차 가공도 제한한다. PITCHFLOW 적재·가공에 적용되는 별도 허가는 미확인이다. [KBO 이용약관](https://www.koreabaseball.com/Etc/Policy.aspx) |
+| 네이버 스포츠 | 공개 KBO 페이지와 서비스 이용약관에 접근했다. 현재 투구별 공식 다운로드, API 사용 허가 및 직접 공급되는 필드 사양은 확인하지 못했다. [네이버 스포츠](https://m.sports.naver.com/kbaseball/index) | 약관에 사전 허락 없는 자동화 수단으로 사람이 이용하도록 제공된 서비스를 부적절하게 사용하는 행위에 대한 제한이 있다. 스포츠 데이터의 자동 수집·영구 저장·재배포 허가를 확인하지 못했다. [네이버 이용약관](https://policy.naver.com/policy/service.html) |
+| KBO_VISION | README는 네이버 기반으로 2024–2025 및 일부 2026년 투구 단위, 구종, 구속, 위치를 설명한다. 25분할 존은 파생 범주다. 파일 목록에서 과거 CSV/JSON 이름을 확인했으며 실제 파일은 받지 않았다. [프로젝트 문서](https://github.com/dabinj/KBO_VISION) | 루트 라이선스 파일과 원출처 데이터 이용 허가를 확인하지 못했다. |
+| kbo_pbp_naver_sports / Hugging Face | README와 데이터 카드는 2023–2026년 정규시즌 투구별 공개본, 구종, km/h 구속, ft 좌표를 설명한다. 카드상 `plate_z`는 궤적으로 계산한 값이다. 2023년과 2024년 이후의 기준면이 다르다. [수집 사례](https://github.com/slothman3878/kbo_pbp_naver_sports) · [데이터 카드](https://huggingface.co/datasets/slothman3878/kbo_playbyplay) | 카드의 CC BY 4.0 표기와 원자료에 별도 권리·약관이 적용될 수 있다는 고지를 함께 확인했다. 원출처의 저장·가공·재배포 허가는 미확인이다. |
+| kbo-pitch-data | README는 2026년 롯데 정규시즌 참가 경기와 31열 월별 CSV를 설명한다. 문서에 원본 구종 기반 코드, 중계 구속 `speed_kmh`, 화면 정규화 좌표가 있다. CSV 및 Drive 폴더 내용은 받지 않았다. [프로젝트 문서](https://github.com/ekim56korea/kbo-pitch-data) · [필드·단위](https://github.com/ekim56korea/kbo-pitch-data/blob/main/docs/STATCAST_COMPARISON.md) | 외부 폴더 게시와 원출처의 수집·저장·가공·재배포 허가는 별개다. 루트 라이선스 및 원출처 허가를 확인하지 못했다. |
+
+## 다운로드한 공개 게시본
+
+- **저작자:** slothman3878. **제목:** KBO Play-by-Play, 2023–2026 (v0). **라이선스 표기:** CC BY 4.0. 카드에 따르면 네이버 스포츠 문자중계에서 파생한 구조화 이벤트이며, 일부 경기는 Daum 스포츠 문자중계로 복구됐다. 원문 중계 텍스트는 게시본에 포함되지 않았다고 명시한다. [데이터 카드](https://huggingface.co/datasets/slothman3878/kbo_playbyplay) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 공개된 파생 게시본 4개를 리비전 `e2cd82b064902a4d42de128de6bf9043e62c6d80`으로 고정했다. 자료형 명세와 체크섬도 보관했다. 검증 소스 저장소는 `95dced9c843eebe76d09da1712426b96eaef936a`을 확인했으며 수집 코드는 실행하지 않았다. [고정 데이터셋](https://huggingface.co/datasets/slothman3878/kbo_playbyplay/tree/e2cd82b064902a4d42de128de6bf9043e62c6d80/v0) · [검증 코드 리비전](https://github.com/slothman3878/kbo_pbp_naver_sports/tree/95dced9c843eebe76d09da1712426b96eaef936a)
+- 게시본의 CC BY 표기를 근거로 Cloud 로컬 개발 DB에서 다운로드·프로파일링·변환·집계를 수행했다. 데이터 카드는 원천 자료에 별도 권리와 이용약관이 적용될 수 있다고 명시한다. 중계 사이트 직접 자동 수집, 원천 자료 저장, 외부 데이터 서비스 배포, 원본·파생 데이터 재게시의 독립적인 권한은 이 조사에서 확인하지 못했다. 데이터 파일은 저장소에서 제외했다.
+- 관측 결과는 2,880경기, 882,837행, 48컬럼이다. 투구 없는 386행은 원본에 보관했으며 882,451구를 적재했다. 원본 구종, km/h 구속, ft 좌표·추적 위치, ft/s 및 ft/s² 벡터를 실제 Parquet에서 확인했다. `plate_z`는 궤적으로 계산된 값이다. 필드별 자료형과 결측률, 시즌별 통계는 [프로파일](kbo_profile.json)에서 확인할 수 있다.
+
+## 정적 공개 데모용 재배포 검토, 2026-12-10 UTC
+
+| 공개 자료 | 권리 근거 | 검증 범위 |
+|---|---|---|
+| Retrosheet 2024 포스트시즌 이벤트 파일 | Retrosheet는 제품 개발과 데이터 이전을 포함한 이용을 허용합니다. 명시된 영문 저작권 문구를 모든 관련 화면과 JSON에 표시합니다. [원천 이용 조건](https://www.retrosheet.org/notice.txt) | `2024post.zip` SHA-256 `346a0bc2a02fd64b843b6b0355bd6f88b701d0d24d7b21c0b059bfa6a4bcd7a0`. 2024 월드시리즈 5경기, 투구 결과 1,256건. [다운로드](https://www.retrosheet.org/events/2024post.zip) · [형식](https://www.retrosheet.org/eventfile.htm#3) |
+| Sumon 외의 카메라 실험 공 중심 라벨 | 원저자가 자체 촬영한 영상과 라벨에 CC BY 4.0을 적용합니다. 자체 촬영 라벨만 선택하고 출처, 저자, 라이선스와 변경 범위를 표시합니다. [Zenodo 레코드](https://doi.org/10.5281/zenodo.24597201) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `baseball_pitch_ball_detection_dataset.zip` SHA-256 `82d241cea3fdcf9d8f7562979d4d3fb4385481c39a9b5473390fec8880acb528`. 3개 연속 비행 구간의 단일 공 중심 55개. 공개 JSON에는 프레임 번호와 정규화한 원본 2D 공 중심만 있습니다. |
+| KBO Play-by-Play 원천과 Baseball Savant 트래킹 | 이번 확인에서도 선수별 측정 벡터의 공개 재배포 권한을 입증할 수 없었습니다. 리그·시즌 집계는 기존 공개 범위를 따릅니다. | 상세 투구와 운동 벡터는 전체 API 또는 열람 권한이 있는 사용자의 로컬 JSON에서 이용합니다. |
+| 기타 트래킹 후보 | `Baseball Trackman data 2020 to 2021 with different CORs`의 Zenodo 레코드는 파일 접근이 제한됩니다. Driveline OpenBiomechanics는 몸 동작 중심이고 데이터 이용에 별도 제한이 있습니다. | 이 출처에서 공개 사이트에 필요한 공의 3D 위치·속도·가속도 자료를 확보하지 못했습니다. [TrackMan 연구 레코드](https://doi.org/10.5281/zenodo.6359465) · [OpenBiomechanics 데이터 라이선스](https://github.com/DrivelineResearch/openbiomechanics/blob/main/LICENSE-DATA.md) |
+
+Retrosheet는 볼·스트라이크 등 실제 결과 코드를 제공하며 구종과 트래킹 벡터는 제공하지 않습니다. 플레이가 나뉠 때 반복되는 이전 코드, 견제 및 투구 없는 타이머 판정을 제거했습니다. 카메라 좌표의 원점은 영상 좌상단입니다. 미터·구속·3D로 변환할 수 있는 캘리브레이션은 제공되지 않습니다. 원본 MLB 중계·웹 영상·사진과 해당 라벨은 추출 대상에서 제외했습니다.

@@ -1,0 +1,89 @@
+# GitHub Pages 배포
+
+GitHub Pages는 Vite 정적 프론트만 서비스한다. 소스 파일, Parquet, CSV, PostgreSQL 연결 정보는 배포 아티팩트에 포함하지 않는다. 프론트는 해시 경로를 사용하므로 다음 URL을 직접 열거나 새로고침할 수 있다.
+
+```text
+https://<owner>.github.io/<repo>/#/tracking?league=KBO&season=2026
+```
+
+## 연결 순서
+
+1. 데이터 공개 범위와 원천 권한을 확인한다. 읽기 전용 FastAPI를 승인된 HTTPS 호스트에 배치하고 PostgreSQL은 해당 서버에서만 접근하도록 구성한다.
+2. 백엔드 프로세스에 `CORS_ORIGINS='["https://<owner>.github.io"]'`, `PUBLIC_UI_ONLY=true`를 지정한다. CORS는 경로를 제외한 정확한 origin을 사용한다. `PUBLIC_UI_ONLY`에서 격리 상세 요청은 404로 처리된다. 공개 API 앞단의 요청 제한과 인증은 호스팅 프록시에서 구성한다.
+3. 저장소의 **Settings → Pages → Source**를 GitHub Actions로 설정한다. 저장소 변수 `VITE_API_BASE`에 `https://<api-host>/api/v1`을 지정한다. 브라우저에서 읽는 공개 주소이므로 자격 증명을 넣지 않는다.
+4. **Actions → Publish frontend to GitHub Pages**를 수동 실행한다. 워크플로가 Pages 하위 경로를 받아 번들을 생성한다.
+
+라이브 API 방식을 채택했다. 로컬 개발에서는 Vite의 동일 출처 프록시를 사용한다. API 주소 설정과 React 라우팅을 분리했으므로 승인된 스냅샷을 추가할 때 API 클라이언트 계층에서 교체할 수 있다.
+
+## 로컬에서 빌드 형식 확인
+
+```bash
+PAGES_BASE=/pitchflow/ VITE_API_BASE=http://127.0.0.1:8101/api/v1 npm --prefix frontend run build
+PAGES_BASE=/pitchflow/ npm --prefix frontend run preview -- --host 127.0.0.1 --port 3001
+```
+
+위 예시에서는 백엔드 CORS에 `http://127.0.0.1:3001`을 정확히 허용한다. 실제 Pages 워크플로는 HTTPS API 주소를 요구한다.
+
+## 공개 스냅샷 배포 기록
+
+2026-12-09 UTC, 정적 집계판을 `gh-pages`의 루트에서 배포했다. 빌드 커밋은 `f8a8cb474fa2b2e9d668a6400bd8587043738622`이며 GitHub Pages 배포 작업이 성공했다. `main`과 기존 작업 브랜치는 그대로 유지했다. [공개 사이트](https://yeninni.github.io/pitchflow/) · [배포 작업](https://github.com/yeninni/pitchflow/actions/runs/48273078879)
+
+이 배포에서는 리그·시즌별 투구 집계와 ETL 상태별 집계만 사용한다. 상세 선수·경기·투구 및 3D는 승인된 데이터와 별도 API를 연결하는 기존 모드에서 제공한다. 공개 HTML, CSS/JS와 `summary.json`은 실제 사이트에서 개발 아티팩트와 바이트 단위로 대조했다.
+
+```bash
+build_dir="$(mktemp -d)"
+PAGES_BASE=/pitchflow/ VITE_DATA_MODE=snapshot npm --prefix frontend run build -- --outDir "$build_dir"
+python -m etl.export_public_summary "$build_dir/summary.json"
+touch "$build_dir/.nojekyll"
+```
+
+공개 집계는 실제 PostgreSQL의 읽기 전용 트랜잭션으로 생성한다. 파일의 기준 시각과 다운로드 출처는 화면에 표시된다.
+
+공개 주소의 Chromium 검증에서 시즌별 차트 렌더링과 KBO에서 MLB로의 전환을 확인했다.
+
+## 정적 상세 데모와 소스 버전 확인
+
+현재 공개 사이트는 `gh-pages` 브랜치 루트의 정적 파일을 배포합니다. 전체 API 모드는 위의 승인된 서버에 연결합니다. 정적 모드는 API 요청을 보내지 않으며 다음 공개 자료를 사용합니다.
+
+- **Overview / Data Engineering** · PostgreSQL에서 읽기 전용으로 추출한 KBO와 MLB의 시즌·처리 집계.
+- **Player Lab / Matchup / Game Analysis** · Retrosheet의 2024 월드시리즈 5경기, 투구 결과 코드 1,256건. 선수·타자·경기를 선택할 수 있으며 경기별 건수는 261 / 227 / 258 / 251 / 259건입니다. 구종·구속·공간 좌표는 제공되지 않습니다. [원천 이용 조건](https://www.retrosheet.org/notice.txt)
+- **Pitch Tracking** · 연구진 자체 촬영 3개 표본의 연속 55프레임에서 실제 공 중심의 2D 영상 좌표를 재생합니다. 경기 기록이나 선수와 식별자를 공유하지 않고, 화면의 재생 속도에서 물리적 구속을 계산할 수 없습니다. [카메라 자료](https://doi.org/10.5281/zenodo.24597201)
+- **Pitch Tracking 3D** · API 연동 모드와 정적 모드에서 같은 WebGL2 렌더러를 사용합니다. 정적 모드에서는 열람 권한이 있는 API 응답 파일을 로컬에서 선택합니다. `GET /api/v1/pitches/{id}/trajectory?league=KBO` 응답 한 건 또는 최대 다섯 건의 배열을 받습니다. 재생, 1개 포인터 회전, 2개 포인터 확대·축소, 카메라 프리셋과 WebGL2 미지원 시 2D 측면 자동 전환을 제공합니다. [트래킹 자료 범위](source_audit.md)
+
+### 정적 빌드 재현
+
+아래의 `summary.json`은 전체 DB가 준비된 작업 공간에서 생성합니다. GitHub Pages 아티팩트는 커밋된 소스에서 빌드하며 `build-info.json`에 소스 커밋과 트리 해시를 남깁니다.
+
+```bash
+summary="$(mktemp)"
+python -m etl.export_public_summary "$summary"
+npm --prefix frontend ci
+build_dir="$(mktemp -d)"
+frontend/scripts/build-pages.sh "$build_dir" "$summary"
+```
+
+출처가 고정된 공개 JSON을 재생성하려면 원본을 로컬에 내려받고 다음 명령을 실행합니다. 두 내보내기 명령은 원본 SHA-256을 검증합니다.
+
+```bash
+curl -fL https://www.retrosheet.org/events/2024post.zip -o /tmp/2024post.zip
+curl -fL 'https://zenodo.org/records/24597201/files/baseball_pitch_ball_detection_dataset.zip?download=1' -o /tmp/pitchflow-camera.zip
+python -m etl.export_retrosheet_demo /tmp/2024post.zip frontend/public/retrosheet-2024-ws.json
+python -m etl.export_camera_demo /tmp/pitchflow-camera.zip frontend/public/research-camera-flight.json
+```
+
+공개 테스트는 정적 파일을 서비스하는 URL에서 Node.js와 Playwright로 실행합니다. 테스트할 실데이터 궤적 파일 경로는 선택적으로 지정합니다. 해당 파일은 Git 및 Pages에 포함하지 않습니다.
+
+```bash
+PITCHFLOW_PUBLIC_URL=https://yeninni.github.io/pitchflow/ node frontend/tests/public-demo.smoke.mjs
+PITCHFLOW_PUBLIC_URL=https://yeninni.github.io/pitchflow/ PITCHFLOW_TRAJECTORY_JSON=/tmp/authorized-trajectory.json node frontend/tests/public-demo.smoke.mjs
+```
+
+### 2026-12-10 UTC 실행 기록
+
+| 단계 | 실제 확인 결과 |
+|---|---|
+| 공개 자료 추출 | 원본 SHA-256 검증 후 월드시리즈 5경기 1,256구 및 카메라 표본 3개 55프레임을 생성했습니다. |
+| PostgreSQL / API 회귀 | 실제 KBO Parquet와 MLB CSV 및 기존 PostgreSQL을 사용했습니다. `RUN_DB_TESTS=1 STATCAST_REAL_DIR=data/inbox KBO_REAL_DIR=data/kbo/hf-e2cd82b064902a4d42de128de6bf9043e62c6d80 python -m pytest -q` 결과 53개 통과, Starlette 의존성 폐기 예정 경고 1개. |
+| 전체 API 화면 | `npm --prefix frontend run test:smoke`로 실제 KBO·MLB 값 대조, 6페이지 이동, 실제 KBO 투구 두 건의 3D·2D와 재생, 브라우저 기록 및 빈 화면·오류 화면을 확인했습니다. |
+| 정적 화면과 모바일 | Chromium 156.0.8078.79 및 WebKit 26.5에서 375×667, 390×844, 430×932, 820×1180을 확인했습니다. 각 해상도에서 선수·맞대결·경기 필터, 2D 영상 재생, 실제 KBO 궤적 파일의 3D·2D 재생과 오버플로 여부를 확인했습니다. 두 엔진에서 WebGL 미지원 시 2D 자동 전환을 확인했습니다. |
+| 제스처 | Chromium의 터치 드래그 및 핀치 확대·축소, WebKit의 드래그 및 터치 포인터 이벤트 핸들러를 검증했습니다. 테스트는 Linux 브라우저 엔진의 터치·해상도 에뮬레이션입니다. |

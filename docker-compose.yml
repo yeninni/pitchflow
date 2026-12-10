@@ -1,13 +1,13 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: pitchflow-db
+    shm_size: 512mb
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-pitchflow}
       POSTGRES_USER: ${POSTGRES_USER:-pitchflow}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

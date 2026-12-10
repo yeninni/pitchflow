@@ -2,51 +2,94 @@
 
 from datetime import date
 
-from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import select
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Path, Query
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from ..db import get_db
+from ..schemas import api as contract
 from ..models.game import Game
+
+from .filters import dates, page, require_in_league
 
 router = APIRouter()
 
 
-@router.get("/games")
+def game_result(row):
+    return {
+        "game_id": row.game_id, "game_date": row.game_date, "home_team": row.home_team,
+        "away_team": row.away_team, "league": row.league, "source": row.source, "external_id": row.external_id,
+    }
+
+
+@router.get("/games", response_model=contract.Page[contract.Game])
 def list_games(
+    window: Annotated[dict, Depends(dates)],
     game_date: date | None = Query(None, description="경기 날짜 (YYYY-MM-DD)"),
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
+    league: contract.League = "MLB",
 ) -> dict:
-    stmt = select(Game)
+    stmt = select(Game).where(Game.league == league)
     if game_date:
         stmt = stmt.where(Game.game_date == game_date)
-    stmt = stmt.order_by(Game.game_date.desc()).limit(limit).offset(offset)
+    if window["start"] is not None:
+        stmt = stmt.where(Game.game_date >= window["start"])
+    if window["end"] is not None:
+        stmt = stmt.where(Game.game_date <= window["end"])
+    stmt = stmt.order_by(Game.game_date.desc(), Game.game_id).limit(limit).offset(offset)
     rows = db.scalars(stmt).all()
     return {
-        "items": [
-            {
-                "game_id": r.game_id,
-                "game_date": r.game_date.isoformat(),
-                "home_team": r.home_team,
-                "away_team": r.away_team,
-            }
-            for r in rows
-        ],
+        "items": [game_result(row) for row in rows],
         "limit": limit,
         "offset": offset,
     }
 
 
-@router.get("/games/{game_id}")
-def get_game(game_id: int, db: Session = Depends(get_db)) -> dict:
-    row = db.get(Game, game_id)
-    if row is None:
-        raise HTTPException(status_code=404, detail="game not found")
-    return {
-        "game_id": row.game_id,
-        "game_date": row.game_date.isoformat(),
-        "home_team": row.home_team,
-        "away_team": row.away_team,
-    }
+@router.get("/games/{game_id}", response_model=contract.Game, responses=contract.NOT_FOUND)
+def get_game(
+    game_id: Annotated[int, Path(gt=0, le=2_147_483_647)], db: Session = Depends(get_db),
+    league: contract.League = "MLB",
+) -> dict:
+    return game_result(require_in_league(db, Game, game_id, league, "game"))
+
+
+@router.get("/games/{game_id}/pitches", response_model=contract.Page[contract.Pitch], responses=contract.NOT_FOUND)
+def game_pitches(
+    game_id: Annotated[int, Path(gt=0, le=2_147_483_647)],
+    pagination: Annotated[dict, Depends(page)],
+    db: Annotated[Session, Depends(get_db)],
+    pitch_type: Annotated[str | None, Query(max_length=8)] = None,
+    league: contract.League = "MLB",
+) -> dict:
+    require_in_league(db, Game, game_id, league, "game")
+    rows = db.execute(text("""
+        SELECT p.*, t.velocity_kmh, t.spin_rate_rpm, t.plate_x_cm, t.plate_z_cm,
+               b.exit_velocity_kmh, b.launch_angle_deg, b.distance_m
+        FROM pitches p LEFT JOIN tracking_data t USING (pitch_id)
+        LEFT JOIN batted_balls b USING (pitch_id)
+        WHERE p.game_id = :game_id AND (CAST(:pitch_type AS text) IS NULL OR p.pitch_type = :pitch_type)
+        ORDER BY p.at_bat_number, p.pitch_number LIMIT :limit OFFSET :offset
+    """), pagination | {"game_id": game_id, "pitch_type": pitch_type}).mappings()
+    return {"items": [dict(row) for row in rows], **pagination}
+
+
+@router.get("/games/{game_id}/inning-summary", response_model=contract.Analysis[contract.InningSummary], responses=contract.NOT_FOUND)
+def inning_summary(
+    game_id: Annotated[int, Path(gt=0, le=2_147_483_647)],
+    db: Annotated[Session, Depends(get_db)],
+    league: contract.League = "MLB",
+) -> dict:
+    require_in_league(db, Game, game_id, league, "game")
+    rows = db.execute(text("""
+        SELECT p.inning, p.inning_topbot, COUNT(*) AS sample_count,
+               COUNT(t.velocity_kmh) AS velocity_sample_count, AVG(t.velocity_kmh) AS avg_velocity_kmh
+        FROM pitches p LEFT JOIN tracking_data t USING (pitch_id)
+        WHERE p.game_id = :game_id AND p.description NOT IN ('automatic_ball', 'automatic_strike')
+        GROUP BY p.inning, p.inning_topbot
+        ORDER BY p.inning, CASE WHEN p.inning_topbot = 'Top' THEN 0 ELSE 1 END
+    """), {"game_id": game_id}).mappings()
+    return {"items": [dict(row) for row in rows], "measurement_policy": "Averages exclude NULL."}

@@ -2,7 +2,8 @@
 
 ```mermaid
 flowchart TD
-    A[MLB Statcast] --> B[Python 날짜별 수집]
+    A[Baseball Savant CSV] --> B[출처 어댑터 및 날짜 분할]
+    K[KBO 고정 Parquet 또는 승인 CSV] --> B
     B --> C[Raw Parquet]
     C --> D[정제 및 표준화]
     D --> E{품질 검증}

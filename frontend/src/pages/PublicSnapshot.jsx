@@ -1,0 +1,61 @@
+import { Plot, axes, mint } from "../components/Plot.jsx";
+import { Heading, Metrics, Panel, Select, Table, n, percent } from "../components/shared.jsx";
+
+export default function PublicSnapshot({ path, title, league, season, setFilters, link, snapshot }) {
+  const rows = snapshot.seasons.filter((row) => row.league === league);
+  const selected = rows.find((row) => String(row.season) === season);
+  const tag = new Date(snapshot.captured_at).toLocaleString("ko-KR", { timeZone: "UTC" });
+  return <>
+    <Heading title={title}>{league} · 공개 스냅샷 · {tag} UTC</Heading>
+    {path === "/" && <p className="demo-scope">
+      <a href={link("/players", { league: "MLB" })}>2024 월드시리즈 공개 선수 분석</a>
+      {" · "}<a href={link("/tracking", { league: "MLB" })}>Pitch Tracking 데모</a>
+    </p>}
+    {path === "/" && selected && <>
+      <div className="filters">
+        <Select label="시즌" value={season} onChange={(value) => setFilters({ season: value })}>
+          {[...rows].reverse().map((row) => <option key={row.season}>{row.season}</option>)}
+        </Select>
+      </div>
+      <Metrics values={[
+        ["경기", n(selected.games), `${league} · ${season}`],
+        ["실제 투구", n(selected.pitches), "투구 수 기준"],
+        ["투수", n(selected.pitchers), "고유 투수 수"],
+        ["평균 구속", n(selected.avg_velocity_kmh), `km/h · 표본 ${n(selected.velocity_samples)}구`],
+      ]} />
+      <div className="dashboard-grid">
+        <Panel title="시즌별 투구 수" note="막대를 선택하면 시즌이 바뀝니다." className="span-7">
+          <Plot label="시즌별 투구 수 막대 그래프"
+            data={[{ type: "bar", x: rows.map((row) => String(row.season)), y: rows.map((row) => row.pitches),
+              marker: { color: rows.map((row) => String(row.season) === season ? mint : "#2e665f") } }]}
+            layout={{ ...axes("시즌", "실제 투구"), xaxis: { type: "category", title: "시즌" } }}
+            onPick={(point) => point && setFilters({ season: point.x })} />
+        </Panel>
+        <Panel title="트래킹 커버리지" note={`분모 · 실제 투구 ${n(selected.pitches)}구`} className="span-5">
+          <div className="coverage">{[
+            ["구속", selected.velocity_samples], ["플레이트 좌표", selected.plate_samples], ["속도·가속도 벡터", selected.vector_samples],
+          ].map(([label, count]) => <div key={label}>
+            <div><span>{label}</span><strong>{percent(count, selected.pitches, 2)}</strong></div>
+            <div className="bar-track"><i style={{ width: `${100 * count / selected.pitches}%` }} /></div>
+            <small>{n(count)}구 제공</small>
+          </div>)}</div>
+        </Panel>
+      </div>
+    </>}
+    {path === "/data" && <Panel title="ETL 실행 집계" note="정적 기록 · 전체 처리 이력">
+      <Table headers={["상태", "실행 횟수", "신규 적재 행", "격리 행"]}>
+        {snapshot.runs.filter((row) => row.league === league).map((row) => <tr key={row.status}>
+          <td>{({ success: "성공", failed: "실패", empty: "빈 결과", running: "실행 중" })[row.status] ?? row.status}</td>
+          <td>{n(row.runs)}</td><td>{n(row.inserted)}</td><td>{n(row.rejected)}</td>
+        </tr>)}
+      </Table>
+    </Panel>}
+    <ul className="sources">{snapshot.sources.filter((source) => source.league === league).map((source) => (
+      <li key={`${source.source}:${source.schema_version}`}>
+        {source.source === "kbo-playbyplay"
+          ? <a href="https://huggingface.co/datasets/slothman3878/kbo_playbyplay">KBO Play-by-Play · slothman3878</a>
+          : <a href="https://baseballsavant.mlb.com/statcast_search">MLB Statcast · Baseball Savant</a>}
+        {" · "}{source.schema_version}{source.revision && ` · ${source.revision.slice(0, 12)}`}
+      </li>))}</ul>
+  </>;
+}

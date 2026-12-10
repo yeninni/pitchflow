@@ -5,11 +5,12 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from ..db import get_db
+from ..schemas import api as contract
 
 router = APIRouter()
 
 
-@router.get("/health")
+@router.get("/health", response_model=contract.Health)
 def health(db: Session = Depends(get_db)) -> dict:
     db_ok = True
     detail = "ok"

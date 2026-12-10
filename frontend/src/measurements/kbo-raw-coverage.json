@@ -1,0 +1,790 @@
+{
+  "2023": {
+    "rows": 219934,
+    "fields": {
+      "game_pk": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "game_date": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "home_team": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "away_team": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "inning": {
+        "type": "int64",
+        "missing": 0
+      },
+      "inning_topbot": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "at_bat_number": {
+        "type": "int64",
+        "missing": 0
+      },
+      "pitch_number": {
+        "type": "int64",
+        "missing": 0
+      },
+      "batter": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "pitcher": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "batter_name": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "pitcher_name": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "balls": {
+        "type": "int64",
+        "missing": 0
+      },
+      "strikes": {
+        "type": "int64",
+        "missing": 0
+      },
+      "outs_when_up": {
+        "type": "int64",
+        "missing": 0
+      },
+      "on_1b": {
+        "type": "large_string",
+        "missing": 138961
+      },
+      "on_2b": {
+        "type": "large_string",
+        "missing": 174198
+      },
+      "on_3b": {
+        "type": "string",
+        "missing": 196784
+      },
+      "home_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "away_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "pitch_result": {
+        "type": "large_string",
+        "missing": 95
+      },
+      "type": {
+        "type": "large_string",
+        "missing": 95
+      },
+      "pitch_type": {
+        "type": "large_string",
+        "missing": 95
+      },
+      "pitch_name": {
+        "type": "large_string",
+        "missing": 95
+      },
+      "_naver_pitch_name": {
+        "type": "large_string",
+        "missing": 95
+      },
+      "release_speed_kmh": {
+        "type": "double",
+        "missing": 95
+      },
+      "plate_x": {
+        "type": "double",
+        "missing": 4394
+      },
+      "sz_top": {
+        "type": "double",
+        "missing": 4394
+      },
+      "sz_bot": {
+        "type": "double",
+        "missing": 4394
+      },
+      "release_pos_x": {
+        "type": "double",
+        "missing": 4394
+      },
+      "release_pos_y": {
+        "type": "double",
+        "missing": 4394
+      },
+      "release_pos_z": {
+        "type": "double",
+        "missing": 4394
+      },
+      "vx0": {
+        "type": "double",
+        "missing": 4394
+      },
+      "vy0": {
+        "type": "double",
+        "missing": 4394
+      },
+      "vz0": {
+        "type": "double",
+        "missing": 4394
+      },
+      "ax": {
+        "type": "double",
+        "missing": 4394
+      },
+      "ay": {
+        "type": "double",
+        "missing": 4394
+      },
+      "az": {
+        "type": "double",
+        "missing": 4394
+      },
+      "stand": {
+        "type": "large_string",
+        "missing": 4394
+      },
+      "plate_z": {
+        "type": "double",
+        "missing": 4394
+      },
+      "events": {
+        "type": "large_string",
+        "missing": 419
+      },
+      "post_home_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_away_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_outs": {
+        "type": "int64",
+        "missing": 0
+      },
+      "runs_scored": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_on_1b": {
+        "type": "large_string",
+        "missing": 114639
+      },
+      "post_on_2b": {
+        "type": "large_string",
+        "missing": 158637
+      },
+      "post_on_3b": {
+        "type": "string",
+        "missing": 188117
+      }
+    }
+  },
+  "2024": {
+    "rows": 223326,
+    "fields": {
+      "game_pk": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "game_date": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "home_team": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "away_team": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "inning": {
+        "type": "int64",
+        "missing": 0
+      },
+      "inning_topbot": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "at_bat_number": {
+        "type": "int64",
+        "missing": 0
+      },
+      "pitch_number": {
+        "type": "int64",
+        "missing": 0
+      },
+      "batter": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "pitcher": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "batter_name": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "pitcher_name": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "balls": {
+        "type": "int64",
+        "missing": 0
+      },
+      "strikes": {
+        "type": "int64",
+        "missing": 0
+      },
+      "outs_when_up": {
+        "type": "int64",
+        "missing": 0
+      },
+      "on_1b": {
+        "type": "large_string",
+        "missing": 140327
+      },
+      "on_2b": {
+        "type": "large_string",
+        "missing": 177563
+      },
+      "on_3b": {
+        "type": "string",
+        "missing": 198893
+      },
+      "home_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "away_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "pitch_result": {
+        "type": "large_string",
+        "missing": 93
+      },
+      "type": {
+        "type": "large_string",
+        "missing": 93
+      },
+      "pitch_type": {
+        "type": "large_string",
+        "missing": 104
+      },
+      "pitch_name": {
+        "type": "large_string",
+        "missing": 104
+      },
+      "_naver_pitch_name": {
+        "type": "large_string",
+        "missing": 104
+      },
+      "release_speed_kmh": {
+        "type": "double",
+        "missing": 93
+      },
+      "plate_x": {
+        "type": "double",
+        "missing": 983
+      },
+      "sz_top": {
+        "type": "double",
+        "missing": 983
+      },
+      "sz_bot": {
+        "type": "double",
+        "missing": 983
+      },
+      "release_pos_x": {
+        "type": "double",
+        "missing": 983
+      },
+      "release_pos_y": {
+        "type": "double",
+        "missing": 983
+      },
+      "release_pos_z": {
+        "type": "double",
+        "missing": 983
+      },
+      "vx0": {
+        "type": "double",
+        "missing": 983
+      },
+      "vy0": {
+        "type": "double",
+        "missing": 983
+      },
+      "vz0": {
+        "type": "double",
+        "missing": 983
+      },
+      "ax": {
+        "type": "double",
+        "missing": 983
+      },
+      "ay": {
+        "type": "double",
+        "missing": 983
+      },
+      "az": {
+        "type": "double",
+        "missing": 983
+      },
+      "stand": {
+        "type": "large_string",
+        "missing": 983
+      },
+      "plate_z": {
+        "type": "double",
+        "missing": 983
+      },
+      "events": {
+        "type": "large_string",
+        "missing": 359
+      },
+      "post_home_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_away_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_outs": {
+        "type": "int64",
+        "missing": 0
+      },
+      "runs_scored": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_on_1b": {
+        "type": "large_string",
+        "missing": 116417
+      },
+      "post_on_2b": {
+        "type": "large_string",
+        "missing": 162036
+      },
+      "post_on_3b": {
+        "type": "string",
+        "missing": 189916
+      }
+    }
+  },
+  "2025": {
+    "rows": 217971,
+    "fields": {
+      "game_pk": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "game_date": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "home_team": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "away_team": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "inning": {
+        "type": "int64",
+        "missing": 0
+      },
+      "inning_topbot": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "at_bat_number": {
+        "type": "int64",
+        "missing": 0
+      },
+      "pitch_number": {
+        "type": "int64",
+        "missing": 0
+      },
+      "batter": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "pitcher": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "batter_name": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "pitcher_name": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "balls": {
+        "type": "int64",
+        "missing": 0
+      },
+      "strikes": {
+        "type": "int64",
+        "missing": 0
+      },
+      "outs_when_up": {
+        "type": "int64",
+        "missing": 0
+      },
+      "on_1b": {
+        "type": "large_string",
+        "missing": 139981
+      },
+      "on_2b": {
+        "type": "large_string",
+        "missing": 174785
+      },
+      "on_3b": {
+        "type": "string",
+        "missing": 195337
+      },
+      "home_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "away_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "pitch_result": {
+        "type": "large_string",
+        "missing": 122
+      },
+      "type": {
+        "type": "large_string",
+        "missing": 122
+      },
+      "pitch_type": {
+        "type": "large_string",
+        "missing": 122
+      },
+      "pitch_name": {
+        "type": "large_string",
+        "missing": 122
+      },
+      "_naver_pitch_name": {
+        "type": "large_string",
+        "missing": 122
+      },
+      "release_speed_kmh": {
+        "type": "double",
+        "missing": 122
+      },
+      "plate_x": {
+        "type": "double",
+        "missing": 205
+      },
+      "sz_top": {
+        "type": "double",
+        "missing": 205
+      },
+      "sz_bot": {
+        "type": "double",
+        "missing": 205
+      },
+      "release_pos_x": {
+        "type": "double",
+        "missing": 205
+      },
+      "release_pos_y": {
+        "type": "double",
+        "missing": 205
+      },
+      "release_pos_z": {
+        "type": "double",
+        "missing": 205
+      },
+      "vx0": {
+        "type": "double",
+        "missing": 205
+      },
+      "vy0": {
+        "type": "double",
+        "missing": 205
+      },
+      "vz0": {
+        "type": "double",
+        "missing": 205
+      },
+      "ax": {
+        "type": "double",
+        "missing": 205
+      },
+      "ay": {
+        "type": "double",
+        "missing": 205
+      },
+      "az": {
+        "type": "double",
+        "missing": 205
+      },
+      "stand": {
+        "type": "large_string",
+        "missing": 205
+      },
+      "plate_z": {
+        "type": "double",
+        "missing": 205
+      },
+      "events": {
+        "type": "large_string",
+        "missing": 375
+      },
+      "post_home_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_away_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_outs": {
+        "type": "int64",
+        "missing": 0
+      },
+      "runs_scored": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_on_1b": {
+        "type": "large_string",
+        "missing": 116893
+      },
+      "post_on_2b": {
+        "type": "large_string",
+        "missing": 159136
+      },
+      "post_on_3b": {
+        "type": "string",
+        "missing": 187057
+      }
+    }
+  },
+  "2026": {
+    "rows": 221606,
+    "fields": {
+      "game_pk": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "game_date": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "home_team": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "away_team": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "inning": {
+        "type": "int64",
+        "missing": 0
+      },
+      "inning_topbot": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "at_bat_number": {
+        "type": "int64",
+        "missing": 0
+      },
+      "pitch_number": {
+        "type": "int64",
+        "missing": 0
+      },
+      "batter": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "pitcher": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "batter_name": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "pitcher_name": {
+        "type": "large_string",
+        "missing": 0
+      },
+      "balls": {
+        "type": "int64",
+        "missing": 0
+      },
+      "strikes": {
+        "type": "int64",
+        "missing": 0
+      },
+      "outs_when_up": {
+        "type": "int64",
+        "missing": 0
+      },
+      "on_1b": {
+        "type": "large_string",
+        "missing": 139589
+      },
+      "on_2b": {
+        "type": "large_string",
+        "missing": 177027
+      },
+      "on_3b": {
+        "type": "string",
+        "missing": 197516
+      },
+      "home_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "away_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "pitch_result": {
+        "type": "large_string",
+        "missing": 76
+      },
+      "type": {
+        "type": "large_string",
+        "missing": 76
+      },
+      "pitch_type": {
+        "type": "large_string",
+        "missing": 77
+      },
+      "pitch_name": {
+        "type": "large_string",
+        "missing": 77
+      },
+      "_naver_pitch_name": {
+        "type": "large_string",
+        "missing": 77
+      },
+      "release_speed_kmh": {
+        "type": "double",
+        "missing": 76
+      },
+      "plate_x": {
+        "type": "double",
+        "missing": 166
+      },
+      "sz_top": {
+        "type": "double",
+        "missing": 166
+      },
+      "sz_bot": {
+        "type": "double",
+        "missing": 166
+      },
+      "release_pos_x": {
+        "type": "double",
+        "missing": 166
+      },
+      "release_pos_y": {
+        "type": "double",
+        "missing": 166
+      },
+      "release_pos_z": {
+        "type": "double",
+        "missing": 166
+      },
+      "vx0": {
+        "type": "double",
+        "missing": 166
+      },
+      "vy0": {
+        "type": "double",
+        "missing": 166
+      },
+      "vz0": {
+        "type": "double",
+        "missing": 166
+      },
+      "ax": {
+        "type": "double",
+        "missing": 166
+      },
+      "ay": {
+        "type": "double",
+        "missing": 166
+      },
+      "az": {
+        "type": "double",
+        "missing": 166
+      },
+      "stand": {
+        "type": "large_string",
+        "missing": 166
+      },
+      "plate_z": {
+        "type": "double",
+        "missing": 166
+      },
+      "events": {
+        "type": "large_string",
+        "missing": 377
+      },
+      "post_home_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_away_score": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_outs": {
+        "type": "int64",
+        "missing": 0
+      },
+      "runs_scored": {
+        "type": "int64",
+        "missing": 0
+      },
+      "post_on_1b": {
+        "type": "large_string",
+        "missing": 115131
+      },
+      "post_on_2b": {
+        "type": "large_string",
+        "missing": 161326
+      },
+      "post_on_3b": {
+        "type": "string",
+        "missing": 189013
+      }
+    }
+  }
+}

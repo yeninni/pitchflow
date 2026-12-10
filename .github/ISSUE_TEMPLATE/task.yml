@@ -1,0 +1,34 @@
+name: 구현 작업
+description: 담당자와 검증 기준이 있는 작업을 등록합니다.
+title: "[영역] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 영역
+      options:
+        - 데이터·백엔드
+        - 프론트엔드
+        - 공통 계약·통합
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: 담당자
+      placeholder: "GitHub 계정과 리뷰 담당자"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 변경 범위와 선행 작업
+      placeholder: "디렉터리, 관련 이슈, 예상 PR 범위"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 완료 조건과 검증 명령
+    validations:
+      required: true

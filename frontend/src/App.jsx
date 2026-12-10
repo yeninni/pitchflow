@@ -1,52 +1,103 @@
 import { useEffect, useState } from "react";
-import { api } from "./api/client.js";
 
-const TABS = ["Overview", "Players", "Games", "Pipeline"];
+import { api } from "./api/client.js";
+import { Result, useRequest } from "./components/shared.jsx";
+import PublicDemo from "./pages/PublicDemo.jsx";
+import PublicSnapshot from "./pages/PublicSnapshot.jsx";
+import Overview from "./pages/Overview.jsx";
+import PlayerLab from "./pages/PlayerLab.jsx";
+import Tracking from "./pages/Tracking.jsx";
+import Matchup from "./pages/Matchup.jsx";
+import Games from "./pages/Games.jsx";
+import DataEngineering from "./pages/DataEngineering.jsx";
+import "./styles.css";
+
+const pages = [
+  ["/", "Overview", "▦", Overview],
+  ["/players", "Player Lab", "◎", PlayerLab],
+  ["/tracking", "Pitch Tracking", "∿", Tracking],
+  ["/matchup", "Matchup", "⇄", Matchup],
+  ["/games", "Game Analysis", "◷", Games],
+  ["/data", "Data Engineering", "▤", DataEngineering],
+];
+const isSnapshot = import.meta.env.VITE_DATA_MODE === "snapshot";
+
+async function getSnapshot(signal) {
+  const response = await fetch(`${import.meta.env.BASE_URL}summary.json`, { signal });
+  if (!response.ok) throw new Error(`스냅샷 HTTP ${response.status}`);
+  const snapshot = await response.json();
+  if (snapshot.version !== 1) throw new Error("스냅샷 형식을 지원하지 않습니다.");
+  return snapshot;
+}
+
+const readRoute = () => {
+  const [path, search = ""] = (window.location.hash.slice(1) || "/").split("?");
+  return { path, params: new URLSearchParams(search) };
+};
+
+function href(path, params = {}) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value != null && value !== "") query.set(key, value);
+  }
+  return `#${path}${query.size ? `?${query}` : ""}`;
+}
 
 export default function App() {
-  const [tab, setTab] = useState("Overview");
-  const [health, setHealth] = useState(null);
-  const [overview, setOverview] = useState(null);
-  const [error, setError] = useState(null);
-
+  const [route, setRoute] = useState(readRoute);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const league = route.params.get("league") === "MLB" ? "MLB" : "KBO";
+  const selected = pages.find(([path]) => path === route.path) ?? pages[0];
+  const Page = selected[3];
+  const catalog = useRequest(isSnapshot ? null : league, (signal) => api.catalog({ league }, signal));
+  const snapshot = useRequest(isSnapshot && (selected[0] === "/" || selected[0] === "/data") ? "snapshot" : null, getSnapshot);
   useEffect(() => {
-    api.health().then(setHealth).catch((e) => setError(e.message));
-    api.overview().then(setOverview).catch(() => {});
+    const onHash = () => {
+      setRoute(readRoute());
+      setMenuOpen(false);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, []);
-
+  const [path] = selected;
+  const link = (next, params = {}) => href(next, { league, ...params });
+  const setFilters = (values) => {
+    window.location.hash = link(path, { ...Object.fromEntries(route.params), ...values });
+  };
   return (
-    <div style={{ fontFamily: "system-ui, sans-serif", background: "#0b1a33", color: "#fff", minHeight: "100vh" }}>
-      <header style={{ padding: "18px 24px", borderBottom: "1px solid #1e3557" }}>
-        <strong>PITCHFLOW</strong>
-        <span style={{ marginLeft: 12, fontSize: 12, color: "#8fa8c8" }}>
-          개인 포트폴리오 · 두산베어스 공식 서비스 아님
-        </span>
+    <div className="workspace">
+      <header className="topbar">
+        <button className="mobile-menu" aria-expanded={menuOpen} aria-controls="page-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}>☰ 메뉴</button>
+        <a href={link("/")} className="brand"><span className="brand-mark">◈</span>PITCHFLOW</a>
+        <div className="league-switch" role="group" aria-label="리그">
+          {["KBO", "MLB"].map((item) => <a key={item} href={link(path, { league: item })}
+            aria-current={item === league ? "true" : undefined}>{item}</a>)}
+        </div>
       </header>
-      <nav style={{ display: "flex", gap: 8, padding: "12px 24px" }}>
-        {TABS.map((t) => (
-          <button key={t} onClick={() => setTab(t)}
-            style={{ padding: "8px 14px", borderRadius: 8, border: "1px solid #1e3557",
-              background: tab === t ? "#1f4f9c" : "transparent", color: "#fff", cursor: "pointer" }}>
-            {t}
-          </button>
-        ))}
-      </nav>
-      <main style={{ padding: "8px 24px 48px" }}>
-        {error && <p style={{ color: "#ff8a8a" }}>API 연결 실패: {error}</p>}
-        {tab === "Overview" && (
-          <section>
-            <p>DB 상태: {health ? (health.database.connected ? "연결됨" : "끊김") : "확인 중"}</p>
-            {overview ? (
-              <ul>
-                <li>적재 투구 수: {overview.pitch_count.toLocaleString()}</li>
-                <li>선수 수: {overview.player_count.toLocaleString()}</li>
-              </ul>
-            ) : (
-              <p style={{ color: "#8fa8c8" }}>적재된 데이터가 없습니다.</p>
-            )}
-          </section>
-        )}
-        {tab !== "Overview" && <p style={{ color: "#8fa8c8" }}>{tab} 화면은 구현 예정입니다.</p>}
+      <aside className={`sidebar ${menuOpen ? "expanded" : ""}`}>
+        <nav aria-label="주 메뉴" id="page-navigation">{pages.map(([item, label, icon]) => (
+          <a href={link(item, { season: route.params.get("season") })} key={item}
+            aria-current={path === item ? "page" : undefined}><span aria-hidden="true">{icon}</span>{label}</a>
+        ))}</nav>
+        <div className="sidebar-footer"><span className="status-dot" />{league} · {isSnapshot ? "공개 스냅샷" : "실제 트래킹 데이터"}
+          <p>독립 야구 데이터 분석 프로젝트</p>
+        </div>
+      </aside>
+      <main key={`${league}:${path}`} id="main-content">
+        {isSnapshot && path !== "/" && path !== "/data"
+          ? <PublicDemo {...{ path, league, setFilters, link }} title={selected[1]} params={route.params} />
+          : isSnapshot ? <Result request={snapshot}>{(data) => {
+          const seasons = data.seasons.filter((row) => row.league === league);
+          const requested = route.params.get("season");
+          const season = seasons.some((row) => String(row.season) === requested) ? requested : String(seasons.at(-1)?.season);
+          return <PublicSnapshot {...{ path, league, season, setFilters, link }} title={selected[1]} snapshot={data} />;
+        }}</Result> : <Result request={catalog}>{({ items }) => {
+          if (!items.length) return <p className="state">{league}에 적재된 경기 데이터가 없습니다.</p>;
+          const requested = route.params.get("season");
+          const season = items.some((row) => String(row.season) === requested) ? requested : String(items[0].season);
+          return <Page {...{ league, season, setFilters, link }} catalog={items} params={route.params} />;
+        }}</Result>}
       </main>
     </div>
   );

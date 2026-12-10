@@ -1,0 +1,12 @@
+{
+  "velocity_kmh": [95, 180],
+  "spin_rate_rpm": [50, 4000],
+  "release_x_cm": [-160, 160],
+  "release_z_cm": [0, 245],
+  "plate_x_cm": [-150, 150],
+  "plate_z_cm": [-90, 225],
+  "movement_x_cm": [-100, 100],
+  "movement_z_cm": [-100, 100],
+  "zone_top_cm": [60, 160],
+  "zone_bottom_cm": [15, 90]
+}
