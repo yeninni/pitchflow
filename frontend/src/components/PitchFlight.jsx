@@ -11,9 +11,6 @@ const initialCamera = { theta: views["자유 시점"][0], phi: views["자유 시
 const clamp = (value, lo, hi) => Math.max(lo, Math.min(hi, value));
 const point = ({ x_m, y_m, z_m }) => [x_m, y_m, z_m];
 const distance = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
-const halfPlate = 17 * 0.0254 / 2;
-const plate = [[0, 0, 0], [-halfPlate, halfPlate, 0], [-halfPlate, 2 * halfPlate, 0],
-  [halfPlate, 2 * halfPlate, 0], [halfPlate, halfPlate, 0], [0, 0, 0]];
 
 export function toFlightTrack({ pitch, trajectory }) {
   return {
@@ -56,9 +53,10 @@ function currentPoint(track, time) {
     + 0.5 * track.acceleration[i] * dt * dt);
 }
 
-function drawSide(canvas, tracks, time) {
+function drawProjection(canvas, tracks, time, projection) {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
+  if (!width || !height) return;
   const dpr = Math.min(devicePixelRatio || 1, 2);
   if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
     canvas.width = Math.round(width * dpr);
@@ -71,13 +69,14 @@ function drawSide(canvas, tracks, time) {
   const samples = tracks.flatMap((track) => track.points);
   const zMin = Math.min(0, ...samples.map((p) => Math.floor(p.z_m)));
   const zMax = Math.max(3, ...samples.map((p) => Math.ceil(p.z_m)));
-  const yMin = Math.min(0, ...samples.map((p) => Math.floor(p.y_m)));
-  const yMax = Math.max(19, ...samples.map((p) => Math.ceil(p.y_m)));
-  const horizontal = (y) => 34 + (yMax - y) * (width - 48) / (yMax - yMin);
+  const front = projection === "front";
+  const yMin = front ? -1 : Math.min(0, ...samples.map((p) => Math.floor(p.y_m)));
+  const yMax = front ? 1 : Math.max(19, ...samples.map((p) => Math.ceil(p.y_m)));
+  const horizontal = (value) => 34 + (front ? value - yMin : yMax - value) * (width - 48) / (yMax - yMin);
   const vertical = (z) => height - 34 - (z - zMin) * (height - 60) / (zMax - zMin);
   const trace = (positions, color, lineWidth = 1, stride = []) => {
     ctx.beginPath();
-    for (const [, y, z] of positions) ctx.lineTo(horizontal(y), vertical(z));
+    for (const [x, y, z] of positions) ctx.lineTo(horizontal(front ? x : y), vertical(z));
     ctx.strokeStyle = color;
     ctx.lineWidth = lineWidth;
     ctx.setLineDash(stride);
@@ -87,21 +86,27 @@ function drawSide(canvas, tracks, time) {
   ctx.font = "12px system-ui";
   ctx.fillStyle = "#a1b4cb";
   ctx.fillText("높이 (m)", 12, 18);
-  ctx.fillText("깊이 (m)", width - 61, height - 7);
+  ctx.fillText(front ? "좌우 (m)" : "깊이 (m)", width - 61, height - 7);
   const step = Math.max(1, Math.ceil((zMax - zMin) / 6));
   for (let heightM = zMin; heightM <= zMax; heightM += step) {
     trace([[0, yMin, heightM], [0, yMax, heightM]], "#23364b");
     ctx.fillText(String(heightM), 10, vertical(heightM) + 4);
   }
-  for (let depth = 0; depth <= yMax && depth >= yMin; depth += 5) {
-    trace([[0, depth, zMin], [0, depth, zMax]], "#23364b");
-    ctx.fillText(String(depth), horizontal(depth) - 4, height - 17);
+  for (let value = front ? -1 : 0; value <= yMax; value += front ? 0.5 : 5) {
+    trace([[value, value, zMin], [value, value, zMax]], "#23364b");
+    ctx.fillText(String(value), horizontal(value) - 4, height - 17);
+  }
+  const [low, high] = tracks[0].zone;
+  if (front && Number.isFinite(low) && Number.isFinite(high)) {
+    const half = 0.2159;
+    trace([[-half, 0, low], [half, 0, low], [half, 0, high],
+      [-half, 0, high], [-half, 0, low]], "#709d91", 1, [3, 3]);
   }
   for (const [index, track] of tracks.entries()) {
     trace(track.points.map(point), track.color, 2, index ? [2 + 2 * index, 3] : []);
-    const [, y, z] = currentPoint(track, time);
+    const [x, y, z] = currentPoint(track, time);
     ctx.beginPath();
-    ctx.arc(horizontal(y), vertical(z), 5, 0, 2 * Math.PI);
+    ctx.arc(horizontal(front ? x : y), vertical(z), 5, 0, 2 * Math.PI);
     ctx.fillStyle = track.color;
     ctx.fill();
     ctx.strokeStyle = "#f0f6fb";
@@ -110,67 +115,7 @@ function drawSide(canvas, tracks, time) {
   }
 }
 
-function webglScene(three, canvas, context, tracks) {
-  const renderer = new three.WebGLRenderer({ canvas, context });
-  renderer.setClearColor(0x0b1523);
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  const scene = new three.Scene();
-  const camera = new three.PerspectiveCamera(40, 1, 0.1, 100);
-  const vector = ([x, y, z]) => new three.Vector3(x, z, y);
-  const path = (positions, color, index = 0) => {
-    const material = index ? new three.LineDashedMaterial({ color, dashSize: 0.06 + index * 0.12, gapSize: 0.07 })
-      : new three.LineBasicMaterial({ color });
-    const line = new three.Line(new three.BufferGeometry().setFromPoints(positions.map(vector)), material);
-    if (index) line.computeLineDistances();
-    scene.add(line);
-  };
-  for (const x of [-2, -1, 0, 1, 2]) path([[x, 0, 0], [x, 18.44, 0]], x === 0 ? 0x496780 : 0x26394d);
-  for (const y of [0, 3, 6, 9, 12, 15, 18.44]) path([[-2, y, 0], [2, y, 0]], 0x26394d);
-  path(plate, 0xeaf1f8);
-  path([[-0.305, 18.44, 0], [0.305, 18.44, 0]], 0xa1b4cb);
-  const [low, high] = tracks[0].zone;
-  const y = tracks[0].plane;
-  if (Number.isFinite(low) && Number.isFinite(high)) {
-    path([[-halfPlate, y, low], [halfPlate, y, low], [halfPlate, y, high],
-      [-halfPlate, y, high], [-halfPlate, y, low]], 0x54d9bb);
-  }
-  const balls = tracks.map((track, index) => {
-    path(track.points.map(point), track.color, index);
-    const ball = new three.Mesh(new three.SphereGeometry(0.105, 12, 8), new three.MeshBasicMaterial({ color: track.color }));
-    scene.add(ball);
-    return ball;
-  });
-  const target = new three.Vector3(0, 0.9, 8.8);
-  let oldWidth, oldHeight;
-  return {
-    draw(settings, time) {
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      if (!width || !height) return;
-      if (width !== oldWidth || height !== oldHeight) {
-        renderer.setSize(width, height, false);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-        oldWidth = width;
-        oldHeight = height;
-      }
-      const radius = 28 * Math.max(1, 1.13 / camera.aspect) / settings.zoom;
-      camera.position.setFromSphericalCoords(radius, settings.phi, settings.theta).add(target);
-      camera.lookAt(target);
-      balls.forEach((ball, i) => ball.position.copy(vector(currentPoint(tracks[i], time))));
-      renderer.render(scene, camera);
-    },
-    dispose() {
-      scene.traverse((child) => {
-        child.geometry?.dispose();
-        child.material?.dispose();
-      });
-      renderer.dispose();
-    },
-  };
-}
-
-function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback }) {
+function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback, simulation, projection }) {
   const canvasRef = useRef(null);
   const renderer = useRef(null);
   const render = useRef(null);
@@ -178,8 +123,15 @@ function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback }) {
   render.current = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (mode === "2D") drawSide(canvas, tracks, time);
-    else renderer.current?.draw(camera, time);
+    if (mode === "2D") {
+      drawProjection(canvas, tracks, time, projection);
+      return;
+    }
+    try {
+      renderer.current?.draw(camera, time);
+    } catch {
+      fallback();
+    }
   };
 
   useEffect(() => {
@@ -190,14 +142,17 @@ function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback }) {
     const lost = (event) => { event.preventDefault(); fallback(); };
     if (mode === "3D") {
       canvas.addEventListener("webglcontextlost", lost);
-      import("three").then((three) => {
+      delete canvas.dataset.ready;
+      Promise.resolve().then(async () => {
         if (!active) return;
         const context = canvas.getContext("webgl2", { antialias: true, powerPreference: "default" });
         if (!context) {
           fallback();
           return;
         }
-        renderer.current = webglScene(three, canvas, context, tracks);
+        const { createFlightScene } = await import("./FlightScene.js");
+        if (!active) return;
+        renderer.current = createFlightScene(canvas, context, tracks, currentPoint, simulation);
         render.current();
         canvas.dataset.ready = "true";
       }).catch(() => { if (active) fallback(); });
@@ -210,13 +165,14 @@ function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback }) {
       renderer.current?.dispose();
       renderer.current = null;
     };
-  }, [mode, tracks, fallback]);
+  }, [mode, tracks, fallback, simulation]);
 
-  useEffect(() => { render.current(); }, [time, camera, mode]);
+  useEffect(() => { render.current(); }, [time, camera, mode, projection]);
 
   function pointerDown(event) {
     if (mode !== "3D" || event.button !== 0) return;
     const { pointerId, clientX: x, clientY: y, currentTarget } = event;
+    if (pointers.current.size >= 2) return;
     currentTarget.setPointerCapture(pointerId);
     pointers.current.set(pointerId, { x, y });
   }
@@ -240,20 +196,23 @@ function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback }) {
   }
 
   const release = (event) => pointers.current.delete(event.pointerId);
-  return <canvas ref={canvasRef} role="img" aria-label={mode === "3D" ? "3D 재구성 궤적" : "2D 측면 투구 궤적"}
+  const canvasLabel = mode === "3D" ? (simulation ? "3D 시뮬레이션 야구장과 투구 궤적" : "3D 재구성 궤적")
+    : (projection === "front" ? "2D 포수 시점 투구 궤적" : "2D 측면 투구 궤적");
+  return <canvas ref={canvasRef} role="img" aria-label={canvasLabel}
     data-camera={mode === "3D" ? `${camera.theta.toFixed(3)},${camera.phi.toFixed(3)},${camera.zoom.toFixed(3)}` : undefined}
     className={`flight-canvas ${mode === "3D" ? "orbit" : ""}`}
     onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={release} onPointerCancel={release}
     onLostPointerCapture={release} />;
 }
 
-export function FlightPlayer({ tracks }) {
+export function FlightPlayer({ tracks, simulation = false }) {
   const [mode, setMode] = useState("3D");
   const [available, setAvailable] = useState(true);
   const [view, setView] = useState("자유 시점");
   const [camera, setCamera] = useState(initialCamera);
   const [time, setTime] = useState(0);
-  const [rate, setRate] = useState(0.5);
+  const [rate, setRate] = useState(simulation ? 0.25 : 0.5);
+  const [projection, setProjection] = useState("side");
   const [playing, setPlaying] = useState(false);
   const current = useRef(time);
   current.current = time;
@@ -282,7 +241,7 @@ export function FlightPlayer({ tracks }) {
     setCamera({ theta, phi, zoom: 1 });
   };
   const zoom = (factor) => updateCamera((old) => ({ ...old, zoom: clamp(old.zoom * factor, 0.65, 5) }));
-  return <div className="flight-player">
+  return <div className={`flight-player ${simulation ? "simulation-flight" : ""}`}>
     <div className="flight-tools">
       <div className="segmented" role="group" aria-label="보기 방식">
         {["3D", "2D"].map((item) => <button key={item} disabled={item === "3D" && !available}
@@ -292,19 +251,24 @@ export function FlightPlayer({ tracks }) {
         <button aria-label="확대" onClick={() => zoom(1.24)}>＋</button>
         <button aria-label="축소" onClick={() => zoom(1 / 1.24)}>−</button>
       </div>}
+      {simulation && mode === "2D" && <div className="segmented" role="group" aria-label="2D 시점">
+        <button aria-pressed={projection === "side"} onClick={() => setProjection("side")}>측면</button>
+        <button aria-pressed={projection === "front"} onClick={() => setProjection("front")}>포수</button>
+      </div>}
     </div>
     <div className="scene flight-scene">
-      <FlightCanvas key={mode} {...{ mode, tracks, camera, time, fallback }} setCamera={updateCamera} />
+      <FlightCanvas key={mode} {...{ mode, tracks, camera, time, fallback, simulation, projection }} setCamera={updateCamera} />
+      {mode === "3D" && <span className="flight-loading" role="status">3D 장면 불러오는 중…</span>}
     </div>
-    {!available && <p className="footnote" role="status">이 브라우저에서는 WebGL 3D를 사용할 수 없어 2D 측면 궤적을 표시합니다.</p>}
+    {!available && <p className="footnote" role="status">이 브라우저에서는 WebGL 3D를 사용할 수 없어 2D 궤적을 표시합니다.</p>}
     {mode === "3D" && <p className="footnote">드래그로 회전 · 두 손가락 또는 ＋ / − 버튼으로 확대·축소</p>}
     <div className="playback">
       <button className="primary" onClick={() => { if (time >= duration) setTime(0); setPlaying(!playing); }}>
         {playing ? "일시정지" : "재생"}
       </button>
       <label><span className="sr-only">비행 시간</span><input type="range" min="0" max={duration} step="any"
-        value={time} onChange={(event) => { setPlaying(false); setTime(Number(event.target.value)); }} /></label>
-      <output aria-live="off">{Math.round(time * 1000)} / {Math.round(duration * 1000)} ms</output>
+        value={Math.min(time, duration)} onChange={(event) => { setPlaying(false); setTime(Number(event.target.value)); }} /></label>
+      <output aria-live="off">{Math.round(Math.min(time, duration) * 1000)} / {Math.round(duration * 1000)} ms</output>
       <Select label="재생 속도" value={rate} onChange={(value) => setRate(Number(value))}>
         {[0.25, 0.5, 1].map((value) => <option key={value} value={value}>{value}x</option>)}
       </Select>

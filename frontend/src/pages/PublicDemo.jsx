@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Heading, Metrics, Pager, Panel, Result, Select, Table, n, useRequest } from "../components/shared.jsx";
+import PlayerSilhouette from "../components/PlayerSilhouette.jsx";
+import SimulationDemo from "../components/SimulationDemo.jsx";
 import CameraDemo from "../components/CameraDemo.jsx";
 import { FlightPlayer, readFlightFile } from "../components/PitchFlight.jsx";
 
@@ -87,6 +89,9 @@ function Matches({ data, path, params, setFilters, link }) {
     }
   }
   return <>
+    {path === "/players" && <div className="public-player-profile">
+      <PlayerSilhouette /><div><h2>{players[pitcher]}</h2><p>Retrosheet · 월드시리즈 투수 기록</p></div>
+    </div>}
     <div className="filters demo-filters">
       {path === "/games" ? (
         <Select label="경기" value={game.id} onChange={(value) => setFilters({ game: value })}>
@@ -154,27 +159,36 @@ function TrackingDemo() {
 }
 
 export default function PublicDemo({ path, title, league, params, setFilters, link }) {
-  const demo = useRequest(league === "MLB" ? "retrosheet-2024-ws" : null, loadDemo);
+  const tracking = path === "/tracking";
+  const real = !tracking || params.get("tab") === "real";
+  const demo = useRequest(league === "MLB" && real ? "retrosheet-2024-ws" : null, loadDemo);
   return <>
-    <Heading title={title}>{league} · 공개 정적 데모</Heading>
-    {league === "KBO" && <Panel title="KBO 공개 범위">
-      <p>공개 사이트의 KBO 데이터는 시즌 집계에서 볼 수 있습니다. 선수·투구별 공개에 필요한 원천 이용 조건을 확인 중입니다.</p>
-      <a className="button" href={link(path, { league: "MLB" })}>MLB 월드시리즈 데모 보기</a>
-    </Panel>}
-    {league === "MLB" && <Result request={demo}>{(data) => <>
-      <section className="demo-scope" aria-label="공개 데이터 범위">
-        <strong>{data.competition} · {n(data.games.length)}경기 · {n(count(data.games.flatMap((game) => game.plays)))}구</strong>
-        <p>실제 경기의 투구 결과 표본입니다. 구종, 구속, 좌표 및 운동 벡터는 이 자료에서 제공되지 않습니다.</p>
-        <p lang="en">{data.source.notice}</p>
-        <div className="inline"><a href={data.source.terms}>재배포 조건</a><a href={data.source.format}>기록 형식</a></div>
-      </section>
-      {path === "/tracking" ? (
-        <details className="demo-scope">
-          <summary>월드시리즈 투구 결과 분포</summary>
-          <OutcomeBars plays={data.games.flatMap((game) => game.plays)} />
-        </details>
-      ) : <Matches {...{ data, path, params, setFilters, link }} />}
-    </>}</Result>}
-    {path === "/tracking" && <TrackingDemo />}
+    <Heading title={title}>{tracking ? "구종별 궤적을 비교하고 투구 장면을 재생하세요." : `${league} · 공개 정적 데모`}</Heading>
+    {tracking && <div className="tracking-tabs" role="group" aria-label="투구 데이터 종류">
+      <button aria-pressed={!real} onClick={() => setFilters({ tab: null })}>3D 시뮬레이션</button>
+      <button aria-pressed={real} onClick={() => setFilters({ tab: "real" })}>실제 데이터</button>
+    </div>}
+    {!real && <SimulationDemo />}
+    {real && <>
+      {league === "KBO" && <Panel title="KBO 공개 범위">
+        <p>공개 사이트의 KBO 데이터는 시즌 집계에서 볼 수 있습니다. 선수·투구별 공개에 필요한 원천 이용 조건을 확인 중입니다.</p>
+        <a className="button" href={link(path, { league: "MLB", tab: tracking ? "real" : null })}>MLB 월드시리즈 데모 보기</a>
+      </Panel>}
+      {league === "MLB" && <Result request={demo}>{(data) => <>
+        <section className="demo-scope" aria-label="공개 데이터 범위">
+          <strong>{data.competition} · {n(data.games.length)}경기 · {n(count(data.games.flatMap((game) => game.plays)))}구</strong>
+          <p>실제 경기의 투구 결과 표본입니다. 구종, 구속, 좌표 및 운동 벡터는 이 자료에서 제공되지 않습니다.</p>
+          <p lang="en">{data.source.notice}</p>
+          <div className="inline"><a href={data.source.terms}>재배포 조건</a><a href={data.source.format}>기록 형식</a></div>
+        </section>
+        {path === "/tracking" ? (
+          <details className="demo-scope">
+            <summary>월드시리즈 투구 결과 분포</summary>
+            <OutcomeBars plays={data.games.flatMap((game) => game.plays)} />
+          </details>
+        ) : <Matches {...{ data, path, params, setFilters, link }} />}
+      </>}</Result>}
+      {tracking && <TrackingDemo />}
+    </>}
   </>;
 }

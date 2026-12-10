@@ -1,3 +1,4 @@
+import PlayerSilhouette from "../components/PlayerSilhouette.jsx";
 import { Plot, axes, mint } from "../components/Plot.jsx";
 import { Heading, Metrics, Panel, Select, Table, n, percent } from "../components/shared.jsx";
 
@@ -7,10 +8,12 @@ export default function PublicSnapshot({ path, title, league, season, setFilters
   const tag = new Date(snapshot.captured_at).toLocaleString("ko-KR", { timeZone: "UTC" });
   return <>
     <Heading title={title}>{league} · 공개 스냅샷 · {tag} UTC</Heading>
-    {path === "/" && <p className="demo-scope">
-      <a href={link("/players", { league: "MLB" })}>2024 월드시리즈 공개 선수 분석</a>
-      {" · "}<a href={link("/tracking", { league: "MLB" })}>Pitch Tracking 데모</a>
-    </p>}
+    {path === "/" && <section className="tracking-feature">
+      <PlayerSilhouette size={64} />
+      <div><h2>3D 투구 시뮬레이션</h2><p>가상 투구로 구종별 궤적과 카메라 시점을 비교하세요.</p>
+        <a href={link("/players", { league: "MLB" })}>월드시리즈 선수 분석</a></div>
+      <a className="button primary" href={link("/tracking")}>3D 투구 데모 열기 <span aria-hidden="true">→</span></a>
+    </section>}
     {path === "/" && selected && <>
       <div className="filters">
         <Select label="시즌" value={season} onChange={(value) => setFilters({ season: value })}>

@@ -206,3 +206,44 @@ tbody tr:hover { background: #14243a; }
 }
 
 .demo-tracking { display: grid; gap: 14px; margin-top: 14px; }
+
+.player-silhouette { display: block; flex: none; object-fit: contain; }
+.public-player-profile, .simulation-profile { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.public-player-profile { margin: 0 0 15px; }
+.public-player-profile p, .simulation-profile p, .tracking-feature p { margin: 4px 0 0; color: var(--muted); }
+.tracking-feature {
+  margin: 0 0 18px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: 14px; padding: 15px 18px; border-radius: 9px; border: 1px solid #305450; background: #142935;
+}
+.tracking-feature .button { color: #071a1b; background: var(--mint); border-color: var(--mint); text-align: center; }
+.tracking-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 15px; }
+.tracking-tabs > button { min-height: 44px; }
+.simulation-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(185px, 245px); gap: 14px; align-items: start; }
+.simulation-stage { background: #111e2d; }
+.simulation-stage h2 { font-size: 1.24rem; }
+.simulation-arsenal { background: #112230; }
+.simulation-choices { display: grid; gap: 7px; margin: 14px 0 8px; }
+.simulation-choices button {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 8px; min-height: 44px;
+  text-align: start; white-space: normal;
+}
+.simulation-choices button:disabled[aria-pressed="true"] { opacity: .84; }
+.simulation-choices small { color: var(--muted); font-size: .75rem; }
+.simulation-swatch { width: 9px; height: 9px; border-radius: 50%; }
+.flight-scene { position: relative; }
+.flight-loading { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: var(--muted); }
+.flight-canvas[data-ready="true"] + .flight-loading { display: none; }
+.simulation-flight .flight-canvas { height: clamp(292px, 49vw, 524px); }
+.simulation-flight .playback > .primary { min-height: 42px; }
+
+@media (max-width: 1020px) {
+  .simulation-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .simulation-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 550px) {
+  .tracking-feature { grid-template-columns: auto minmax(0, 1fr); padding: 12px; gap: 9px; }
+  .tracking-feature > .button { grid-column: 1 / -1; }
+}
+@media (max-width: 740px) {
+  .simulation-flight .flight-canvas { height: clamp(282px, 71vw, 410px); }
+}

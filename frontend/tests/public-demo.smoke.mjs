@@ -1,9 +1,13 @@
 // The optional local input must be an actual, authorized PITCHFLOW trajectory response.
 // Playwright reads it into the browser and never ships it to the site.
 import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
 import { chromium, webkit } from "playwright";
 
 const base = process.env.PITCHFLOW_PUBLIC_URL ?? "http://127.0.0.1:3001/pitchflow/";
+const visualDir = process.env.PITCHFLOW_VISUAL_DIR;
+if (visualDir) await mkdir(visualDir, { recursive: true });
 const sourceSha = process.env.PITCHFLOW_SOURCE_SHA;
 const input = process.env.PITCHFLOW_TRAJECTORY_JSON;
 const browsers = (process.env.PITCHFLOW_BROWSERS ?? "chromium,webkit").split(",");
@@ -71,6 +75,81 @@ async function assertCameraChanges(page, canvas, engine) {
   }
 }
 
+async function verifySimulation(page, engine, width) {
+  await page.goto(base);
+  const entry = page.getByRole("link", { name: "3D 투구 데모 열기" });
+  await entry.waitFor();
+  await entry.tap();
+  await page.getByRole("heading", { name: "시뮬레이션 투구장" }).waitFor();
+  assert.equal(await page.getByLabel("궤적 JSON 선택").count(), 0, "simulation opens without a file");
+  await page.getByText("실제 선수나 경기 데이터와 연결되지 않습니다.", { exact: false }).waitFor();
+  const silhouette = page.getByRole("img", { name: "선수 기본 실루엣" });
+  await silhouette.waitFor();
+  await silhouette.evaluate((img) => img.decode());
+  const image = await silhouette.evaluate((img) => ({ src: img.currentSrc, width: img.naturalWidth }));
+  assert.ok(image.src.startsWith(new URL("assets/", base).href), image.src);
+  assert.ok(image.width >= 56);
+
+  const canvas = page.getByRole("img", { name: "3D 시뮬레이션 야구장과 투구 궤적" });
+  await page.locator("canvas[data-ready=true]").waitFor();
+  const initial = await canvas.screenshot();
+  const green = await page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${base64}`;
+    await image.decode();
+    const pixels = document.createElement("canvas");
+    pixels.width = image.width;
+    pixels.height = image.height;
+    const ctx = pixels.getContext("2d");
+    ctx.drawImage(image, 0, 0);
+    const { data } = ctx.getImageData(0, 0, pixels.width, pixels.height);
+    let green = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 1] > data[i] * 1.4 && data[i + 1] > data[i + 2] * 1.1) green++;
+    }
+    return green / (pixels.width * pixels.height);
+  }, initial.toString("base64"));
+  assert.ok(green > 0.05, `expected the infield to render, green pixel fraction ${green}`);
+  await assertCameraChanges(page, canvas, engine);
+  assert.notDeepEqual(await canvas.screenshot(), initial, "camera orbit changed scene pixels");
+
+  const catcher = page.getByRole("button", { name: "포수 시점", exact: true });
+  await catcher.tap();
+  assert.equal(await catcher.getAttribute("aria-pressed"), "true");
+  const zoom = await canvas.getAttribute("data-camera");
+  await page.getByRole("button", { name: "확대", exact: true }).tap();
+  assert.notEqual(await canvas.getAttribute("data-camera"), zoom);
+  await page.getByRole("button", { name: "자유 시점", exact: true }).tap();
+
+  const changeup = page.getByRole("button", { name: /체인지업/ });
+  assert.equal(await changeup.getAttribute("aria-pressed"), "false");
+  await changeup.tap();
+  assert.equal(await changeup.getAttribute("aria-pressed"), "true");
+  await page.locator("canvas[data-ready=true]").waitFor();
+  assert.notDeepEqual(await canvas.screenshot(), initial, "selecting another pitch updates rendered paths");
+  const play = page.getByRole("button", { name: "재생", exact: true });
+  await play.tap();
+  await page.waitForFunction(() => Number(document.querySelector(".flight-player input[type=range]").value) > 0.08);
+  await page.getByRole("button", { name: "일시정지", exact: true }).tap();
+  const slider = page.getByRole("slider", { name: "비행 시간" });
+  await slider.fill("0");
+  const released = await canvas.screenshot();
+  await slider.fill("0.38");
+  assert.notDeepEqual(await canvas.screenshot(), released, "moving the ball alters rendered pixels");
+  await layouts(page);
+  if (visualDir && width === 390) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: resolve(visualDir, `${engine}-mobile-simulation.png`), fullPage: true });
+  }
+
+  await canvas.evaluate((element) => element.dispatchEvent(new Event("webglcontextlost", { cancelable: true })));
+  await page.getByText(/WebGL 3D를 사용할 수 없어/).waitFor();
+  await page.getByRole("img", { name: "2D 측면 투구 궤적" }).waitFor();
+  await page.getByRole("button", { name: "포수", exact: true }).tap();
+  await page.getByRole("img", { name: "2D 포수 시점 투구 궤적" }).waitFor();
+  assert.ok(await page.getByRole("button", { name: "3D", exact: true }).isDisabled());
+}
+
 for (const engine of browsers) {
   const browser = engine === "chromium" ? await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH,
@@ -85,6 +164,8 @@ for (const engine of browsers) {
         page.on("pageerror", (error) => errors.push(error.message));
         await page.route(/\/api\/v1\//, (route) => { apiRequests.push(route.request().url()); return route.abort(); });
 
+        await verifySimulation(page, engine, width);
+
         await page.goto(to("/players?league=KBO"));
         await page.getByRole("heading", { name: "KBO 공개 범위", exact: true }).waitFor();
         await page.getByRole("link", { name: "MLB 월드시리즈 데모 보기" }).tap();
@@ -93,6 +174,7 @@ for (const engine of browsers) {
         await page.getByText("The information used here was obtained free of charge", { exact: false }).waitFor();
         const pitcher = page.getByLabel("투수", { exact: true });
         assert.equal(await pitcher.inputValue(), "flahj002");
+        await page.getByRole("img", { name: "선수 기본 실루엣" }).evaluate((img) => img.decode());
         await pitcher.selectOption("coleg001");
         await page.waitForURL(/player=coleg001/);
         await layouts(page);
@@ -114,6 +196,8 @@ for (const engine of browsers) {
         await layouts(page);
 
         await page.goto(to("/tracking?league=MLB"));
+        await page.getByRole("button", { name: "실제 데이터", exact: true }).tap();
+        assert.equal(await page.getByRole("heading", { name: "시뮬레이션 투구장" }).count(), 0);
         await page.getByRole("heading", { name: "실제 투구 2D 영상 궤적" }).waitFor();
         await page.getByRole("img", { name: "2D 영상 투구 궤적" }).waitFor();
         await page.getByRole("button", { name: "영상 재생" }).tap();
@@ -144,28 +228,28 @@ for (const engine of browsers) {
         }
         assert.deepEqual(apiRequests, []);
         assert.deepEqual(errors, []);
-        console.log(`${engine} ${browser.version()} ${width}×${height}: public routes, frame replay${input ? ", local real 3D and gestures" : ""} passed`);
+        console.log(`${engine} ${browser.version()} ${width}×${height}: 3D field rendering, silhouette, gestures, pitch comparison, fallback, public routes and frame replay${input ? ", local real 3D and gestures" : ""} passed`);
       } finally {
         await page.close();
       }
     }
-    if (input) {
+    {
       const fallback = await browser.newPage({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
       await fallback.addInitScript(() => {
         const original = HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext = function (type, ...options) {
-          return type.startsWith("webgl") ? null : original.call(this, type, ...options);
+          if (type.startsWith("webgl")) throw new Error("WebGL unavailable");
+          return original.call(this, type, ...options);
         };
       });
       await fallback.goto(to("/tracking?league=KBO"));
-      await fallback.getByLabel("궤적 JSON 선택").setInputFiles(input);
       await fallback.getByText(/WebGL 3D를 사용할 수 없어/).waitFor();
       assert.equal(await fallback.getByRole("button", { name: "3D", exact: true }).isDisabled(), true);
       await fallback.getByRole("img", { name: "2D 측면 투구 궤적" }).waitFor();
       await fallback.getByRole("button", { name: "재생", exact: true }).tap();
       await fallback.waitForFunction(() => Number(document.querySelector(".flight-player input[type=range]").value) > 0);
       await fallback.close();
-      console.log(`${engine}: WebGL-disabled mode automatically rendered and played in 2D`);
+      console.log(`${engine}: WebGL initialization failure automatically rendered and played in 2D`);
     }
   } finally {
     await browser.close();

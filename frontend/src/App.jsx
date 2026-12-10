@@ -61,6 +61,7 @@ export default function App() {
   }, []);
   const [path] = selected;
   const link = (next, params = {}) => href(next, { league, ...params });
+  const trackingTab = isSnapshot && path === "/tracking" ? route.params.get("tab") : null;
   const setFilters = (values) => {
     window.location.hash = link(path, { ...Object.fromEntries(route.params), ...values });
   };
@@ -71,7 +72,7 @@ export default function App() {
           onClick={() => setMenuOpen(!menuOpen)}>☰ 메뉴</button>
         <a href={link("/")} className="brand"><span className="brand-mark">◈</span>PITCHFLOW</a>
         <div className="league-switch" role="group" aria-label="리그">
-          {["KBO", "MLB"].map((item) => <a key={item} href={link(path, { league: item })}
+          {["KBO", "MLB"].map((item) => <a key={item} href={link(path, { league: item, tab: trackingTab })}
             aria-current={item === league ? "true" : undefined}>{item}</a>)}
         </div>
       </header>
