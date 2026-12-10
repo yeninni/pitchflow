@@ -23,6 +23,10 @@ fi
 
 node -e 'const s = JSON.parse(require("fs").readFileSync(process.argv[1])); if (s.version !== 1 || !s.seasons?.length || !Array.isArray(s.runs) || !Array.isArray(s.sources)) throw Error("Invalid summary snapshot");' "$summary"
 PAGES_BASE="${PAGES_BASE:-/pitchflow/}" VITE_DATA_MODE=snapshot npm --prefix "$repo/frontend" run build -- --outDir "$output"
+mkdir "$output/third-party-licenses"
+for package in react react-dom scheduler plotly.js-dist-min three; do
+  cp "$repo/frontend/node_modules/$package/LICENSE" "$output/third-party-licenses/$package.txt"
+done
 cp "$summary" "$output/summary.json"
 printf '{"version":1,"mode":"snapshot","source_commit":"%s","source_tree":"%s"}\n' \
   "$source_commit" "$source_tree" > "$output/build-info.json"
