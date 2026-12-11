@@ -102,3 +102,41 @@ PITCHFLOW_PUBLIC_URL=https://yeninni.github.io/pitchflow/ PITCHFLOW_TRAJECTORY_J
 - 개선 전 실제 Pages 모바일 화면에서 3D 캔버스와 프로필 이미지가 기본으로 생성되지 않았으며, 실데이터 JSON 선택 입력이 표시되는 것을 확인했습니다.
 - 정적 빌드의 Chromium 156과 WebKit 26.5에서 375×667, 390×844, 430×932, 820×1180으로 테스트했습니다. 파일 없이 내야와 공의 실제 3D 픽셀, 이미지 로딩, 구종 비교, 재생과 시점 전환을 확인했습니다. 컨텍스트 손실과 초기화 실패 시 2D에서 계속 재생할 수 있었습니다.
 - 기존 KBO·MLB 전체 API 화면의 스모크 테스트와 실데이터 PostgreSQL 회귀 테스트 53개가 통과했습니다. 데이터베이스 마이그레이션과 원본 적재는 실행하지 않았습니다.
+
+## 공개 리플레이 연결
+
+공개 사이트의 Pitch Tracking은 `public-replay.json`을 같은 배포 경로에서 읽습니다. 기본 설정은 `{"version":1,"mode":"disabled"}`입니다. 이 경우 기존 3D 시뮬레이션과 공개 연구용 2D 영상 궤적이 제공됩니다. **실제 데이터** 탭의 **고급 옵션 · 승인된 JSON 열기**는 기존 로컬 파일 재생 기능입니다.
+
+승인 설정이 포함된 배포에서는 실제 데이터 탭이 기본으로 열리고, 시즌·구단·투수·경기·구종의 조회와 투구 자동 재생에 API 모드와 같은 화면을 사용합니다. 연결 오류는 사용자에게 표시됩니다. 가상 궤적의 표시는 기존 시뮬레이션 탭에서 유지됩니다.
+
+### 승인된 HTTPS API
+
+[전용 배포 설정](../deploy/compose.replay.yml)은 HTTPS Caddy와 읽기 전용 FastAPI를 구성합니다. 현재 Pages 브랜치의 빌드 스크립트를 그대로 사용하며, 이 API는 Pitch Tracking에 필요한 일곱 조회 경로만 제공합니다.
+
+1. 공개 허가된 행으로만 구성한 전용 PostgreSQL 스키마와 읽기 전용 계정을 준비합니다. `games`, `players`, `pitches`, `tracking_data`, `pitch_context`는 기존 API가 사용하는 컬럼과 호환되는 테이블 또는 뷰여야 합니다. API 프로세스의 DB 검색 경로는 해당 스키마로 제한됩니다. PostgreSQL은 공개 포트를 열 필요가 없습니다.
+2. 전용 환경 파일에 `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `REPLAY_PUBLIC_SCHEMA`, `REPLAY_PUBLIC_APPROVAL`을 설정합니다. 승인 근거와 외부에 표시할 참조 이름은 공개 가능한 값만 사용합니다. `CORS_ORIGINS='["https://yeninni.github.io"]'`처럼 Pages의 정확한 origin을 지정합니다. DB 연결에 필요한 TLS 설정은 그 DB 운영 환경에 맞춥니다.
+3. API 호스트 DNS와 80/443 연결이 준비된 서버에서 다음을 실행하고, Pages origin으로부터 `GET /api/v1/ui/catalog?league=KBO`가 응답하는지 확인합니다.
+
+```bash
+PITCHFLOW_REPLAY_ENV=/absolute/path/replay.env REPLAY_HOST=replay.example.org \
+  docker compose -f deploy/compose.replay.yml up -d --build
+```
+
+4. 사용할 공개 연결 설정 파일은 다음 형식입니다. 승인 문서 참조와 호스트는 실제 운영 값으로 지정합니다.
+
+```json
+{"version":1,"mode":"api","approval":"공개 승인 문서 참조","baseUrl":"https://replay.example.org/api/v1"}
+```
+
+### 승인된 정적 스냅샷
+
+`{"version":1,"mode":"snapshot","approval":"공개 승인 문서 참조","entries":[...]}` 형식으로 승인된 `GET /api/v1/pitches/{id}/trajectory` 응답을 최대 200건 제공합니다. 경기·투수 구분에는 해당 응답의 `game_id`, `pitcher_id`, 홈·원정 및 수비 구단 코드가 쓰입니다. 브라우저는 실제 제공된 표본 안에서만 조회·비교합니다. 빌드 도구는 파일 크기, 항목 형식, ID 중복과 유한한 운동 좌표를 검사하고 리플레이에 쓰이는 필드만 포함합니다. 원천 승인 범위는 배포 운영자가 확인합니다.
+
+API 설정 또는 스냅샷 설정을 빌드에서 활성화할 때는 다음과 같이 승인된 설정 파일을 별도로 전달합니다.
+
+```bash
+PITCHFLOW_PUBLIC_REPLAY_CONFIG=/absolute/path/approved-replay.json \
+  frontend/scripts/build-pages.sh "$build_dir" "$summary"
+```
+
+**현재 운영 상태**에서 선수별 KBO 운동 벡터의 공개 재배포 권한은 확인되지 않았으며, 승인된 외부 API 호스트·DNS·DB 접속 설정은 제공되지 않았습니다. 로컬의 기존 PostgreSQL을 바탕으로 HTTPS 연동을 검증하고, 기본 공개 설정에는 기존에 승인된 자료만 사용합니다. [원천 이용 범위](source_audit.md)

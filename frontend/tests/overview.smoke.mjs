@@ -71,8 +71,7 @@ try {
   }
   assert.equal(await page.locator(".pitch-detail h3").count(), 2);
   const slider = page.getByRole("slider", { name: "비행 시간" });
-  await page.getByRole("button", { name: "재생", exact: true }).click();
-  await page.waitForFunction(() => Number(document.querySelector("input[type=range]").value) > 0);
+  await page.waitForFunction(() => Number(document.querySelector(".flight-player input[type=range]").value) > 0);
   await page.getByRole("button", { name: "처음으로", exact: true }).click();
   assert.equal(await slider.inputValue(), "0");
   for (const rate of ["1", "2", "0.5"]) {
@@ -117,11 +116,16 @@ try {
   const requestsBeforeReselect = uniqueRequests.size;
   const picked = page.locator(".pitch-list button[aria-pressed=true]").last();
   const text = await picked.locator("span").textContent();
-  await picked.click();
+  const pickedId = text.match(/#(\d+)/)[1];
+  await page.getByRole("button", { name: `투구 ${pickedId} 선택 해제` }).click();
   await page.waitForFunction(() => document.querySelectorAll(".replay-details h3").length === 4);
   await page.locator(".pitch-list button").filter({ hasText: text }).click();
   await page.waitForFunction(() => document.querySelectorAll(".replay-details h3").length === 5);
   assert.equal(trackingRequests.length, requestsBeforeReselect, "cached trajectory is reused after selection is restored");
+  await page.getByRole("button", { name: "처음으로", exact: true }).click();
+  await page.locator(".pitch-list button").filter({ hasText: text }).click();
+  await page.waitForFunction(() => Number(document.querySelector(".flight-player input[type=range]").value) > 0);
+  assert.equal(await page.locator(".replay-details h3").count(), 5);
   await page.getByText("경기·날짜·구종 필터", { exact: true }).click();
   await page.getByLabel("경기", { exact: true }).selectOption(String(game.game_id));
   await page.waitForURL(new RegExp(`game=${game.game_id}`));

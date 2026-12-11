@@ -1028,6 +1028,17 @@
             "title": "At Bat Number",
             "type": "integer"
           },
+          "away_team": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Away Team"
+          },
           "ax_mps2": {
             "anyOf": [
               {
@@ -1103,6 +1114,17 @@
             "title": "Game Id",
             "type": "integer"
           },
+          "home_team": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Home Team"
+          },
           "inning": {
             "anyOf": [
               {
@@ -1169,6 +1191,17 @@
               }
             ],
             "title": "Pitch Type"
+          },
+          "pitcher_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pitcher Id"
           },
           "pitcher_name": {
             "anyOf": [

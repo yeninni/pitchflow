@@ -28,6 +28,9 @@ for package in react react-dom scheduler plotly.js-dist-min three; do
   cp "$repo/frontend/node_modules/$package/LICENSE" "$output/third-party-licenses/$package.txt"
 done
 cp "$summary" "$output/summary.json"
+if [[ -n "${PITCHFLOW_PUBLIC_REPLAY_CONFIG:-}" ]]; then
+  node "$repo/frontend/scripts/publish-replay.mjs" "$PITCHFLOW_PUBLIC_REPLAY_CONFIG" "$output/public-replay.json"
+fi
 printf '{"version":1,"mode":"snapshot","source_commit":"%s","source_tree":"%s"}\n' \
   "$source_commit" "$source_tree" > "$output/build-info.json"
 touch "$output/.nojekyll"

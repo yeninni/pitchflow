@@ -216,7 +216,7 @@ function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback, simulat
     onLostPointerCapture={release} />;
 }
 
-export function FlightPlayer({ tracks, simulation = false, autoPlay = false }) {
+export function FlightPlayer({ tracks, simulation = false, autoPlay = false, playRequest = 0 }) {
   const [mode, setMode] = useState("3D");
   const [available, setAvailable] = useState(true);
   const [view, setView] = useState("자유 시점");
@@ -230,12 +230,21 @@ export function FlightPlayer({ tracks, simulation = false, autoPlay = false }) {
   const duration = Math.max(...tracks.map((track) => track.duration));
   const fallback = useCallback(() => { setAvailable(false); setMode("2D"); }, []);
   const started = useRef(false);
+  const lastRequest = useRef(playRequest);
   const onReady = useCallback(() => {
     if (!autoPlay || started.current) return;
     started.current = true;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
   }, [autoPlay]);
   const updateCamera = (update) => { setView(""); setCamera(update); };
+
+  useEffect(() => {
+    if (lastRequest.current === playRequest) return;
+    lastRequest.current = playRequest;
+    current.current = 0;
+    setTime(0);
+    if (started.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+  }, [playRequest]);
 
   useEffect(() => {
     if (!playing) return undefined;
@@ -250,7 +259,7 @@ export function FlightPlayer({ tracks, simulation = false, autoPlay = false }) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing, duration, rate]);
+  }, [playing, duration, rate, playRequest]);
 
   const preset = (value) => {
     const [theta, phi] = views[value];

@@ -220,6 +220,8 @@ for (const engine of browsers) {
 
         if (input) {
           const pick = page.getByLabel("궤적 JSON 선택");
+          assert.equal(await pick.isVisible(), false);
+          await page.getByText("고급 옵션 · 승인된 JSON 열기", { exact: true }).tap();
           await pick.setInputFiles({ name: "test-invalid.json", mimeType: "application/json", buffer: Buffer.from("{}") });
           await page.getByRole("alert").waitFor();
           await pick.setInputFiles(input);

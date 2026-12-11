@@ -37,6 +37,9 @@ class PitchParameters(BaseModel):
     ay_mps2: float | None
     az_mps2: float | None
     league: League | None = None
+    pitcher_id: int | None = None
+    home_team: str | None = None
+    away_team: str | None = None
     pitcher_team: str | None = None
     opponent_team: str | None = None
     balls: int | None = None

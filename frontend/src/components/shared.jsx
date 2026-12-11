@@ -90,9 +90,9 @@ export function Table({ headers, children, caption }) {
   </table></div>;
 }
 
-export function usePitchers(league, season, team) {
+export function usePitchers(league, season, team, source = api) {
   return useRequest(season && `${league}:${season}:${team}`,
-    (signal) => allPages(api.pitchers, { league, season, team }, signal));
+    (signal) => allPages(source.pitchers, { league, season, team }, signal));
 }
 
 export function PitcherField({ request, value, onChange, label = "투수", empty = "투수 선택" }) {

@@ -113,3 +113,5 @@ python -m etl.ui_context --league MLB --start 2025-04-01 --end 2025-04-07   data
 [공개 데모](https://yeninni.github.io/pitchflow/)는 백엔드 없이 Retrosheet의 2024 월드시리즈 선수·맞대결·경기 분석과 CC BY 4.0 카메라 실험의 실제 투구 2D 재생을 제공합니다. Pitch Tracking의 기본 탭은 파일 없이 실행되는 3D 구종 비교 시뮬레이션입니다. 실제 데이터 탭에서는 열람 권한이 있는 PITCHFLOW 궤적 API 응답 JSON을 브라우저에서 재생할 수 있습니다. KBO와 Statcast의 상세 분석은 기존 전체 API 모드에서 이용합니다. [데이터 범위 및 재현 절차](docs/pages_deployment.md)
 
 API 모드의 Pitch Tracking에서는 리그·시즌·구단·투수로 실제 투구를 조회하고 최대 5구를 비교합니다. 공개 모드의 **실제 데이터** 탭은 승인된 JSON을 브라우저에서만 읽으며, 기본 시뮬레이션과 기존 정적 분석도 제공합니다. [모드별 동작과 리플레이 사용법](docs/ui_delivery.md)
+
+기존 DB를 사용하는 Pitch Tracking은 투구 선택 시 3D를 자동 재생합니다. Pages에서 파일 없이 재생하려면 승인된 HTTPS API 또는 승인된 정적 스냅샷을 연결합니다. 고급 옵션의 JSON 파일 열기는 브라우저에서만 동작합니다. [공개 리플레이 연결 설정](docs/pages_deployment.md#공개-리플레이-연결)

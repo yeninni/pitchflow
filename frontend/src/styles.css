@@ -315,3 +315,8 @@ tbody tr:hover { background: #f2f7f8; }
   .playback > label:not(.field) { min-width: 82px; }
   .replay-stage .flight-canvas { height: clamp(278px, 69vw, 365px); }
 }
+
+.replay-stage-anchor { scroll-margin-top: 78px; }
+.published-replay-note { margin: 0; }
+.advanced-replay > summary { color: var(--mint-ink); font-weight: 650; cursor: pointer; }
+.advanced-replay[open] > summary { margin-bottom: 10px; }

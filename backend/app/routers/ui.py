@@ -197,7 +197,7 @@ def trajectory(pitch_id: Annotated[int, Path(gt=0, le=2_147_483_647)], db: Db, l
         SELECT p.pitch_id,p.game_id,g.game_date,p.pitch_type,p.inning,p.inning_topbot,p.at_bat_number,p.pitch_number,
                {PITCHER_TEAM} AS pitcher_team,
                CASE p.inning_topbot WHEN 'Top' THEN g.away_team WHEN 'Bot' THEN g.home_team END AS opponent_team,
-               p.league,c.balls,c.strikes,
+               p.league,p.pitcher_id,g.home_team,g.away_team,c.balls,c.strikes,
                p.source,p.source_schema_version,p.description,t.velocity_kmh,t.plate_x_cm,t.plate_z_cm,
                t.zone_top_cm,t.zone_bottom_cm,pitcher.player_name AS pitcher_name,batter.player_name AS batter_name,
                {COORD_COLUMNS}

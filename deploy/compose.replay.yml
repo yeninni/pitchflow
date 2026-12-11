@@ -1,0 +1,23 @@
+services:
+  replay:
+    build: ../backend
+    env_file: "${PITCHFLOW_REPLAY_ENV:?Path to the approved replay API environment file is required}"
+    command: ["uvicorn", "app.public_replay:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--limit-concurrency", "32"]
+    restart: unless-stopped
+
+  https:
+    image: caddy:2-alpine
+    environment:
+      REPLAY_HOST: "${REPLAY_HOST:?A DNS name for the HTTPS API is required}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Replay.Caddyfile:/etc/caddy/Caddyfile:ro
+      - replay_tls:/data
+    depends_on:
+      - replay
+    restart: unless-stopped
+
+volumes:
+  replay_tls:

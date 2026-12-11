@@ -1,0 +1,4 @@
+{$REPLAY_HOST} {
+	encode zstd gzip
+	reverse_proxy replay:8000
+}

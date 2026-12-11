@@ -1,10 +1,12 @@
 import { useMemo, useRef, useState } from "react";
+import { loadPublicReplay } from "../api/publicReplay.js";
 import { Heading, Metrics, Pager, Panel, Result, Select, Table, n, useRequest } from "../components/shared.jsx";
 import PlayerSilhouette from "../components/PlayerSilhouette.jsx";
 import SimulationDemo from "../components/SimulationDemo.jsx";
 import CameraDemo from "../components/CameraDemo.jsx";
 import ReplayDetails from "../components/ReplayDetails.jsx";
 import { FlightPlayer, readFlightFile, toFlightTrack } from "../components/PitchFlight.jsx";
+import Tracking from "./Tracking.jsx";
 
 const names = {
   B: "볼", C: "루킹 스트라이크", F: "파울", H: "몸에 맞는 공", I: "고의 볼",
@@ -122,7 +124,7 @@ function Matches({ data, path, params, setFilters, link }) {
   </>;
 }
 
-function TrackingDemo() {
+function LocalReplayFile() {
   const [loaded, setLoaded] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -149,12 +151,10 @@ function TrackingDemo() {
     }
   }
 
-  return <div className="demo-tracking">
-    <Panel title="실제 선수 3D 리플레이" className="replay-stage"
-      note="트래킹 파라미터 기반 재구성 · 실제 연속 측정 영상 아님">
+  return <details className="panel replay-stage advanced-replay">
+      <summary>고급 옵션 · 승인된 JSON 열기</summary>
       <div className="replay-import">
-        <div><p>승인된 궤적 JSON을 선택하면 최대 5구를 이 브라우저에서 바로 재생합니다.</p>
-          <p className="footnote">공개용 선수별 3D 트래킹의 재배포 권한을 확인하지 못했습니다. 승인된 데이터 서버에 연결하면 선수·구단별 조회를 사용할 수 있습니다.</p></div>
+        <p>승인된 궤적 파일을 브라우저 안에서 최대 5구까지 재생합니다.</p>
         <label className="field flight-file"><span>궤적 JSON 선택</span>
           <input type="file" accept=".json,application/json" onChange={loadFile} />
         </label>
@@ -166,24 +166,46 @@ function TrackingDemo() {
           <FlightPlayer key={loaded.revision} tracks={tracks} autoPlay /></div>
         <ReplayDetails entries={loaded.entries} />
       </div>}
-    </Panel>
-    <CameraDemo />
-  </div>;
+  </details>;
+}
+
+function PublishedTracking({ config, league, params, setFilters, link }) {
+  const { source } = config;
+  const catalog = useRequest(league, (signal) => source.catalog({ league }, signal));
+  return <>
+    <p className="footnote published-replay-note">{config.mode === "api" ? "승인된 HTTPS API" : "승인된 공개 투구 표본"} · {config.approval}</p>
+    <Result request={catalog}>{({ items }) => {
+      if (!items.length) return <p className="state">{league}에서 공개 승인된 투구가 없습니다.</p>;
+      const requested = params.get("season");
+      const season = items.some((row) => String(row.season) === requested) ? requested : String(items[0].season);
+      return <Tracking embedded {...{ source, league, season, params, setFilters, link }} catalog={items} />;
+    }}</Result>
+  </>;
 }
 
 export default function PublicDemo({ path, title, league, params, setFilters, link }) {
   const tracking = path === "/tracking";
-  const real = !tracking || params.get("tab") === "real";
+  const replay = useRequest(tracking ? "public-replay" : null, loadPublicReplay);
+  const tab = params.get("tab");
+  const real = !tracking || tab === "real" || (tab !== "simulation" && Boolean(replay.data?.source));
   const demo = useRequest(league === "MLB" && real ? "retrosheet-2024-ws" : null, loadDemo);
   return <>
     <Heading title={title}>{tracking ? "구종별 궤적을 비교하고 투구 장면을 재생하세요." : `${league} · 공개 정적 데모`}</Heading>
     {tracking && <div className="tracking-tabs" role="group" aria-label="투구 데이터 종류">
-      <button aria-pressed={!real} onClick={() => setFilters({ tab: null })}>3D 시뮬레이션</button>
       <button aria-pressed={real} onClick={() => setFilters({ tab: "real" })}>실제 데이터</button>
+      <button aria-pressed={!real} onClick={() => setFilters({ tab: "simulation" })}>3D 시뮬레이션</button>
     </div>}
-    {!real && <SimulationDemo />}
+    {tracking && (replay.loading || replay.error) && <Result request={replay}>{() => null}</Result>}
+    {!real && (!replay.loading || tab === "simulation") && <SimulationDemo />}
     {real && <>
-      {tracking && <TrackingDemo />}
+      {tracking && <div className="demo-tracking">
+        {replay.data?.source && <PublishedTracking {...{ league, params, setFilters, link }} config={replay.data} />}
+        {replay.data?.mode === "disabled" && <Panel title="실제 선수 3D 리플레이" className="replay-stage">
+          <p>공개용 선수별 3D 트래킹의 재배포 권한을 확인하지 못했습니다. 승인된 데이터 서버가 연결되면 파일 없이 선수·구단별 투구를 조회할 수 있습니다.</p>
+        </Panel>}
+        <CameraDemo />
+        <LocalReplayFile />
+      </div>}
       {league === "KBO" && <Panel title="KBO 공개 범위">
         <p>공개 사이트의 KBO 데이터는 시즌 집계에서 볼 수 있습니다. 선수·투구별 공개에 필요한 원천 이용 조건을 확인 중입니다.</p>
         <a className="button" href={link(path, { league: "MLB", tab: tracking ? "real" : null })}>MLB 월드시리즈 데모 보기</a>

@@ -18,6 +18,8 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = []
     public_ui_only: bool = False
+    replay_public_approval: str = ""
+    replay_public_schema: str = ""
 
     raw_data_dir: str = "data/raw/statcast"
 
