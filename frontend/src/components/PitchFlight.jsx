@@ -20,7 +20,7 @@ export function toFlightTrack({ pitch, trajectory }) {
     id: pitch.pitch_id, name: pitch.pitcher_name, type: pitch.pitch_type, color: pitchColor(pitch.pitch_type),
     points: trajectory.points, duration: trajectory.duration_s, plane: trajectory.plane_y_m,
     velocity: trajectory.velocity_mps, acceleration: trajectory.acceleration_mps2,
-    zone: [pitch.zone_bottom_cm, pitch.zone_top_cm].map((value) => Number.isFinite(value) ? value / 100 : null),
+    zone: (trajectory.reference_zone_cm ?? [pitch.zone_bottom_cm, pitch.zone_top_cm]).map((value) => Number.isFinite(value) ? value / 100 : null),
   };
 }
 
@@ -216,7 +216,7 @@ function FlightCanvas({ mode, tracks, camera, time, setCamera, fallback, simulat
     onLostPointerCapture={release} />;
 }
 
-export function FlightPlayer({ tracks, simulation = false, autoPlay = false, playRequest = 0 }) {
+export function FlightPlayer({ tracks, simulation = false, autoPlay = false, playRequest = 0, onEnded }) {
   const [mode, setMode] = useState("3D");
   const [available, setAvailable] = useState(true);
   const [view, setView] = useState("자유 시점");
@@ -225,6 +225,9 @@ export function FlightPlayer({ tracks, simulation = false, autoPlay = false, pla
   const [rate, setRate] = useState(simulation ? 0.25 : 0.5);
   const [projection, setProjection] = useState("side");
   const [playing, setPlaying] = useState(false);
+  const [repeat, setRepeat] = useState(false);
+  const onEndedRef = useRef(onEnded);
+  onEndedRef.current = onEnded;
   const current = useRef(time);
   current.current = time;
   const duration = Math.max(...tracks.map((track) => track.duration));
@@ -249,17 +252,25 @@ export function FlightPlayer({ tracks, simulation = false, autoPlay = false, pla
   useEffect(() => {
     if (!playing) return undefined;
     let frame, start;
-    const base = current.current;
+    let base = current.current >= duration ? 0 : current.current;
     const tick = (clock) => {
       start ??= clock;
       const elapsed = Math.min(duration, base + (clock - start) * rate / 1000);
       setTime(elapsed);
-      if (elapsed < duration) frame = requestAnimationFrame(tick);
-      else setPlaying(false);
+      if (elapsed < duration) {
+        frame = requestAnimationFrame(tick);
+      } else if (repeat) {
+        start = clock;
+        base = 0;
+        frame = requestAnimationFrame(tick);
+      } else {
+        setPlaying(false);
+        onEndedRef.current?.();
+      }
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing, duration, rate, playRequest]);
+  }, [playing, duration, rate, playRequest, repeat]);
 
   const preset = (value) => {
     const [theta, phi] = views[value];
@@ -273,6 +284,7 @@ export function FlightPlayer({ tracks, simulation = false, autoPlay = false, pla
         {playing ? "일시정지" : "재생"}
       </button>
       <button onClick={() => { setTime(0); setPlaying(false); }}>처음으로</button>
+      {!simulation && !onEnded && <button aria-pressed={repeat} onClick={() => setRepeat((value) => !value)}>반복 재생</button>}
       <label><span className="sr-only">비행 시간</span><input type="range" min="0" max={duration} step="any"
         value={Math.min(time, duration)} onChange={(event) => { setPlaying(false); setTime(Number(event.target.value)); }} /></label>
       <output aria-live="off">{Math.round(Math.min(time, duration) * 1000)} / {Math.round(duration * 1000)} ms</output>

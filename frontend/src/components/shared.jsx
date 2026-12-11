@@ -12,12 +12,13 @@ const kboTeamNames = {
 };
 export function teamLabel(league, team) {
   if (typeof team !== "string" || !team.trim()) return "N/A";
+  if (league === "COLLEGE") return `팀 ${team.replace("T_", "")}`;
   const label = league === "KBO" && Object.hasOwn(kboTeamNames, team) ? kboTeamNames[team] : null;
   return label ? `${label} (${team})` : team;
 }
 export const code = (pitchType) => pitchType ?? "미분류";
 export const pitchColor = (pitchType) => ({
-  FF: "#297b71", SI: "#b56837", FC: "#7850b2", SL: "#2f60ad", ST: "#567bc8",
+  FF: "#297b71", FB: "#297b71", KN: "#5f596a", SI: "#b56837", FC: "#7850b2", SL: "#2f60ad", ST: "#567bc8",
   CU: "#ab6418", KC: "#96601b", CH: "#ac4a74", FS: "#617c2b", FO: "#617c2b",
 })[pitchType] ?? "#5d7188";
 export const pitchSymbol = (index) => ["circle", "diamond", "square", "cross", "x"][index % 5];

@@ -72,6 +72,9 @@ function PlayTable({ plays, players }) {
 }
 
 function Matches({ data, path, params, setFilters, link }) {
+  const [pitcherSearch, setPitcherSearch] = useState("");
+  const [batterSearch, setBatterSearch] = useState("");
+  const match = (id, query) => !query || players[id].toLowerCase().includes(query.trim().toLowerCase());
   const { games, players, teams } = data;
   const gameId = params.get("game");
   const game = games.find((row) => row.id === gameId) ?? games[0];
@@ -101,13 +104,16 @@ function Matches({ data, path, params, setFilters, link }) {
           {games.map((row) => <option key={row.id} value={row.id}>{labelGame(row, teams)}</option>)}
         </Select>
       ) : (
+        <><label className="field"><span>투수 이름 검색</span><input type="search" value={pitcherSearch}
+          onChange={(event) => setPitcherSearch(event.target.value)} /></label>
         <Select label="투수" value={pitcher} onChange={(value) => setFilters({ player: value, batter: null })}>
-          {pitchers.map((id) => <option key={id} value={id}>{players[id]}</option>)}
-        </Select>
+          {pitchers.filter((id) => id === pitcher || match(id, pitcherSearch)).map((id) => <option key={id} value={id}>{players[id]}</option>)}
+        </Select></>
       )}
-      {path === "/matchup" && <Select label="타자" value={batter} onChange={(value) => setFilters({ batter: value })}>
-        {batters.map((id) => <option key={id} value={id}>{players[id]}</option>)}
-      </Select>}
+      {path === "/matchup" && <><label className="field"><span>타자 이름 검색</span><input type="search" value={batterSearch}
+        onChange={(event) => setBatterSearch(event.target.value)} /></label><Select label="타자" value={batter} onChange={(value) => setFilters({ batter: value })}>
+        {batters.filter((id) => id === batter || match(id, batterSearch)).map((id) => <option key={id} value={id}>{players[id]}</option>)}
+      </Select></>}
       {path === "/players" && <a className="button" href={link("/matchup", { player: pitcher })}>이 투수의 맞대결</a>}
     </div>
     <Metrics values={[
@@ -200,8 +206,9 @@ export default function PublicDemo({ path, title, league, params, setFilters, li
     {real && <>
       {tracking && <div className="demo-tracking">
         {replay.data?.source && <PublishedTracking {...{ league, params, setFilters, link }} config={replay.data} />}
-        {replay.data?.mode === "disabled" && <Panel title="실제 선수 3D 리플레이" className="replay-stage">
-          <p>공개용 선수별 3D 트래킹의 재배포 권한을 확인하지 못했습니다. 승인된 데이터 서버가 연결되면 파일 없이 선수·구단별 투구를 조회할 수 있습니다.</p>
+        {replay.data && !replay.data.source && <Panel title="실제 선수 3D 리플레이" className="replay-stage">
+          <p>공개용 선수별 3D 트래킹의 재배포 권한을 확인하지 못했습니다. 대학 야구 공개 자료에는 파일 없이 재생할 수 있는 실측 표본이 있습니다.</p>
+          <a className="button primary" href={link("/tracking", { league: "COLLEGE" })}>대학 야구 실측 리플레이</a>
         </Panel>}
         <CameraDemo />
         <LocalReplayFile />

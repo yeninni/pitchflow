@@ -37,6 +37,7 @@ function useTrajectories(league, ids, source) {
 export default function Tracking({ league, season, catalog, params, setFilters, link, source = api, embedded = false }) {
   const stage = useRef(null);
   const [playRequest, requestPlay] = useState(0);
+  const [sequence, setSequence] = useState(null);
   const team = params.get("team") ?? "";
   const pitcher = params.get("player") ?? "";
   const pitchType = params.get("type") ?? "";
@@ -48,11 +49,14 @@ export default function Tracking({ league, season, catalog, params, setFilters, 
   const pitchers = usePitchers(league, season, team, source);
   const games = useRequest(`${league}:${season}:${day}:${pitcher}:${team}`, (signal) =>
     source.games({ league, ...seasonRange(season), game_date: day, pitcher_id: pitcher, team, limit: pitcher ? 200 : 35 }, signal));
-  const types = useRequest(pitcher ? `${league}:${season}:${pitcher}` : null, (signal) =>
-    source.pitchSummary(pitcher, { league, ...seasonRange(season) }, signal));
-  const pitchTypes = [...new Set((types.data?.items ?? []).map((row) => row.pitch_type).filter(Boolean))].sort();
   const gamesInScope = games.data?.items ?? [];
-  const currentGame = game || (!pitcher && !team ? String(gamesInScope[0]?.game_id ?? "") : "");
+  const currentGame = game || (!pitcher && (!team || source.pitchTypes) ? String(gamesInScope[0]?.game_id ?? "") : "");
+  const typeKey = source.pitchTypes ? `${season}:${team}:${pitcher}:${currentGame}:${day}`
+    : pitcher ? `${league}:${season}:${pitcher}` : null;
+  const types = useRequest(typeKey, (signal) => source.pitchTypes
+    ? source.pitchTypes({ season, team, pitcher_id: pitcher, game_id: currentGame, game_date: day }, signal)
+    : source.pitchSummary(pitcher, { league, ...seasonRange(season) }, signal));
+  const pitchTypes = [...new Set((types.data?.items ?? []).map((row) => row.pitch_type).filter(Boolean))].sort();
   const filters = { league, season, team, game_id: currentGame, pitcher_id: pitcher, game_date: day,
     pitch_type: pitchType, limit: PAGE_SIZE, offset: page * PAGE_SIZE };
   const pitches = useRequest(currentGame || pitcher ? JSON.stringify(filters) : null,
@@ -68,10 +72,31 @@ export default function Tracking({ league, season, catalog, params, setFilters, 
     const next = ids.includes(value) ? ids.filter((item) => item !== value) : [...ids, value].slice(0, MAX_TRACKS);
     setFilters({ pitch: null, picks: next.join(",") || "none" });
   };
-  const change = (fields) => setFilters({ pitch: null, picks: null, p: null, ...fields });
-  const changePage = (next) => setFilters({ p: next, picks: ids.length ? ids.join(",") : pinned });
+  const change = (fields) => {
+    setSequence(null);
+    setFilters({ pitch: null, picks: null, p: null, ...fields });
+  };
+  const changePage = (next) => {
+    setSequence(null);
+    setFilters({ p: next, picks: ids.length ? ids.join(",") : pinned });
+  };
+  const sequenceIds = records.filter((row) => row.replay_candidate).map((row) => String(row.pitch_id));
+  const sequenceIndex = sequence?.indexOf(ids[0]) ?? -1;
+  const playNext = sequenceIndex >= 0 ? () => {
+    const next = sequence[sequenceIndex + 1];
+    if (next) setFilters({ pitch: next, picks: null });
+    else setSequence(null);
+  } : undefined;
+  const startSequence = () => {
+    if (!sequenceIds.length) return;
+    setSequence(sequenceIds);
+    setFilters({ pitch: sequenceIds[0], picks: null });
+    requestPlay((value) => value + 1);
+    stage.current?.scrollIntoView({ block: "start" });
+  };
   const selected = arcs.data?.entries ?? [];
   const play = (id) => {
+    setSequence(null);
     if (!ids.includes(String(id))) toggle(id);
     requestPlay((number) => number + 1);
     stage.current?.scrollIntoView({ block: "start" });
@@ -105,7 +130,7 @@ export default function Tracking({ league, season, catalog, params, setFilters, 
               {row.game_date} {row.away_team} @ {row.home_team}
             </option>)}
           </Select>
-          {pitcher && !types.error ? <Select label="구종" value={pitchType} onChange={(value) => change({ type: value })}>
+          {typeKey && !types.error ? <Select label="구종" value={pitchType} onChange={(value) => change({ type: value })}>
             <option value="">{types.loading ? "구종 불러오는 중…" : "전체 구종"}</option>
             {pitchType && !pitchTypes.includes(pitchType) && <option value={pitchType}>{pitchType}</option>}
             {pitchTypes.map((type) => <option key={type}>{type}</option>)}
@@ -119,17 +144,22 @@ export default function Tracking({ league, season, catalog, params, setFilters, 
     <div className="replay-grid replay-stage-anchor" ref={stage}>
       <Panel title="실제 선수 3D 리플레이" className="replay-stage"
         note="트래킹 파라미터 기반 재구성 · 실제 연속 측정 영상 아님">
+        {sequenceIndex >= 0 && <div className="sequence-status">
+          <strong>시퀀스 {sequenceIndex + 1}/{sequence.length}</strong>
+          <button onClick={() => setSequence(null)}>시퀀스 종료</button>
+        </div>}
         <Result request={arcs} empty="투수를 선택하거나 아래 투구 목록에서 재생할 투구를 고르세요.">{({ entries, failed }) =>
-          <ReplayStage entries={entries} failed={failed} retry={arcs.retry} playRequest={playRequest} />}
+          <ReplayStage entries={entries} failed={failed} retry={arcs.retry} playRequest={playRequest} onEnded={playNext} />}
         </Result>
       </Panel>
       <Panel title="선택한 투구" className="replay-inspector" note={`선택 ${ids.length}/${MAX_TRACKS} · 구단은 경기 당시 수비팀`}>
-        {selected.length ? <ReplayDetails entries={selected} onRemove={toggle} /> :
+        {selected.length ? <ReplayDetails entries={selected} onRemove={(id) => { setSequence(null); toggle(id); }} /> :
           <p className="footnote">투구를 선택하면 경기와 선수 정보를 확인할 수 있습니다.</p>}
       </Panel>
     </div>
 
-    <Panel title="투구 목록" className="replay-library" note="투구를 누르면 재생 · 최대 5구 비교 · 선택 목록에서 해제">
+    <Panel title="투구 목록" className="replay-library" note="투구를 누르면 재생 · 최대 5구 비교 · 시퀀스는 현재 페이지 기준"
+      action={<button onClick={startSequence} disabled={sequenceIds.length < 2}>투구 시퀀스 재생</button>}>
       <Result request={pitches} empty="투수를 선택하면 해당 시즌의 투구를 조회합니다.">{() => records.length ? <>
         <div className="pitch-list">{records.map((pitch) => {
           const included = ids.includes(String(pitch.pitch_id));
@@ -149,14 +179,14 @@ export default function Tracking({ league, season, catalog, params, setFilters, 
   </>;
 }
 
-function ReplayStage({ entries, failed, retry, playRequest }) {
+function ReplayStage({ entries, failed, retry, playRequest, onEnded }) {
   const tracks = useMemo(() => entries.filter(({ trajectory }) => trajectory.status === "ready").map(toFlightTrack), [entries]);
   return <>
     {failed.length > 0 && <div className="state error" role="alert">
       <p>투구 {failed.map((id) => `#${id}`).join(", ")}의 불러오기에 실패했습니다.</p>
       <button onClick={retry}>다시 시도</button>
     </div>}
-    {tracks.length ? <FlightPlayer key={tracks.map(({ id }) => id).join(",")} tracks={tracks} autoPlay playRequest={playRequest} />
+    {tracks.length ? <FlightPlayer key={tracks.map(({ id }) => id).join(",")} tracks={tracks} autoPlay playRequest={playRequest} onEnded={onEnded} />
       : entries.length > 0 && <p className="state">선택한 투구는 3D 재구성을 지원하지 않습니다. 투구 정보와 제공된 원본 좌표를 확인할 수 있습니다.</p>}
   </>;
 }

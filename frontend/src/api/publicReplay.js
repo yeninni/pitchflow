@@ -40,6 +40,7 @@ export function validatePublicReplay(config) {
   if (!config || config.version !== 1) throw new Error("공개 리플레이 설정 버전이 올바르지 않습니다.");
   if (config.mode === "disabled") return { version: 1, mode: "disabled" };
   if (!validText(config.approval)) throw new Error("공개 이용 승인 근거가 필요합니다.");
+  if (config.mode === "college") return { version: 1, mode: "college", approval: config.approval };
   if (config.mode === "api") {
     const url = new URL(config.baseUrl);
     if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash

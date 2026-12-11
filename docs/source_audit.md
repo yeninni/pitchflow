@@ -27,3 +27,11 @@
 | 기타 트래킹 후보 | `Baseball Trackman data 2020 to 2021 with different CORs`의 Zenodo 레코드는 파일 접근이 제한됩니다. Driveline OpenBiomechanics는 몸 동작 중심이고 데이터 이용에 별도 제한이 있습니다. | 이 출처에서 공개 사이트에 필요한 공의 3D 위치·속도·가속도 자료를 확보하지 못했습니다. [TrackMan 연구 레코드](https://doi.org/10.5281/zenodo.6359465) · [OpenBiomechanics 데이터 라이선스](https://github.com/DrivelineResearch/openbiomechanics/blob/main/LICENSE-DATA.md) |
 
 Retrosheet는 볼·스트라이크 등 실제 결과 코드를 제공하며 구종과 트래킹 벡터는 제공하지 않습니다. 플레이가 나뉠 때 반복되는 이전 코드, 견제 및 투구 없는 타이머 판정을 제거했습니다. 카메라 좌표의 원점은 영상 좌상단입니다. 미터·구속·3D로 변환할 수 있는 캘리브레이션은 제공되지 않습니다. 원본 MLB 중계·웹 영상·사진과 해당 라벨은 추출 대상에서 제외했습니다.
+
+## 미국 대학 야구 TrackMan V3 공개 실측, 2026-12-11 UTC
+
+- Nathan David Pifer의 *Optical Tracking Data from College Baseball Scrimmages*, v3. 저장소 라이선스와 DataCite 등록은 CC BY 4.0이며 데이터 카드에 관련 구단의 제공 허가가 명시되어 있습니다. 21개 연습 경기의 선수 ID, 구단 ID, 경기 날짜가 익명화되어 있습니다. 공개 화면에서도 ID를 유지하며 Retrosheet나 프로 리그에 연결하지 않습니다. [데이터와 이용 조건](https://data.mendeley.com/datasets/xfnz6mkdzm/3) · [연구 방법](https://pmc.ncbi.nlm.nih.gov/articles/PMC11547889/)
+- 공식 Download All ZIP에서 CSV만 읽었습니다. 핀 고정 SHA-256은 `7b7b8974107be6181dcf1880d609034ef9f7556f9fb13aec021a52d37cd0c190`입니다. 141개 컬럼, 투구 3,344구, 투수 32명, 타자 50명. 실측 궤적은 3,339구이며 5구는 벡터가 결측입니다.
+- 원천의 연속된 `PitchNo`와 시작값 1로 21경기를 구분했습니다. 날짜가 같은 경기는 각각 구별합니다. 계측이 없는 5행의 `1900-01-04` 표기는 경기 순번으로 올바른 경기 레코드에 연결했습니다. 점수는 초·말별 `RunsScored`의 관측 합계입니다. 공식 최종 점수와 선수 실명은 제공되지 않습니다.
+- `RelSpeed`는 mph에서 km/h로, `RelSide`, `RelHeight`, `PlateLocSide`, `PlateLocHeight`는 ft에서 cm로 변환했습니다. 원천 다항식의 좌표는 depth / vertical / lateral입니다. lateral의 부호를 뒤집어 원천 플레이트 좌우와 일치시켰습니다. 다항식의 1차 계수가 초기 속도이고 2차 계수의 두 배가 가속도입니다. ft 계열을 SI로 변환하고 앞면 17in 교차점에서 종료합니다. 원본 앞면 위치와의 오차는 중앙값 0.134cm, 95백분위 0.397cm이고 2cm 기준을 넘은 투구는 0구입니다. 릴리스 좌표는 원본 값을 사용합니다. 존은 참고 고정 범위이며 신체 동작은 표시하지 않습니다. [필드 용어](https://support.trackmanbaseball.com/hc/en-us/articles/5089413493787-V3-FAQs-Radar-Measurement-Glossary-Of-Terms)
+- 공개 JSON은 컬럼 선별, 경기·날짜 정규화, 단위 변환, 집계, 궤적 계산을 거친 결과입니다. 원본 CSV와 제3자 사진은 배포에 포함하지 않았습니다. KBO 및 MLB 상세 원본의 권한 상태는 최신 감사에서 변경되지 않았습니다.

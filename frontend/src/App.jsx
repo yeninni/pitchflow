@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 import { api } from "./api/client.js";
 import { Result, useRequest } from "./components/shared.jsx";
+import { COLLEGE } from "./api/college.js";
 import PublicDemo from "./pages/PublicDemo.jsx";
 import PublicSnapshot from "./pages/PublicSnapshot.jsx";
 import Overview from "./pages/Overview.jsx";
@@ -20,6 +21,7 @@ const pages = [
   ["/games", "Game Analysis", "◷", Games],
   ["/data", "Data Engineering", "▤", DataEngineering],
 ];
+const CollegePortfolio = lazy(() => import("./pages/CollegePortfolio.jsx"));
 const isSnapshot = import.meta.env.VITE_DATA_MODE === "snapshot";
 
 async function getSnapshot(signal) {
@@ -46,7 +48,11 @@ function href(path, params = {}) {
 export default function App() {
   const [route, setRoute] = useState(readRoute);
   const [menuOpen, setMenuOpen] = useState(false);
-  const league = route.params.get("league") === "MLB" ? "MLB" : "KBO";
+  const publicScopes = [COLLEGE, "KBO", "MLB"];
+  const scopes = isSnapshot ? publicScopes : ["KBO", "MLB"];
+  const requestedLeague = route.params.get("league");
+  const league = scopes.includes(requestedLeague) ? requestedLeague : scopes[0];
+  const college = league === COLLEGE;
   const selected = pages.find(([path]) => path === route.path) ?? pages[0];
   const Page = selected[3];
   const catalog = useRequest(isSnapshot ? null : league, (signal) => api.catalog({ league }, signal));
@@ -73,8 +79,8 @@ export default function App() {
           onClick={() => setMenuOpen(!menuOpen)}>☰ 메뉴</button>
         <a href={link("/")} className="brand"><span className="brand-mark">◈</span>PITCHFLOW</a>
         <div className="league-switch" role="group" aria-label="리그">
-          {["KBO", "MLB"].map((item) => <a key={item} href={link(path, { league: item, tab: trackingTab })}
-            aria-current={item === league ? "true" : undefined}>{item}</a>)}
+          {scopes.map((item) => <a key={item} href={link(path, { league: item, tab: trackingTab })}
+            aria-current={item === league ? "true" : undefined}>{item === COLLEGE ? "대학 야구" : item}</a>)}
         </div>
       </header>
       <aside className={`sidebar ${menuOpen ? "expanded" : ""}`}>
@@ -82,12 +88,14 @@ export default function App() {
           <a href={link(item, { season: route.params.get("season") })} key={item}
             aria-current={path === item ? "page" : undefined}><span aria-hidden="true">{icon}</span>{label}</a>
         ))}</nav>
-        <div className="sidebar-footer"><span className="status-dot" />{league} · {isSnapshot ? "공개 스냅샷" : "실제 트래킹 데이터"}
+        <div className="sidebar-footer"><span className="status-dot" />{college ? "대학 야구" : league} · {isSnapshot ? "공개 스냅샷" : "실제 트래킹 데이터"}
           <p>독립 야구 데이터 분석 프로젝트</p>
         </div>
       </aside>
       <main key={`${league}:${path}`} id="main-content">
-        {isSnapshot && path !== "/" && path !== "/data"
+        {college ? <Suspense fallback={<p className="state" role="status">공개 계측 자료를 불러오는 중…</p>}>
+          <CollegePortfolio {...{ path, params: route.params, setFilters, link, snapshot }} title={selected[1]} />
+        </Suspense> : isSnapshot && path !== "/" && path !== "/data"
           ? <PublicDemo {...{ path, league, setFilters, link }} title={selected[1]} params={route.params} />
           : isSnapshot ? <Result request={snapshot}>{(data) => {
           const seasons = data.seasons.filter((row) => row.league === league);

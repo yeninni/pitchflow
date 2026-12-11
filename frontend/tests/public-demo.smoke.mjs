@@ -76,7 +76,7 @@ async function assertCameraChanges(page, canvas, engine) {
 }
 
 async function verifySimulation(page, engine, width) {
-  await page.goto(base);
+  await page.goto(to("/?league=KBO"));
   await page.locator(".plot-wrap .main-svg").first().waitFor();
   const colors = await page.evaluate(() => {
     const style = getComputedStyle(document.documentElement);

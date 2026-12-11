@@ -42,13 +42,13 @@ function drawDiamond(scene) {
   const second = [0, corner * 2];
   const third = [-corner, corner];
   const fairGround = [[-68, -8], [68, -8], [68, 75], [-68, 75]];
-  surface(scene, fairGround, 0xdeeee4, -0.048);
+  surface(scene, fairGround, 0xcde6d6, -0.048);
   for (let depth = -4; depth < 56; depth += 6) {
-    surface(scene, [[-55, depth], [55, depth], [55, depth + 3], [-55, depth + 3]], 0xd4e9dd, -0.044);
+    surface(scene, [[-55, depth], [55, depth], [55, depth + 3], [-55, depth + 3]], 0xbfdcca, -0.044);
   }
   surface(scene, [home, first, second, third], 0xc5a58b, -0.031);
   surface(scene, [[0, 3.7], [corner - 3.3, corner], [0, corner * 2 - 4.8], [-corner + 3.3, corner]],
-    0xd8ebe1, -0.025);
+    0xc3dfcd, -0.025);
   disc(scene, moundDistance, 2.7, 2.7, -0.016, 0xcbb092);
   disc(scene, 0, 3.55, 2.82, -0.014, 0xcdb39a);
   const mound = new Mesh(new CylinderGeometry(1.42, 2.5, 0.24, 56), new MeshStandardMaterial({ color: 0xe2c4a2 }));
@@ -69,7 +69,19 @@ function drawDiamond(scene) {
   }
   surface(scene, plate, 0xfdfdf9, 0.028);
   line(scene, [...plate, plate[0]].map(([x, depth]) => [x, depth, 0.03]), 0x73877d);
-  line(scene, [[0, 0.48, 0.014], [0, 15.85, 0.014]], 0xa5c3b6);
+  line(scene, [[0, 0.48, 0.014], [0, 17.85, 0.014]], 0x86ad9c);
+  for (const depth of [5, 10, 15]) {
+    line(scene, [[-0.26, depth, .02], [0.26, depth, .02]], 0x86ad9c);
+  }
+  // Distant stepped fencing gives side views a horizon without obscuring the pitch.
+  for (const [x, depth, width] of [[-40, 46, 28], [0, 55, 52], [40, 46, 28]]) {
+    for (let row = 0; row < 3; row++) {
+      const stand = new Mesh(new BoxGeometry(width, .52, 1.8),
+        new MeshBasicMaterial({ color: [0x7696a0, 0x92aeb4, 0xb6c9ca][row] }));
+      stand.position.set(x, .35 + row * .49, depth + row * 1.25);
+      scene.add(stand);
+    }
+  }
 }
 
 function strikeZone(scene, track) {
@@ -127,7 +139,7 @@ export function createFlightScene(canvas, context, tracks, positionAt) {
   const balls = tracks.map((track) => {
     const points = track.points.map(({ x_m, y_m, z_m }) => vector([x_m, y_m, z_m]));
     const path = new CatmullRomCurve3(points);
-    scene.add(new Mesh(new TubeGeometry(path, 40, 0.035, 6),
+    scene.add(new Mesh(new TubeGeometry(path, 40, 0.043, 6),
       new MeshBasicMaterial({ color: track.color, fog: false })));
     const endpoint = new Mesh(new SphereGeometry(0.071, 10, 7), new MeshBasicMaterial({ color: track.color }));
     endpoint.position.copy(points.at(-1));

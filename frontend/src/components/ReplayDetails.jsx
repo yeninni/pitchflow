@@ -38,7 +38,8 @@ export default function ReplayDetails({ entries, onRemove }) {
           <div><dt>가속도 (m/s²)</dt><dd>{trajectory.acceleration_mps2.map(n).join(" / ")}</dd></div>
           <div><dt>기준면 · 시간</dt><dd>{({ front: "앞면", middle: "중앙면" })[trajectory.plane] ?? "N/A"} · {quantity(trajectory.duration_s * 1000, "ms")}</dd></div>
           <div><dt>가로 교차점 오차</dt><dd>{quantity(Number.isFinite(trajectory.x_residual_m) ? trajectory.x_residual_m * 1000 : null, "mm")}</dd></div>
-          <div><dt>원본 계산 높이</dt><dd>{quantity(trajectory.source_plate_z_m, "m")}</dd></div>
+          {Number.isFinite(trajectory.crossing_residual_cm) && <div><dt>원본 교차점 오차</dt><dd>{quantity(trajectory.crossing_residual_cm, "cm")}</dd></div>}
+          <div><dt>{pitch.league === "COLLEGE" ? "계측 플레이트 높이" : "원본 계산 높이"}</dt><dd>{quantity(trajectory.source_plate_z_m, "m")}</dd></div>
           <div><dt>재구성 버전</dt><dd>{value(trajectory.model_version)}</dd></div>
         </dl>
       </details> : <>

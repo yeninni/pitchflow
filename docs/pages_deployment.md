@@ -105,7 +105,7 @@ PITCHFLOW_PUBLIC_URL=https://yeninni.github.io/pitchflow/ PITCHFLOW_TRAJECTORY_J
 
 ## 공개 리플레이 연결
 
-공개 사이트의 Pitch Tracking은 `public-replay.json`을 같은 배포 경로에서 읽습니다. 기본 설정은 `{"version":1,"mode":"disabled"}`입니다. 이 경우 기존 3D 시뮬레이션과 공개 연구용 2D 영상 궤적이 제공됩니다. **실제 데이터** 탭의 **고급 옵션 · 승인된 JSON 열기**는 기존 로컬 파일 재생 기능입니다.
+공개 사이트의 Pitch Tracking은 `public-replay.json`을 같은 배포 경로에서 읽습니다. 현재 기본 설정은 `college`이며 별도 대학 야구 공개 자료를 사용합니다. KBO·MLB 공개 모드에서도 기존 3D 시뮬레이션과 공개 연구용 2D 영상 궤적을 열 수 있습니다. **실제 데이터** 탭의 **고급 옵션 · 승인된 JSON 열기**는 기존 로컬 파일 재생 기능입니다.
 
 승인 설정이 포함된 배포에서는 실제 데이터 탭이 기본으로 열리고, 시즌·구단·투수·경기·구종의 조회와 투구 자동 재생에 API 모드와 같은 화면을 사용합니다. 연결 오류는 사용자에게 표시됩니다. 가상 궤적의 표시는 기존 시뮬레이션 탭에서 유지됩니다.
 
@@ -140,3 +140,29 @@ PITCHFLOW_PUBLIC_REPLAY_CONFIG=/absolute/path/approved-replay.json \
 ```
 
 **현재 운영 상태**에서 선수별 KBO 운동 벡터의 공개 재배포 권한은 확인되지 않았으며, 승인된 외부 API 호스트·DNS·DB 접속 설정은 제공되지 않았습니다. 로컬의 기존 PostgreSQL을 바탕으로 HTTPS 연동을 검증하고, 기본 공개 설정에는 기존에 승인된 자료만 사용합니다. [원천 이용 범위](source_audit.md)
+
+## 공개 포트폴리오 데이터
+
+기본 공개 경로는 대학 야구 TrackMan 표본입니다. Overview, Player Lab, Pitch Tracking, Matchup, Game Analysis, Data Engineering의 공개 데이터 흐름은 같은 21경기 3,344구를 사용합니다. 3,339구가 3D입니다. 선수 검색은 익명 ID를 사용하며 MLB의 2024 월드시리즈 탭에서는 Retrosheet에 기록된 실명으로 검색할 수 있습니다. KBO의 공개 페이지는 기존 시즌 집계 범위를 유지합니다. [원천 및 공개 허가](source_audit.md#미국-대학-야구-trackman-v3-공개-실측-2026-12-11-utc)
+
+스냅샷을 다시 생성할 때 공식 ZIP을 개발 환경에 저장하고 다음 명령을 실행합니다. 추출기는 CSV의 고정 체크섬과 경기/투구 복합키, 운동 벡터의 플레이트 교차점을 검사합니다. 공개 사용자는 데이터를 자동으로 받습니다.
+
+```bash
+curl --fail --location 'https://data.mendeley.com/public-api/zip/xfnz6mkdzm/download/3' -o /tmp/pitchflow-college-v3.zip
+python -m etl.export_college_demo /tmp/pitchflow-college-v3.zip frontend/public/college-scrimmages.json
+```
+
+배포는 커밋된 정규화 산출물을 사용하므로 운영 페이지가 원천 다운로드 서버에 의존하지 않습니다. `portfolio-evidence.json`은 로컬 `127.0.0.1:8100` FastAPI, 기존 PostgreSQL 및 최종 pytest JUnit 결과로 갱신합니다. SQL은 읽기 전용입니다. HTTP p95는 예열 후 경로별 7회 관측이고 공개 네트워크 성능과 별개입니다.
+
+```bash
+python -m etl.export_portfolio_evidence path/to/pytest-junit.xml frontend/public/portfolio-evidence.json
+```
+
+전체 KBO/MLB API 모드에는 사용 권한을 갖춘 데이터와 실행 환경이 필요합니다. 공개 KBO/MLB 상세 모드에 추가로 필요한 항목은 재게시 범위에 대한 권리자의 승인, 승인된 행만 연결한 PostgreSQL 스키마와 읽기 권한, Pages origin을 허용하는 HTTPS 호스트와 DNS입니다. 기존 승인 API 구성을 쓰려면 이 문서의 공개 리플레이 연결 절차를 따릅니다.
+
+배포 후 `frontend/tests/portfolio.smoke.mjs`를 실제 Pages 주소에서 실행하면 여섯 페이지와 3D/2D 전환, MLB 실명 검색을 검증하고 화면별 PNG를 저장합니다.
+
+```bash
+PITCHFLOW_PUBLIC_URL=https://yeninni.github.io/pitchflow/ PITCHFLOW_VISUAL_DIR=/tmp/pitchflow-screenshots \
+  node frontend/tests/portfolio.smoke.mjs
+```
