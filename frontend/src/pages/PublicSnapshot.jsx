@@ -8,6 +8,12 @@ export default function PublicSnapshot({ path, title, league, season, setFilters
   const tag = new Date(snapshot.captured_at).toLocaleString("ko-KR", { timeZone: "UTC" });
   return <>
     <Heading title={title}>{league} · 공개 스냅샷 · {tag} UTC</Heading>
+    {path === "/" && league === "KBO" && <section className="portfolio-featured" aria-label="KBO 선수 분석">
+      <PlayerSilhouette size={52} />
+      <div><h2>KBO 선수 분석</h2><small>두산 베어스 곽빈 · 실제 정규시즌 성적</small></div>
+      <a className="button primary" href={link("/players")}>KBO 선수 검색</a>
+      <a href={link("/players", { profile: "Q31180692" })}>곽빈 프로필</a>
+    </section>}
     {path === "/" && <section className="tracking-feature">
       <PlayerSilhouette size={64} />
       <div><h2>3D 투구 시뮬레이션</h2><p>가상 투구로 구종별 궤적과 카메라 시점을 비교하세요.</p>

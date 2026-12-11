@@ -35,3 +35,16 @@ Retrosheet는 볼·스트라이크 등 실제 결과 코드를 제공하며 구�
 - 원천의 연속된 `PitchNo`와 시작값 1로 21경기를 구분했습니다. 날짜가 같은 경기는 각각 구별합니다. 계측이 없는 5행의 `1900-01-04` 표기는 경기 순번으로 올바른 경기 레코드에 연결했습니다. 점수는 초·말별 `RunsScored`의 관측 합계입니다. 공식 최종 점수와 선수 실명은 제공되지 않습니다.
 - `RelSpeed`는 mph에서 km/h로, `RelSide`, `RelHeight`, `PlateLocSide`, `PlateLocHeight`는 ft에서 cm로 변환했습니다. 원천 다항식의 좌표는 depth / vertical / lateral입니다. lateral의 부호를 뒤집어 원천 플레이트 좌우와 일치시켰습니다. 다항식의 1차 계수가 초기 속도이고 2차 계수의 두 배가 가속도입니다. ft 계열을 SI로 변환하고 앞면 17in 교차점에서 종료합니다. 원본 앞면 위치와의 오차는 중앙값 0.134cm, 95백분위 0.397cm이고 2cm 기준을 넘은 투구는 0구입니다. 릴리스 좌표는 원본 값을 사용합니다. 존은 참고 고정 범위이며 신체 동작은 표시하지 않습니다. [필드 용어](https://support.trackmanbaseball.com/hc/en-us/articles/5089413493787-V3-FAQs-Radar-Measurement-Glossary-Of-Terms)
 - 공개 JSON은 컬럼 선별, 경기·날짜 정규화, 단위 변환, 집계, 궤적 계산을 거친 결과입니다. 원본 CSV와 제3자 사진은 배포에 포함하지 않았습니다. KBO 및 MLB 상세 원본의 권한 상태는 최신 감사에서 변경되지 않았습니다.
+
+## 곽빈 공개 선수 기록 · 2026-12-11
+
+| 항목 | 공개 범위와 출처 |
+| --- | --- |
+| 선수명, 영문명, 소속 구단 | Wikidata Q31180692의 구조화 데이터와 구단 항목 Q487215를 확인했다. 구조화 데이터는 CC0이다. [고정 판본](https://www.wikidata.org/w/index.php?title=Q31180692&oldid=2537556298) · [이용 조건](https://www.wikidata.org/wiki/Wikidata:Licensing) |
+| KBO 정규시즌 성적 | 한국어 위키백과 곽빈 문서의 정규시즌 등판 기록 7개에서 등판·승패·평균자책점·이닝·탈삼진만 선별했다. 이닝 분수는 저장 시 아웃 수로 변환했다. 선수 페이지와 JSON에서 기여자 이력, 고정 판본, CC BY-SA 4.0을 표시한다. KBO 공식 누적 기록은 동일 값의 대조와 상세 화면 링크에 사용했다. [기록의 고정 판본](https://ko.wikipedia.org/w/index.php?title=%EA%B3%BD%EB%B9%88&oldid=42966921) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [KBO 공식 기록](https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=68220) |
+| 평균 구속 | 별도 공개 허용 출처를 확인하지 못했다. 기존 투구 자료에서 계산할 수 있으나 선수별 파생 통계의 공개 범위는 확인되지 않았다. |
+| 구종별 사용 비율 | 같은 이유로 미게시했다. 구종별 건수와 분모 합계를 모두 승인의 범위에 포함해야 한다. |
+| 상세 투구 좌표 | 개별 좌표 및 구간 집계 히트맵에 사용할 공개 허용 출처까지 확인되지 않았다. 원본 행과 구간 집계의 허용 범위는 각각 판단한다. |
+| 3D 재구성 궤적 | 개별 투구별 파생 좌표·벡터 재전송을 허용하는 근거가 확인되지 않았다. 기존 3D 계산 경로는 유지한다. |
+
+공공데이터포털의 프로야구 선수·투수 검색 결과와 Kaggle의 후보를 확인했다. CC0 표기 자료 *Korean Baseball Pitching Data (1982–2021)*는 Sports Reference를 가공한 구단 합계다. *KBO Player Stats 1982–2026*은 KBO 기록실 수집을 명시하며 CC BY-NC-SA 4.0을 표기한다. 둘 다 곽빈의 투구별 좌표·벡터를 제공하는 독립 승인 출처로 채택하지 않았다. [구단 합계](https://www.kaggle.com/datasets/mattop/korean-baseball-pitching-data-1982-2021) · [시즌 기록 후보](https://www.kaggle.com/datasets/netsong/kbo-player-stats-19822025) · [KBO 이용약관](https://www.koreabaseball.com/Etc/Policy.aspx)

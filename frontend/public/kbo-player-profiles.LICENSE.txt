@@ -1,0 +1,17 @@
+PITCHFLOW KBO player directory, data version 1
+
+Name and team statements from Wikidata contributors, Q31180692 (revision
+2537556298; team Q487215). Wikidata structured data is CC0 1.0.
+https://www.wikidata.org/w/index.php?title=Q31180692&oldid=2537556298
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Career season record and displayed position and throwing hand adapted from
+the Korean Wikipedia article "곽빈", revision 42966921, by its contributors.
+Columns were selected, seasons reordered, and innings converted to outs.
+The adapted Wikipedia data in kbo-player-profiles.json is CC BY-SA 4.0.
+https://ko.wikipedia.org/w/index.php?title=%EA%B3%BD%EB%B9%88&oldid=42966921
+https://ko.wikipedia.org/w/index.php?title=%EA%B3%BD%EB%B9%88&action=history
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Official record (cross-check and external link)
+https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=68220

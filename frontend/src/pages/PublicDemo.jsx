@@ -214,8 +214,9 @@ export default function PublicDemo({ path, title, league, params, setFilters, li
         <LocalReplayFile />
       </div>}
       {league === "KBO" && <Panel title="KBO 공개 범위">
-        <p>공개 사이트의 KBO 데이터는 시즌 집계에서 볼 수 있습니다. 선수·투구별 공개에 필요한 원천 이용 조건을 확인 중입니다.</p>
-        <a className="button" href={link(path, { league: "MLB", tab: tracking ? "real" : null })}>MLB 월드시리즈 데모 보기</a>
+        <p>KBO의 시즌 집계와 공개 선수 기록을 볼 수 있습니다. 이 화면의 선수별 상세 투구는 이용 범위를 확인 중입니다.</p>
+        <div className="inline"><a className="button" href={link("/players")}>KBO 선수 검색</a>
+          <a href={link(path, { league: "MLB", tab: tracking ? "real" : null })}>MLB 월드시리즈 데모 보기</a></div>
       </Panel>}
       {league === "MLB" && <Result request={demo}>{(data) => <>
         <section className="demo-scope" aria-label="공개 데이터 범위">

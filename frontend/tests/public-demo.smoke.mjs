@@ -176,8 +176,8 @@ for (const engine of browsers) {
         await verifySimulation(page, engine, width);
 
         await page.goto(to("/players?league=KBO"));
-        await page.getByRole("heading", { name: "KBO 공개 범위", exact: true }).waitFor();
-        await page.getByRole("link", { name: "MLB 월드시리즈 데모 보기" }).tap();
+        await page.getByRole("heading", { name: "KBO 선수 찾기", exact: true }).waitFor();
+        await page.getByRole("group", { name: "리그" }).getByRole("link", { name: "MLB", exact: true }).tap();
         await page.getByText("2024 World Series · 5경기 · 1,256구", { exact: true }).waitFor();
         await page.getByRole("heading", { name: "투구 결과 분포" }).waitFor();
         await page.getByText("The information used here was obtained free of charge", { exact: false }).waitFor();

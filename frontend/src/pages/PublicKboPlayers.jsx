@@ -1,4 +1,4 @@
-import { Heading, Panel, Result, Select, Table, n, teamLabel, useRequest } from "../components/shared.jsx";
+import { Panel, Result, Select, Table, n, teamLabel, useRequest } from "../components/shared.jsx";
 
 async function read(path, signal) {
   const response = await fetch(`${import.meta.env.BASE_URL}kbo-aggregates/${path}.json`, { signal });
@@ -19,7 +19,7 @@ export default function PublicKboPlayers({ params, setFilters }) {
   const details = useRequest(player && `${season}/${team}/${player.id}`, (signal) => read(`${season}/${team}/${player.id}`, signal));
 
   return <>
-    <Heading title="Player Lab">KBO · 승인된 선수별 투구 집계</Heading>
+    <h2>승인된 선수별 투구 집계</h2>
     <Result request={catalog}>{({ reference }) => <>
       <p className="footnote">출처 KBO Play-by-Play · 공개 허가 근거 {reference}</p>
       <div className="filters">
