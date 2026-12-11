@@ -110,10 +110,6 @@ python -m etl.ui_context --league MLB --start 2025-04-01 --end 2025-04-07   data
 
 기존 투구·트래킹 테이블은 조회만 합니다. 보조 필드가 없으면 화면에 N/A로 표시합니다.
 
-[공개 데모](https://yeninni.github.io/pitchflow/)는 백엔드 없이 Retrosheet의 2024 월드시리즈 선수·맞대결·경기 분석과 CC BY 4.0 카메라 실험의 실제 투구 2D 재생을 제공합니다. Pitch Tracking의 기본 탭은 파일 없이 실행되는 3D 구종 비교 시뮬레이션입니다. 실제 데이터 탭에서는 열람 권한이 있는 PITCHFLOW 궤적 API 응답 JSON을 브라우저에서 재생할 수 있습니다. KBO와 Statcast의 상세 분석은 기존 전체 API 모드에서 이용합니다. [데이터 범위 및 재현 절차](docs/pages_deployment.md)
+[공개 데모](https://yeninni.github.io/pitchflow/)는 미국 대학 야구의 TrackMan 실측 21경기 3,344구를 사용합니다. 익명 투수와 타자를 검색하고, 구종·구속·좌표를 분석하고, 3,339개의 재구성 궤적을 파일 없이 재생할 수 있습니다. 이 자료는 CC BY 4.0입니다. [공개 데이터 및 재현 절차](docs/pages_deployment.md#공개-포트폴리오-데이터)
 
-API 모드의 Pitch Tracking에서는 리그·시즌·구단·투수로 실제 투구를 조회하고 최대 5구를 비교합니다. 공개 모드의 **실제 데이터** 탭은 승인된 JSON을 브라우저에서만 읽으며, 기본 시뮬레이션과 기존 정적 분석도 제공합니다. [모드별 동작과 리플레이 사용법](docs/ui_delivery.md)
-
-기존 DB를 사용하는 Pitch Tracking은 투구 선택 시 3D를 자동 재생합니다. Pages에서 파일 없이 재생하려면 승인된 HTTPS API 또는 승인된 정적 스냅샷을 연결합니다. 고급 옵션의 JSON 파일 열기는 브라우저에서만 동작합니다. [공개 리플레이 연결 설정](docs/pages_deployment.md#공개-리플레이-연결)
-
-공개 첫 화면에서는 CC BY 4.0 대학 야구 실측 21경기와 3,339개의 재구성 궤적을 바로 엽니다. KBO와 MLB는 별도 탭에서 원래 공개 범위로 제공합니다. [공개 데이터 및 재현 절차](docs/pages_deployment.md#공개-포트폴리오-데이터)
+KBO 탭은 시즌 집계를, MLB 탭은 Retrosheet의 2024 월드시리즈 선수·맞대결·경기 기록을 제공합니다. 카메라 실험의 실제 투구 2D와 가상 3D 시뮬레이션도 열 수 있습니다. 승인된 JSON 재생은 **고급 옵션**에서 브라우저 안에서 동작합니다. 기존 전체 API 모드는 KBO·MLB PostgreSQL과 연결되며, 지원되는 투구를 최대 5구까지 비교할 수 있습니다. [모드별 연결 및 공개 조건](docs/pages_deployment.md#공개-리플레이-연결)
