@@ -76,6 +76,7 @@ try {
 
     await nav("Game Analysis");
     await page.getByLabel("경기", { exact: true }).selectOption(String(data.games[1].id));
+    await page.waitForURL(new RegExp(`game=${data.games[1].id}(?:&|$)`));
     await title(`팀 ${data.games[1].teams[0].slice(-1)} vs 팀 ${data.games[1].teams[1].slice(-1)}`).waitFor();
     await title("이닝별 경기 타임라인").waitFor();
     await title("타석 투구 시퀀스").waitFor();
@@ -97,13 +98,32 @@ try {
     await page.getByRole("button", { name: "자유 시점", exact: true }).click();
     const candidates = page.locator(".pitch-list button:not([aria-pressed=true])");
     await candidates.first().click();
+    await page.waitForURL(/picks=/);
+    await page.waitForFunction(() => document.querySelectorAll(".flight-legend li").length === 2);
     await page.locator("canvas[data-ready=true]").waitFor();
-    assert.equal(await page.locator(".flight-legend li").count(), 2);
     await page.getByRole("button", { name: "투구 시퀀스 재생" }).click();
     await page.getByText(/시퀀스 2\//).waitFor();
     await page.getByRole("button", { name: "시퀀스 종료" }).click();
     await page.locator("canvas[data-ready=true]").waitFor();
     await title("홈플레이트 통과 위치").waitFor();
+    const frame = await replay.screenshot();
+    const hasField = await page.evaluate(async (base64) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${base64}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(image, 0, 0);
+      const { data } = ctx.getImageData(0, 0, image.width, image.height);
+      let grass = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 1] > data[i] + 10 && data[i + 1] > data[i + 2] + 7) grass++;
+      }
+      return grass / (image.width * image.height) > .05;
+    }, frame.toString("base64"));
+    assert.equal(hasField, true, "3D replay produced visible grass pixels");
     await capture("pitch-tracking");
     await replay.evaluate((canvas) => canvas.dispatchEvent(new Event("webglcontextlost", { cancelable: true })));
     await page.getByRole("img", { name: "2D 측면 투구 궤적" }).waitFor();
