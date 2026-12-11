@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "recorded_at": "2026-12-11 07:44 UTC",
+  "reconciliation": [
+    {
+      "league": "KBO",
+      "db_pitches": 882451,
+      "games": 2880,
+      "duplicates": 0,
+      "missing_tracking_rows": 0,
+      "api_pitches": 882451
+    },
+    {
+      "league": "MLB",
+      "db_pitches": 25358,
+      "games": 87,
+      "duplicates": 0,
+      "missing_tracking_rows": 0,
+      "api_pitches": 25358
+    }
+  ],
+  "http": {
+    "samples": 7,
+    "items": [
+      {
+        "path": "/ui/catalog?league=KBO",
+        "p50_ms": 3.38,
+        "p95_ms": 8.27
+      },
+      {
+        "path": "/analytics/teams?league=KBO&season=2025",
+        "p50_ms": 439.55,
+        "p95_ms": 516.91
+      },
+      {
+        "path": "/analytics/teams?league=MLB&season=2025",
+        "p50_ms": 53.41,
+        "p95_ms": 56.02
+      }
+    ]
+  },
+  "sql": {
+    "planning_ms": 0.383,
+    "execution_ms": 0.091,
+    "indexes": [
+      "games_pkey",
+      "uq_pitch_key"
+    ]
+  },
+  "tests": {
+    "total": 59,
+    "passed": 59,
+    "failures": 0,
+    "skipped": 0,
+    "idempotency": [
+      "test_csv_replay_and_corrections_preserve_pitch_identity",
+      "test_unique_constraint",
+      "test_serialization_failure_retries_once"
+    ]
+  }
+}
