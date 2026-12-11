@@ -7,6 +7,14 @@ const base = process.env.PITCHFLOW_PUBLIC_URL ?? "http://127.0.0.1:3001/";
 const artifactDir = process.env.PITCHFLOW_VISUAL_DIR;
 const engine = process.env.PITCHFLOW_BROWSER ?? "chromium";
 const allowedWidths = process.env.PITCHFLOW_WIDTHS?.split(",").map(Number);
+if (process.env.PITCHFLOW_SOURCE_SHA) {
+  const response = await fetch(new URL("build-info.json", base));
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).source_commit, process.env.PITCHFLOW_SOURCE_SHA);
+}
+const response = await fetch(new URL("college-scrimmages.json", base));
+assert.equal(response.status, 200);
+const data = await response.json();
 const browser = engine === "webkit" ? await webkit.launch({ executablePath: process.env.WEBKIT_PATH }) : await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
   args: ["--enable-webgl", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
@@ -42,14 +50,6 @@ try {
       await page.getByRole("navigation", { name: "주 메뉴" }).getByRole("link", { name: label }).click();
       await title(label).waitFor();
     };
-    if (process.env.PITCHFLOW_SOURCE_SHA) {
-      const response = await page.request.get(new URL("build-info.json", base).href);
-      assert.equal(response.status(), 200);
-      assert.equal((await response.json()).source_commit, process.env.PITCHFLOW_SOURCE_SHA);
-    }
-    const response = await page.request.get(new URL("college-scrimmages.json", base).href);
-    assert.equal(response.status(), 200);
-    const data = await response.json();
     const pitch = data.pitches[0];
     assert.equal(data.quality.rows, 3344);
     assert.equal(data.quality.ready, 3339);
