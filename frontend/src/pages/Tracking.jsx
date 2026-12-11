@@ -50,7 +50,7 @@ export default function Tracking({ league, season, catalog, params, setFilters, 
   const games = useRequest(`${league}:${season}:${day}:${pitcher}:${team}`, (signal) =>
     source.games({ league, ...seasonRange(season), game_date: day, pitcher_id: pitcher, team, limit: pitcher ? 200 : 35 }, signal));
   const gamesInScope = games.data?.items ?? [];
-  const currentGame = game || (!pitcher && (!team || source.pitchTypes) ? String(gamesInScope[0]?.game_id ?? "") : "");
+  const currentGame = game || (!pitcher ? String(gamesInScope[0]?.game_id ?? "") : "");
   const typeKey = source.pitchTypes ? `${season}:${team}:${pitcher}:${currentGame}:${day}`
     : pitcher ? `${league}:${season}:${pitcher}` : null;
   const types = useRequest(typeKey, (signal) => source.pitchTypes

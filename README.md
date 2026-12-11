@@ -113,3 +113,5 @@ python -m etl.ui_context --league MLB --start 2025-04-01 --end 2025-04-07   data
 [공개 데모](https://yeninni.github.io/pitchflow/)는 미국 대학 야구의 TrackMan 실측 21경기 3,344구를 사용합니다. 익명 투수와 타자를 검색하고, 구종·구속·좌표를 분석하고, 3,339개의 재구성 궤적을 파일 없이 재생할 수 있습니다. 이 자료는 CC BY 4.0입니다. [공개 데이터 및 재현 절차](docs/pages_deployment.md#공개-포트폴리오-데이터)
 
 KBO 탭은 시즌 집계를, MLB 탭은 Retrosheet의 2024 월드시리즈 선수·맞대결·경기 기록을 제공합니다. 카메라 실험의 실제 투구 2D와 가상 3D 시뮬레이션도 열 수 있습니다. 승인된 JSON 재생은 **고급 옵션**에서 브라우저 안에서 동작합니다. 기존 전체 API 모드는 KBO·MLB PostgreSQL과 연결되며, 지원되는 투구를 최대 5구까지 비교할 수 있습니다. [모드별 연결 및 공개 조건](docs/pages_deployment.md#공개-리플레이-연결)
+
+[KBO 전체 서비스 실행과 승인 집계 스냅샷](docs/local-kbo.md)

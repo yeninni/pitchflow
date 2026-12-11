@@ -1,0 +1,10 @@
+# syntax=docker/dockerfile:1
+FROM python:3.12-slim
+WORKDIR /app
+RUN --mount=type=bind,source=requirements.txt,target=/tmp/requirements.txt \
+    --mount=type=secret,id=api_ca \
+    grep -E '^(fastapi|uvicorn|pydantic|SQLAlchemy|psycopg|python-dotenv)' /tmp/requirements.txt > /tmp/api.txt \
+    && if [ -f /run/secrets/api_ca ]; then export PIP_CERT=/run/secrets/api_ca; fi \
+    && pip install --no-cache-dir -r /tmp/api.txt && rm /tmp/api.txt
+COPY app ./app
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

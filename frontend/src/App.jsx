@@ -21,6 +21,7 @@ const pages = [
   ["/games", "Game Analysis", "◷", Games],
   ["/data", "Data Engineering", "▤", DataEngineering],
 ];
+const PublicKboPlayers = lazy(() => import("./pages/PublicKboPlayers.jsx"));
 const CollegePortfolio = lazy(() => import("./pages/CollegePortfolio.jsx"));
 const isSnapshot = import.meta.env.VITE_DATA_MODE === "snapshot";
 
@@ -93,7 +94,10 @@ export default function App() {
         </div>
       </aside>
       <main key={`${league}:${path}`} id="main-content">
-        {college ? <Suspense fallback={<p className="state" role="status">공개 계측 자료를 불러오는 중…</p>}>
+        {isSnapshot && league === "KBO" && path === "/players" && import.meta.env.VITE_KBO_AGGREGATES === "1" ?
+          <Suspense fallback={<p className="state">공개 집계를 불러오는 중…</p>}>
+            <PublicKboPlayers params={route.params} setFilters={setFilters} />
+          </Suspense> : college ? <Suspense fallback={<p className="state" role="status">공개 계측 자료를 불러오는 중…</p>}>
           <CollegePortfolio {...{ path, params: route.params, setFilters, link, snapshot }} title={selected[1]} />
         </Suspense> : isSnapshot && path !== "/" && path !== "/data"
           ? <PublicDemo {...{ path, league, setFilters, link }} title={selected[1]} params={route.params} />

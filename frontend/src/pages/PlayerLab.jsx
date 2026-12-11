@@ -13,6 +13,7 @@ export default function PlayerLab({ league, season, catalog, params, setFilters,
   const other = params.get("compare") ?? "";
   const pitchType = params.get("type") ?? "";
   const [density, setDensity] = useState(false);
+  const [search, setSearch] = useState("");
   const list = usePitchers(league, season, team);
   const teams = useRequest(`${league}:${season}`, (signal) => api.teams({ league, season }, signal));
   const options = list.data?.items ?? [];
@@ -45,7 +46,12 @@ export default function PlayerLab({ league, season, catalog, params, setFilters,
       <Select label="구단" value={team} onChange={(value) => setFilters({ team: value, player: "", compare: "", type: "" })}>
         <TeamOptions rows={teams.data?.items ?? []} />
       </Select>
-      <PitcherField request={list} value={player} onChange={(value) => setFilters({ player: value, compare: value === other ? "" : other, type: "" })} />
+      <label className="field"><span>선수 이름 또는 ID 검색</span>
+        <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
+      </label>
+      <PitcherField request={list.data ? { ...list, data: { items: options.filter((row) =>
+        String(row.player_id) === player || [row.player_name, row.external_id].some((value) =>
+          String(value ?? "").normalize().toLowerCase().includes(search.trim().normalize().toLowerCase()))) } } : list} value={player} onChange={(value) => setFilters({ player: value, compare: value === other ? "" : other, type: "" })} />
       <PitcherField label="비교 투수" empty="비교 안 함"
         request={{ ...list, data: { items: options.filter((item) => String(item.player_id) !== player) } }}
         value={other} onChange={(value) => setFilters({ compare: value, type: "" })} />

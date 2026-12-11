@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { allPages, api } from "../api/client.js";
 import { Plot, axes } from "../components/Plot.jsx";
-import { Heading, Metrics, Panel, Pager, Result, SeasonField, Select, Table, code,
+import { Heading, Metrics, Panel, Pager, Result, SeasonField, Select, Table, TeamOptions, code,
   labelPlayer, n, pitchColor, seasonRange, useRequest } from "../components/shared.jsx";
 
 export default function Games({ league, season, catalog, params, setFilters, link }) {
   const range = seasonRange(season);
-  const day = params.get("date") || catalog.find((row) => String(row.season) === season)?.latest_date || "";
-  const games = useRequest(`${league}:${season}:${day}`, (signal) => api.games({ league, ...range, game_date: day, limit: 30 }, signal));
+  const team = params.get("team") ?? "";
+  const day = params.get("date") ?? (team ? "" : catalog.find((row) => String(row.season) === season)?.latest_date ?? "");
+  const teams = useRequest(`${league}:${season}`, (signal) => api.teams({ league, season }, signal));
+  const games = useRequest(`${league}:${season}:${team}:${day}`, (signal) => api.games({ league, ...range, team, game_date: day, limit: 30 }, signal));
   const gameRows = games.data?.items ?? [];
   const id = params.get("game") || String(gameRows[0]?.game_id ?? "");
   const requested = useRequest(id && `${league}:${season}:${id}`, (signal) => Promise.all([
@@ -18,12 +20,15 @@ export default function Games({ league, season, catalog, params, setFilters, lin
     <Heading title="Game Analysis">{league} · 경기 진행과 실제 투구 로그</Heading>
     <div className="filters">
       <SeasonField {...{ catalog, season }} setSeason={(value) => setFilters({ season: value, date: "", game: "" })} />
+      <Select label="구단" value={team} onChange={(value) => setFilters({ team: value, date: "", game: "" })}>
+        <TeamOptions rows={teams.data?.items ?? []} league={league} />
+      </Select>
       <label className="field"><span>경기 날짜</span><input type="date" value={day} min={range.start} max={range.end}
         onChange={(event) => setFilters({ date: event.target.value, game: "" })} /></label>
       <Select label="경기" value={id} onChange={(value) => setFilters({ game: value })}>
         <option value="">경기 선택</option>
         {id && !gameRows.some((row) => String(row.game_id) === id) && <option value={id}>경기 #{id}</option>}
-        {gameRows.map((row) => <option key={row.game_id} value={row.game_id}>{row.away_team} @ {row.home_team} · #{row.game_id}</option>)}
+        {gameRows.map((row) => <option key={row.game_id} value={row.game_id}>{row.game_date} · {row.away_team} @ {row.home_team} · #{row.game_id}</option>)}
       </Select>
     </div>
     <Result request={games} empty="선택한 날짜에 경기가 없습니다.">{() => !id ? <p className="state">선택한 날짜에 경기가 없습니다.</p> :

@@ -22,12 +22,20 @@ if [[ -d "$output" && -n "$(find "$output" -mindepth 1 -maxdepth 1 -print -quit)
 fi
 
 node -e 'const s = JSON.parse(require("fs").readFileSync(process.argv[1])); if (s.version !== 1 || !s.seasons?.length || !Array.isArray(s.runs) || !Array.isArray(s.sources)) throw Error("Invalid summary snapshot");' "$summary"
-PAGES_BASE="${PAGES_BASE:-/pitchflow/}" VITE_DATA_MODE=snapshot npm --prefix "$repo/frontend" run build -- --outDir "$output"
+kbo_aggregates=0
+if [[ -n "${PITCHFLOW_KBO_AGGREGATES:-}" ]]; then
+  node "$repo/frontend/scripts/check-kbo-aggregates.mjs" "$PITCHFLOW_KBO_AGGREGATES"
+  kbo_aggregates=1
+fi
+PAGES_BASE="${PAGES_BASE:-/pitchflow/}" VITE_KBO_AGGREGATES="$kbo_aggregates" VITE_DATA_MODE=snapshot npm --prefix "$repo/frontend" run build -- --outDir "$output"
 mkdir "$output/third-party-licenses"
 for package in react react-dom scheduler plotly.js-dist-min three; do
   cp "$repo/frontend/node_modules/$package/LICENSE" "$output/third-party-licenses/$package.txt"
 done
 cp "$summary" "$output/summary.json"
+if [[ "$kbo_aggregates" == 1 ]]; then
+  cp -r -- "$PITCHFLOW_KBO_AGGREGATES" "$output/kbo-aggregates"
+fi
 if [[ -n "${PITCHFLOW_PUBLIC_REPLAY_CONFIG:-}" ]]; then
   node "$repo/frontend/scripts/publish-replay.mjs" "$PITCHFLOW_PUBLIC_REPLAY_CONFIG" "$output/public-replay.json"
 fi

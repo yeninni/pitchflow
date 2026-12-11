@@ -23,6 +23,12 @@ export default function Overview({ league, season, catalog, params, setFilters, 
     <Heading title="Overview" actions={<a className="button primary" href={link("/tracking", { season })}>3D 투구 열기 <span aria-hidden="true">↗</span></a>}>
       {scope} 투구와 트래킹 데이터 현황
     </Heading>
+    {league === "KBO" && <aside className="portfolio-featured" aria-label="두산 베어스 분석">
+      <div><strong>두산 베어스 분석</strong><small>{season} 시즌 · 투수 기록, 경기 및 실제 투구</small></div>
+      <a href={link("/players", { season, team: "OB" })}>두산 선수</a>
+      <a href={link("/games", { season, team: "OB" })}>두산 경기</a>
+      <a href={link("/tracking", { season, team: "OB" })}>두산 3D 리플레이</a>
+    </aside>}
     <div className="filters">
       <SeasonField {...{ catalog, season }} setSeason={(value) => setFilters({ season: value, team: "", type: "" })} />
       <Select label="구단" value={team} onChange={(value) => setFilters({ team: value, type: "" })}>
