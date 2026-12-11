@@ -55,7 +55,7 @@ try {
     assert.equal(data.quality.ready, 3339);
     const replay = page.getByRole("img", { name: "3D 재구성 궤적" });
 
-    await page.goto(base);
+    await page.goto(to("/?league=COLLEGE"));
     await title("Overview").waitFor();
     await page.getByRole("link", { name: /실측 3D 리플레이 열기/ }).waitFor();
     await page.getByRole("region", { name: "연도별 평균 구속" }).locator(".main-svg").first().waitFor();

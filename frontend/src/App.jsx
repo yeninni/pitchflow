@@ -48,7 +48,7 @@ function href(path, params = {}) {
 export default function App() {
   const [route, setRoute] = useState(readRoute);
   const [menuOpen, setMenuOpen] = useState(false);
-  const publicScopes = [COLLEGE, "KBO", "MLB"];
+  const publicScopes = ["KBO", "MLB", COLLEGE];
   const scopes = isSnapshot ? publicScopes : ["KBO", "MLB"];
   const requestedLeague = route.params.get("league");
   const league = scopes.includes(requestedLeague) ? requestedLeague : scopes[0];
@@ -80,7 +80,7 @@ export default function App() {
         <a href={link("/")} className="brand"><span className="brand-mark">◈</span>PITCHFLOW</a>
         <div className="league-switch" role="group" aria-label="리그">
           {scopes.map((item) => <a key={item} href={link(path, { league: item, tab: trackingTab })}
-            aria-current={item === league ? "true" : undefined}>{item === COLLEGE ? "대학 야구" : item}</a>)}
+            aria-current={item === league ? "true" : undefined}>{item === COLLEGE ? "대학 야구 데모" : item}</a>)}
         </div>
       </header>
       <aside className={`sidebar ${menuOpen ? "expanded" : ""}`}>

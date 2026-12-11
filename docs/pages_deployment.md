@@ -143,7 +143,7 @@ PITCHFLOW_PUBLIC_REPLAY_CONFIG=/absolute/path/approved-replay.json \
 
 ## 공개 포트폴리오 데이터
 
-기본 공개 경로는 대학 야구 TrackMan 표본입니다. Overview, Player Lab, Pitch Tracking, Matchup, Game Analysis, Data Engineering의 공개 데이터 흐름은 같은 21경기 3,344구를 사용합니다. 3,339구가 3D입니다. 선수 검색은 익명 ID를 사용하며 MLB의 2024 월드시리즈 탭에서는 Retrosheet에 기록된 실명으로 검색할 수 있습니다. KBO의 공개 페이지는 기존 시즌 집계 범위를 유지합니다. [원천 및 공개 허가](source_audit.md#미국-대학-야구-trackman-v3-공개-실측-2026-12-11-utc)
+기본 공개 경로는 KBO 시즌 집계입니다. 대학 야구 데모 탭은 별도 TrackMan 표본을 제공합니다. Overview, Player Lab, Pitch Tracking, Matchup, Game Analysis, Data Engineering의 공개 데이터 흐름은 같은 21경기 3,344구를 사용합니다. 3,339구가 3D입니다. 선수 검색은 익명 ID를 사용하며 MLB의 2024 월드시리즈 탭에서는 Retrosheet에 기록된 실명으로 검색할 수 있습니다. KBO의 공개 페이지는 기존 시즌 집계 범위를 유지합니다. [원천 및 공개 허가](source_audit.md#미국-대학-야구-trackman-v3-공개-실측-2026-12-11-utc)
 
 스냅샷을 다시 생성할 때 공식 ZIP을 개발 환경에 저장하고 다음 명령을 실행합니다. 추출기는 CSV의 고정 체크섬과 경기/투구 복합키, 운동 벡터의 플레이트 교차점을 검사합니다. 공개 사용자는 데이터를 자동으로 받습니다.
 
