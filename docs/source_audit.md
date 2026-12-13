@@ -48,3 +48,7 @@ Retrosheet는 볼·스트라이크 등 실제 결과 코드를 제공하며 구�
 | 3D 재구성 궤적 | 개별 투구별 파생 좌표·벡터 재전송을 허용하는 근거가 확인되지 않았다. 기존 3D 계산 경로는 유지한다. |
 
 공공데이터포털의 프로야구 선수·투수 검색 결과와 Kaggle의 후보를 확인했다. CC0 표기 자료 *Korean Baseball Pitching Data (1982–2021)*는 Sports Reference를 가공한 구단 합계다. *KBO Player Stats 1982–2026*은 KBO 기록실 수집을 명시하며 CC BY-NC-SA 4.0을 표기한다. 둘 다 곽빈의 투구별 좌표·벡터를 제공하는 독립 승인 출처로 채택하지 않았다. [구단 합계](https://www.kaggle.com/datasets/mattop/korean-baseball-pitching-data-1982-2021) · [시즌 기록 후보](https://www.kaggle.com/datasets/netsong/kbo-player-stats-19822025) · [KBO 이용약관](https://www.koreabaseball.com/Etc/Policy.aspx)
+
+### 공개 선수 목록 확대 · 2026-12-13
+
+두산 이영하(10시즌)·최원준(9시즌), 삼성 원태인(8시즌), LG 임찬규(14시즌)를 추가했다. 이름·소속은 Wikidata CC0 항목을 확인했다. 시즌 기록은 한국어 위키백과 고정 판본의 CC BY-SA 4.0 데이터에서 기존 곽빈과 같은 6개 항목을 선별했다. 추가 41개 시즌의 등판·승·패·평균자책점·이닝·탈삼진을 각 선수의 KBO 공식 통산 기록과 대조했다. 총 5명·48개 정규시즌 기록을 제공한다. 페이지와 라이선스 파일에 선수별 원문과 기여자 이력을 표시한다. [공개 데이터 라이선스](../frontend/public/kbo-player-profiles.LICENSE.txt)

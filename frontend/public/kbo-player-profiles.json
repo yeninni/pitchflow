@@ -5,7 +5,11 @@
       "id": "Q31180692",
       "name": "곽빈",
       "romanName": "Gwak Been",
-      "aliases": ["Been Gwak", "Kwak Been", "68220"],
+      "aliases": [
+        "Been Gwak",
+        "Kwak Been",
+        "68220"
+      ],
       "team": "두산 베어스",
       "position": "투수",
       "throws": "우투",
@@ -21,12 +25,145 @@
       },
       "seasons": [
         {"season": 2026, "games": 27, "wins": 11, "losses": 7, "era": 2.24, "outs": 483, "strikeouts": 197},
-        {"season": 2025, "games": 19, "wins": 5, "losses": 7, "era": 4.20, "outs": 328, "strikeouts": 107},
+        {"season": 2025, "games": 19, "wins": 5, "losses": 7, "era": 4.2, "outs": 328, "strikeouts": 107},
         {"season": 2024, "games": 30, "wins": 15, "losses": 9, "era": 4.24, "outs": 503, "strikeouts": 154},
-        {"season": 2023, "games": 23, "wins": 12, "losses": 7, "era": 2.90, "outs": 382, "strikeouts": 106},
+        {"season": 2023, "games": 23, "wins": 12, "losses": 7, "era": 2.9, "outs": 382, "strikeouts": 106},
         {"season": 2022, "games": 27, "wins": 8, "losses": 9, "era": 3.78, "outs": 443, "strikeouts": 138},
-        {"season": 2021, "games": 21, "wins": 4, "losses": 7, "era": 4.10, "outs": 296, "strikeouts": 96},
+        {"season": 2021, "games": 21, "wins": 4, "losses": 7, "era": 4.1, "outs": 296, "strikeouts": 96},
         {"season": 2018, "games": 32, "wins": 3, "losses": 1, "era": 7.55, "outs": 93, "strikeouts": 26}
+      ]
+    },
+    {
+      "id": "Q31180697",
+      "name": "이영하",
+      "romanName": "Lee Young-ha",
+      "aliases": [
+        "66291"
+      ],
+      "team": "두산 베어스",
+      "position": "투수",
+      "throws": "우투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=66291",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q31180697&oldid=2568950147",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%98%81%ED%95%98_(%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98)&oldid=42779507",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%98%81%ED%95%98_%28%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98%29&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {"season": 2026, "games": 61, "wins": 6, "losses": 5, "era": 3.18, "outs": 204, "strikeouts": 90},
+        {"season": 2025, "games": 73, "wins": 4, "losses": 4, "era": 4.05, "outs": 200, "strikeouts": 72},
+        {"season": 2024, "games": 59, "wins": 5, "losses": 4, "era": 3.99, "outs": 196, "strikeouts": 59},
+        {"season": 2023, "games": 36, "wins": 5, "losses": 3, "era": 5.49, "outs": 118, "strikeouts": 28},
+        {"season": 2022, "games": 21, "wins": 6, "losses": 8, "era": 4.93, "outs": 296, "strikeouts": 83},
+        {"season": 2021, "games": 35, "wins": 5, "losses": 6, "era": 6.29, "outs": 236, "strikeouts": 53},
+        {"season": 2020, "games": 42, "wins": 5, "losses": 11, "era": 4.64, "outs": 396, "strikeouts": 85},
+        {"season": 2019, "games": 29, "wins": 17, "losses": 4, "era": 3.64, "outs": 490, "strikeouts": 90},
+        {"season": 2018, "games": 40, "wins": 10, "losses": 3, "era": 5.28, "outs": 368, "strikeouts": 90},
+        {"season": 2017, "games": 20, "wins": 3, "losses": 3, "era": 5.55, "outs": 107, "strikeouts": 26}
+      ]
+    },
+    {
+      "id": "Q55734983",
+      "name": "최원준",
+      "romanName": "Choi Won-joon",
+      "aliases": [
+        "67263"
+      ],
+      "team": "두산 베어스",
+      "position": "투수",
+      "throws": "우언더",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=67263",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q55734983&oldid=2578618732",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%EC%9B%90%EC%A4%80_(1994%EB%85%84)&oldid=42779528",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%EC%9B%90%EC%A4%80_%281994%EB%85%84%29&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {"season": 2026, "games": 2, "wins": 0, "losses": 0, "era": 0.0, "outs": 6, "strikeouts": 1},
+        {"season": 2025, "games": 47, "wins": 4, "losses": 7, "era": 4.71, "outs": 321, "strikeouts": 62},
+        {"season": 2024, "games": 24, "wins": 6, "losses": 7, "era": 6.46, "outs": 330, "strikeouts": 72},
+        {"season": 2023, "games": 26, "wins": 3, "losses": 10, "era": 4.93, "outs": 323, "strikeouts": 71},
+        {"season": 2022, "games": 30, "wins": 8, "losses": 13, "era": 3.6, "outs": 495, "strikeouts": 113},
+        {"season": 2021, "games": 29, "wins": 12, "losses": 4, "era": 3.3, "outs": 475, "strikeouts": 113},
+        {"season": 2020, "games": 42, "wins": 10, "losses": 2, "era": 3.8, "outs": 369, "strikeouts": 94},
+        {"season": 2019, "games": 34, "wins": 1, "losses": 2, "era": 2.65, "outs": 163, "strikeouts": 38},
+        {"season": 2018, "games": 6, "wins": 0, "losses": 0, "era": 10.61, "outs": 28, "strikeouts": 5}
+      ]
+    },
+    {
+      "id": "Q63252809",
+      "name": "원태인",
+      "romanName": "Won Tae-in",
+      "aliases": [
+        "69446"
+      ],
+      "team": "삼성 라이온즈",
+      "position": "투수",
+      "throws": "우투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=69446",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q63252809&oldid=2518106486",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%ED%83%9C%EC%9D%B8&oldid=42983818",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%ED%83%9C%EC%9D%B8&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {"season": 2026, "games": 26, "wins": 7, "losses": 9, "era": 4.52, "outs": 436, "strikeouts": 117},
+        {"season": 2025, "games": 27, "wins": 12, "losses": 4, "era": 3.24, "outs": 500, "strikeouts": 108},
+        {"season": 2024, "games": 28, "wins": 15, "losses": 6, "era": 3.66, "outs": 479, "strikeouts": 119},
+        {"season": 2023, "games": 26, "wins": 7, "losses": 7, "era": 3.24, "outs": 450, "strikeouts": 102},
+        {"season": 2022, "games": 27, "wins": 10, "losses": 8, "era": 3.92, "outs": 496, "strikeouts": 130},
+        {"season": 2021, "games": 26, "wins": 14, "losses": 7, "era": 3.06, "outs": 476, "strikeouts": 129},
+        {"season": 2020, "games": 27, "wins": 6, "losses": 10, "era": 4.89, "outs": 420, "strikeouts": 78},
+        {"season": 2019, "games": 26, "wins": 4, "losses": 8, "era": 4.82, "outs": 336, "strikeouts": 68}
+      ]
+    },
+    {
+      "id": "Q12613974",
+      "name": "임찬규",
+      "romanName": "Im Chan-kyu",
+      "aliases": [
+        "61101"
+      ],
+      "team": "LG 트윈스",
+      "position": "투수",
+      "throws": "우투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=61101",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q12613974&oldid=2559212350",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%B0%AC%EA%B7%9C&oldid=42982154",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%B0%AC%EA%B7%9C&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {"season": 2026, "games": 31, "wins": 15, "losses": 7, "era": 4.46, "outs": 509, "strikeouts": 102},
+        {"season": 2025, "games": 27, "wins": 11, "losses": 7, "era": 3.03, "outs": 481, "strikeouts": 107},
+        {"season": 2024, "games": 25, "wins": 10, "losses": 6, "era": 3.83, "outs": 402, "strikeouts": 136},
+        {"season": 2023, "games": 30, "wins": 14, "losses": 3, "era": 3.42, "outs": 434, "strikeouts": 103},
+        {"season": 2022, "games": 23, "wins": 6, "losses": 11, "era": 5.04, "outs": 311, "strikeouts": 75},
+        {"season": 2021, "games": 17, "wins": 1, "losses": 8, "era": 3.87, "outs": 272, "strikeouts": 67},
+        {"season": 2020, "games": 27, "wins": 10, "losses": 9, "era": 4.08, "outs": 443, "strikeouts": 138},
+        {"season": 2019, "games": 30, "wins": 3, "losses": 5, "era": 4.97, "outs": 266, "strikeouts": 72},
+        {"season": 2018, "games": 29, "wins": 11, "losses": 11, "era": 5.77, "outs": 440, "strikeouts": 125},
+        {"season": 2017, "games": 27, "wins": 6, "losses": 10, "era": 4.63, "outs": 373, "strikeouts": 113},
+        {"season": 2016, "games": 15, "wins": 3, "losses": 3, "era": 6.51, "outs": 141, "strikeouts": 38},
+        {"season": 2013, "games": 17, "wins": 1, "losses": 1, "era": 4.7, "outs": 132, "strikeouts": 45},
+        {"season": 2012, "games": 18, "wins": 1, "losses": 5, "era": 4.53, "outs": 167, "strikeouts": 31},
+        {"season": 2011, "games": 65, "wins": 9, "losses": 6, "era": 4.46, "outs": 248, "strikeouts": 62}
       ]
     }
   ]

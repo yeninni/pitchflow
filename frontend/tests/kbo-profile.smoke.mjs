@@ -16,6 +16,16 @@ try {
     await page.goto(base);
     await page.getByRole("link", { name: "KBO 선수 검색", exact: true }).click();
     const search = page.getByRole("searchbox", { name: "선수 이름 또는 구단" });
+    await page.getByText("검색 결과 5명 · 공개 표본 5명", { exact: true }).waitFor();
+    await search.fill("두산");
+    await page.getByText("검색 결과 3명 · 공개 표본 5명", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "이영하 · 두산 베어스", exact: true }).click();
+    await page.getByRole("heading", { name: "이영하", exact: true }).waitFor();
+    await search.fill("원태인");
+    await page.getByRole("button", { name: "원태인 · 삼성 라이온즈", exact: true }).click();
+    await page.getByRole("heading", { name: "원태인", exact: true }).waitFor();
+    const won = page.getByRole("row").filter({ has: page.getByRole("rowheader", { name: "2026", exact: true }) });
+    assert.deepEqual(await won.getByRole("cell").allTextContents(), ["26", "7", "9", "4.52", "145 1/3", "117"]);
     await search.fill("이름 없음");
     await page.getByText("공개 표본에서 일치하는 선수를 찾지 못했습니다.", { exact: true }).waitFor();
     assert.equal(await page.getByRole("heading", { name: "곽빈", exact: true }).count(), 0);
@@ -33,7 +43,7 @@ try {
     assert.ok(loaded.every((path) => !path.includes("/api/v1/") && !path.includes("/kbo-aggregates/")));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.close();
-    console.log(`${width}×${height}: KBO entry, search, profile and both season rows verified.`);
+    console.log(`${width}×${height}: KBO roster, team search, profile switching and season rows verified.`);
   }
 } finally {
   await browser.close();

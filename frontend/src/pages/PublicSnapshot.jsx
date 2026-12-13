@@ -10,7 +10,7 @@ export default function PublicSnapshot({ path, title, league, season, setFilters
     <Heading title={title}>{league} · 공개 스냅샷 · {tag} UTC</Heading>
     {path === "/" && league === "KBO" && <section className="portfolio-featured" aria-label="KBO 선수 분석">
       <PlayerSilhouette size={52} />
-      <div><h2>KBO 선수 분석</h2><small>두산 베어스 곽빈 · 실제 정규시즌 성적</small></div>
+      <div><h2>KBO 선수 분석</h2><small>두산·삼성·LG 투수의 정규시즌 성적</small></div>
       <a className="button primary" href={link("/players")}>KBO 선수 검색</a>
       <a href={link("/players", { profile: "Q31180692" })}>곽빈 프로필</a>
     </section>}

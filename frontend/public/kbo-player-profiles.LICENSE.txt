@@ -1,17 +1,40 @@
 PITCHFLOW KBO player directory, data version 1
 
-Name and team statements from Wikidata contributors, Q31180692 (revision
-2537556298; team Q487215). Wikidata structured data is CC0 1.0.
-https://www.wikidata.org/w/index.php?title=Q31180692&oldid=2537556298
+Names and team statements are adapted from Wikidata structured data (CC0 1.0).
+https://www.wikidata.org/wiki/Wikidata:Licensing
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Career season record and displayed position and throwing hand adapted from
-the Korean Wikipedia article "곽빈", revision 42966921, by its contributors.
+Career season records, position and throwing hand are adapted from the
+following Korean Wikipedia revisions and licensed under CC BY-SA 4.0.
 Columns were selected, seasons reordered, and innings converted to outs.
-The adapted Wikipedia data in kbo-player-profiles.json is CC BY-SA 4.0.
-https://ko.wikipedia.org/w/index.php?title=%EA%B3%BD%EB%B9%88&oldid=42966921
-https://ko.wikipedia.org/w/index.php?title=%EA%B3%BD%EB%B9%88&action=history
 https://creativecommons.org/licenses/by-sa/4.0/
 
-Official record (cross-check and external link)
-https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=68220
+곽빈
+Wikidata: https://www.wikidata.org/w/index.php?title=Q31180692&oldid=2537556298
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EA%B3%BD%EB%B9%88&oldid=42966921
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EA%B3%BD%EB%B9%88&action=history
+Official cross-check: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=68220
+
+이영하
+Wikidata: https://www.wikidata.org/w/index.php?title=Q31180697&oldid=2568950147
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%98%81%ED%95%98_(%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98)&oldid=42779507
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%98%81%ED%95%98_%28%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98%29&action=history
+Official cross-check: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=66291
+
+최원준
+Wikidata: https://www.wikidata.org/w/index.php?title=Q55734983&oldid=2578618732
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%EC%9B%90%EC%A4%80_(1994%EB%85%84)&oldid=42779528
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%EC%9B%90%EC%A4%80_%281994%EB%85%84%29&action=history
+Official cross-check: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=67263
+
+원태인
+Wikidata: https://www.wikidata.org/w/index.php?title=Q63252809&oldid=2518106486
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%ED%83%9C%EC%9D%B8&oldid=42983818
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%ED%83%9C%EC%9D%B8&action=history
+Official cross-check: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=69446
+
+임찬규
+Wikidata: https://www.wikidata.org/w/index.php?title=Q12613974&oldid=2559212350
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%B0%AC%EA%B7%9C&oldid=42982154
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%B0%AC%EA%B7%9C&action=history
+Official cross-check: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=61101
