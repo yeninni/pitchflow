@@ -4,14 +4,14 @@ import { callName, groupBy, pitchNames } from "../api/college.js";
 
 const zone = {
   x0: -21.59, x1: 21.59, y0: 46, y1: 107,
-  type: "rect", line: { color: "#168c78", width: 2, dash: "dot" },
+  type: "rect", line: { color: "#1668c7", width: 2, dash: "dot" },
 };
 const grid = [
   ...[1, 2].map((i) => ({ type: "line", x0: zone.x0 + (zone.x1 - zone.x0) * i / 3,
     x1: zone.x0 + (zone.x1 - zone.x0) * i / 3, y0: zone.y0, y1: zone.y1 })),
   ...[1, 2].map((i) => ({ type: "line", x0: zone.x0, x1: zone.x1, y0: zone.y0 + (zone.y1 - zone.y0) * i / 3,
     y1: zone.y0 + (zone.y1 - zone.y0) * i / 3 })),
-].map((line) => ({ ...line, line: { color: "#94b8b3", width: 1, dash: "dot" } }));
+].map((line) => ({ ...line, line: { color: "#b3c5dc", width: 1, dash: "dot" } }));
 
 export function MixChart({ rows, comparison, title = "구종별 사용 비율" }) {
   const groups = groupBy(rows, (p) => p.type);
@@ -38,7 +38,7 @@ export function LocationChart({ rows, mode = "density", onReplay, selected, titl
   const heat = {
     type: "histogram2d", x: points.map((p) => p.plate[0]), y: points.map((p) => p.plate[1]),
     xbins: { start: -92, end: 92, size: 8 }, ybins: { start: -8, end: 168, size: 8 },
-    colorscale: [[0, "#f3f9f8"], [.25, "#b5dcd2"], [.6, "#3d9f91"], [1, "#0b645a"]],
+    colorscale: [[0, "#f4f8fe"], [.25, "#c6daf4"], [.6, "#5f97dc"], [1, "#0f3f86"]],
     showscale: false, hovertemplate: "%{z}구<extra></extra>",
   };
   const dots = (mode === "sequence" ? [[null, points]] : [...byType]).map(([type, pitches]) => ({
@@ -68,7 +68,9 @@ export function VelocityChart({ rows, title = "구종별 구속 분포" }) {
   return <Panel title={title} note="측정된 구속 · km/h" className="span-6">
     {types.length > 0 ? <Plot label={title} data={types.map(([type, pitches]) => ({
       name: pitchNames[type], type: "box", y: pitches.map((p) => p.velocity),
-      marker: { color: pitchColor(type) }, boxpoints: "outliers", hovertemplate: "%{y:.1f} km/h",
+      marker: { color: pitchColor(type) }, line: { color: pitchColor(type), width: 1.6 },
+      fillcolor: `rgba(${parseInt(pitchColor(type).slice(1, 3), 16)},${parseInt(pitchColor(type).slice(3, 5), 16)},${parseInt(pitchColor(type).slice(5, 7), 16)},0.12)`,
+      boxpoints: "outliers", hovertemplate: "%{y:.1f} km/h",
     }))} layout={{ ...axes("구종", "구속 (km/h)"), showlegend: false }} />
       : <p className="state">구속 계측값이 없습니다.</p>}
   </Panel>;
@@ -77,8 +79,9 @@ export function VelocityChart({ rows, title = "구종별 구속 분포" }) {
 export function TrendChart({ groups, title, xLabel, values }) {
   return <Panel title={title} note="구속 실측 평균 · 결측 제외" className="span-6">
     <Plot label={title} data={[{ type: "scatter", mode: "lines+markers", x: [...groups.keys()],
-      y: [...groups.values()].map(values), line: { color: mint, width: 3 },
-      marker: { size: 8 }, hovertemplate: "%{x} · %{y:.2f} km/h<extra></extra>" }]}
+      y: [...groups.values()].map(values), line: { color: mint, width: 2.6 },
+      marker: { size: 7, color: mint, line: { color: "#ffffff", width: 1.5 } },
+      hovertemplate: "%{x} · %{y:.2f} km/h<extra></extra>" }]}
       layout={{ ...axes(xLabel, "평균 구속 (km/h)"), xaxis: { type: "category", title: xLabel } }} />
   </Panel>;
 }

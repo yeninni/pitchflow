@@ -83,7 +83,7 @@ async function verifySimulation(page, engine, width) {
     const tokens = ["--background", "--panel", "--text", "--mint", "--border", "--muted"];
     return tokens.map((token) => style.getPropertyValue(token).trim().toLowerCase());
   });
-  assert.deepEqual(colors, ["#f5f7fa", "#ffffff", "#172b42", "#168c78", "#e2e8f0", "#64748b"]);
+  assert.deepEqual(colors, ["#f3f6fa", "#ffffff", "#0f1f33", "#1668c7", "#e3e8f0", "#5c6b7e"]);
   assert.equal(await page.locator(".plot").first().evaluate((plot) => plot._fullLayout.plot_bgcolor), "#ffffff");
   await layouts(page);
   const entry = page.getByRole("link", { name: "3D 투구 데모 열기" });

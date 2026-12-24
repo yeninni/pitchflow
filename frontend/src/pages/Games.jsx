@@ -17,7 +17,7 @@ export default function Games({ league, season, catalog, params, setFilters, lin
     allPages(api.pitchList, { league, season, game_id: id }, signal), api.innings(id, { league }, signal),
   ]));
   return <>
-    <Heading title="Game Analysis">{league} · 경기 진행과 실제 투구 로그</Heading>
+    <Heading eyebrow={`${league} · Game Analysis`} title="Game Analysis">{league} · 경기 진행과 실제 투구 로그</Heading>
     <div className="filters">
       <SeasonField {...{ catalog, season }} setSeason={(value) => setFilters({ season: value, date: "", game: "" })} />
       <Select label="구단" value={team} onChange={(value) => setFilters({ team: value, date: "", game: "" })}>

@@ -96,7 +96,9 @@ function Matches({ data, path, params, setFilters, link }) {
   }
   return <>
     {path === "/players" && <div className="public-player-profile">
-      <PlayerSilhouette /><div><h2>{players[pitcher]}</h2><p>Retrosheet · 월드시리즈 투수 기록</p></div>
+      <PlayerSilhouette />
+      <div><h2>{players[pitcher]}</h2>
+        <ul className="meta-chips" aria-label="선수 정보"><li>Retrosheet</li><li>월드시리즈 투수 기록</li></ul></div>
     </div>}
     <div className="filters demo-filters">
       {path === "/games" ? (
@@ -196,7 +198,7 @@ export default function PublicDemo({ path, title, league, params, setFilters, li
   const real = !tracking || tab === "real" || (tab !== "simulation" && Boolean(replay.data?.source));
   const demo = useRequest(league === "MLB" && real ? "retrosheet-2024-ws" : null, loadDemo);
   return <>
-    <Heading title={title}>{tracking ? "구종별 궤적을 비교하고 투구 장면을 재생하세요." : `${league} · 공개 정적 데모`}</Heading>
+    <Heading eyebrow={`${league} · ${tracking ? "Pitch Tracking" : title}`} title={title}>{tracking ? "구종별 궤적을 비교하고 투구 장면을 재생하세요." : `${league} · 공개 정적 데모`}</Heading>
     {tracking && <div className="tracking-tabs" role="group" aria-label="투구 데이터 종류">
       <button aria-pressed={real} onClick={() => setFilters({ tab: "real" })}>실제 데이터</button>
       <button aria-pressed={!real} onClick={() => setFilters({ tab: "simulation" })}>3D 시뮬레이션</button>
@@ -213,10 +215,17 @@ export default function PublicDemo({ path, title, league, params, setFilters, li
         <CameraDemo />
         <LocalReplayFile />
       </div>}
-      {league === "KBO" && <Panel title="KBO 공개 범위">
-        <p>KBO의 시즌 집계와 공개 선수 기록을 볼 수 있습니다. 이 화면의 선수별 상세 투구는 이용 범위를 확인 중입니다.</p>
-        <div className="inline"><a className="button" href={link("/players")}>KBO 선수 검색</a>
-          <a href={link(path, { league: "MLB", tab: tracking ? "real" : null })}>MLB 월드시리즈 데모 보기</a></div>
+      {league === "KBO" && <Panel title="KBO 공개 범위" note="공개 스냅샷에서 확인할 수 있는 범위">
+        <div className="scope-panel">
+          <p>KBO의 시즌 집계와 공개 선수 기록을 볼 수 있습니다. 이 화면의 선수별 상세 투구는 이용 범위를 확인 중입니다.</p>
+          <ul className="scope-list">
+            <li><strong>시즌 집계</strong><span>Overview · Data Engineering</span></li>
+            <li><strong>선수 프로필</strong><span>Player Lab 정규시즌 기록</span></li>
+            <li><strong>3D 투구 데모</strong><span>Pitch Tracking 가상 구종 비교</span></li>
+          </ul>
+          <div className="inline"><a className="button primary" href={link("/players")}>KBO 선수 검색</a>
+            <a className="button" href={link(path, { league: "MLB", tab: tracking ? "real" : null })}>MLB 월드시리즈 데모 보기</a></div>
+        </div>
       </Panel>}
       {league === "MLB" && <Result request={demo}>{(data) => <>
         <section className="demo-scope" aria-label="공개 데이터 범위">

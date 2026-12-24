@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 
-export const mint = "#168c78";
-export const chartMuted = "#8ebdb4";
-export const chartLow = "#e8f3f0";
-export const chartText = "#172b42";
-export const grid = "#e2e8f0";
-const axisStyle = { gridcolor: grid, zerolinecolor: "#c8d7e2", linecolor: grid, tickfont: { color: chartText } };
-const size = { l: 46, r: 12, t: 15, b: 42 };
+export const mint = "#1668c7";
+export const chartMuted = "#a9bedb";
+export const chartLow = "#e8f0fb";
+export const chartText = "#46566b";
+export const grid = "#e6ebf2";
+const axisStyle = { gridcolor: grid, zerolinecolor: "#c9d6e6", linecolor: "#dfe6ef", tickfont: { color: chartText, size: 11 } };
+const axisTitle = (text) => ({ text, font: { size: 12, color: "#5c6b7e" }, standoff: 10 });
+const size = { l: 48, r: 14, t: 14, b: 42 };
 let plotlyPromise;
 const loadPlotly = () => (plotlyPromise ??= import("plotly.js-dist-min").then((module) => module.default ?? module));
 
@@ -23,9 +24,9 @@ export function Plot({ data, layout, label, onPick, plotRef, className = "" }) {
       if (plotRef) plotRef.current = { Plotly, node };
       return Plotly.react(node, data, {
         paper_bgcolor: "#ffffff", plot_bgcolor: "#ffffff", autosize: true,
-        font: { color: chartText, family: "Inter, system-ui", size: 11 },
-        margin: size, hoverlabel: { bgcolor: "#f5f9fc", bordercolor: "#cfdee8", font: { color: "#182f4c" } },
-        legend: { orientation: "h", y: -0.18 }, ...layout,
+        font: { color: chartText, family: "SUIT, Pretendard, system-ui", size: 11.5 },
+        margin: size, hoverlabel: { bgcolor: "#ffffff", bordercolor: "#d5deea", font: { color: "#0f1f33", family: "SUIT, Pretendard, system-ui", size: 12 } },
+        legend: { orientation: "h", y: -0.2, font: { size: 11.5, color: "#46566b" } }, ...layout,
         xaxis: { ...axisStyle, ...layout.xaxis }, yaxis: { ...axisStyle, ...layout.yaxis },
       }, { displayModeBar: false, responsive: true, scrollZoom: Boolean(layout.scene) }).then(() => {
         if (!active) return;
@@ -59,7 +60,7 @@ export function Plot({ data, layout, label, onPick, plotRef, className = "" }) {
 
 export function axes(x, y) {
   return {
-    xaxis: { title: x, ...axisStyle, automargin: true },
-    yaxis: { title: y, ...axisStyle, automargin: true },
+    xaxis: { title: axisTitle(x), ...axisStyle, automargin: true },
+    yaxis: { title: axisTitle(y), ...axisStyle, automargin: true },
   };
 }

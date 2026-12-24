@@ -6,6 +6,8 @@ GitHub Pages는 Vite 정적 프론트만 서비스한다. 소스 파일, Parquet
 https://<owner>.github.io/<repo>/#/tracking?league=KBO&season=2026
 ```
 
+해시가 없는 경로(`/pitchflow/players` 등)로 직접 들어오면 GitHub Pages가 배포 루트의 `404.html`을 대신 응답하고, 그 안의 스크립트가 같은 경로와 쿼리를 해시 URL(`/pitchflow/#/players`)로 옮긴다. `frontend/public/404.html`이 빌드 산출물 루트에 포함된다.
+
 ## 연결 순서
 
 1. 데이터 공개 범위와 원천 권한을 확인한다. 읽기 전용 FastAPI를 승인된 HTTPS 호스트에 배치하고 PostgreSQL은 해당 서버에서만 접근하도록 구성한다.

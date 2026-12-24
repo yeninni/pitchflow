@@ -24,12 +24,12 @@ function Directory({ players, params, setFilters }) {
   const selected = matches.find((player) => player.id === params.get("profile")) ?? matches[0];
 
   return <>
-    <Panel title="KBO 선수 찾기">
+    <Panel title="KBO 선수 찾기" note="공개 프로필에 수록된 투수만 검색합니다." className="directory-search">
       <label className="field"><span>선수 이름 또는 구단</span>
         <input type="search" placeholder="예: 곽빈, 두산 베어스" value={query} onChange={(event) => setQuery(event.target.value)} />
       </label>
-      <p className="footnote" role="status">검색 결과 {n(matches.length)}명 · 공개 표본 {n(players.length)}명</p>
-      {matches.length > 0 && <div className="inline">{matches.map((player) => (
+      <p className="directory-count" role="status">검색 결과 {n(matches.length)}명 · 공개 표본 {n(players.length)}명</p>
+      {matches.length > 0 && <div className="directory-chips">{matches.map((player) => (
         <button key={player.id} aria-pressed={selected?.id === player.id}
           onClick={() => setFilters({ profile: player.id, q: query || null })}>{player.name} · {player.team}</button>
       ))}</div>}
@@ -43,7 +43,11 @@ function Profile({ player }) {
   return <>
     <section className="portfolio-profile" aria-label="선수 프로필">
       <PlayerSilhouette size={72} />
-      <div><h2>{player.name}</h2><p>{player.romanName} · {player.team} · {player.position} · {player.throws}</p></div>
+      <div><h2>{player.name}</h2>
+        <ul className="meta-chips" aria-label="선수 정보">
+          <li>{player.romanName}</li><li>{player.team}</li><li>{player.position}</li><li>{player.throws}</li>
+        </ul>
+      </div>
       <a className="button" href={player.officialRecord}>KBO 공식 기록에서 대조</a>
     </section>
     <Metrics values={[
@@ -66,8 +70,8 @@ function Profile({ player }) {
       </Table>
     </Panel>
     <footer className="data-attribution">
-      <p>선수명·소속 <a href={player.profileSource.url}>Wikidata 곽빈</a> · <a href={player.profileSource.license}>CC0</a></p>
-      <p>시즌 기록 <a href={player.seasonSource.url}>한국어 위키백과 곽빈</a> · <a href={player.seasonSource.history}>기여자 이력</a> ·
+      <p>선수명·소속 <a href={player.profileSource.url}>Wikidata {player.name}</a> · <a href={player.profileSource.license}>CC0</a></p>
+      <p>시즌 기록 <a href={player.seasonSource.url}>한국어 위키백과 {player.name}</a> · <a href={player.seasonSource.history}>기여자 이력</a> ·
         <a href={player.seasonSource.license}> CC BY-SA 4.0</a> · 열 선별 및 이닝 표기 변환</p>
     </footer>
   </>;
@@ -76,7 +80,7 @@ function Profile({ player }) {
 export default function PublicKboDirectory({ params, setFilters, children }) {
   const directory = useRequest("kbo-player-profiles", loadDirectory);
   return <>
-    <Heading title="Player Lab">KBO · 공개 선수 프로필과 정규시즌 기록</Heading>
+    <Heading eyebrow="KBO · Player Lab" title="Player Lab">KBO · 공개 선수 프로필과 정규시즌 기록</Heading>
     <Result request={directory}>{({ players }) => <Directory {...{ players, params, setFilters }} />}</Result>
     {children}
   </>;

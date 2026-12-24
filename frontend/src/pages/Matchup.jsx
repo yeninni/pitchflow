@@ -31,7 +31,7 @@ export default function Matchup({ league, season, catalog, params, setFilters, l
       api.pitchList({ league, season, pitcher_id: pitcher, batter_id: batter, limit: 30 }, signal),
     ]));
   return <>
-    <Heading title="Matchup">{league} · 투수 대 타자 맞대결</Heading>
+    <Heading eyebrow={`${league} · Matchup`} title="Matchup">{league} · 투수 대 타자 맞대결</Heading>
     <div className="filters">
       <SeasonField {...{ catalog, season }} setSeason={(value) => setFilters({ season: value })} />
       <PitcherField request={pitchers} value={pitcher} onChange={(value) => setFilters({ player: value })} />

@@ -103,7 +103,7 @@ export default function Tracking({ league, season, catalog, params, setFilters, 
   };
 
   return <>
-    {!embedded && <Heading title="Pitch Tracking" actions={<div className="replay-heading-links">
+    {!embedded && <Heading eyebrow={`${league} · Pitch Tracking`} title="Pitch Tracking" actions={<div className="replay-heading-links">
       <a href={link("/players", { season, team, player: pitcher })}>Player Lab <span aria-hidden="true">↗</span></a>
     </div>}>{league} · 실제 투구의 트래킹 파라미터로 비행 경로를 재구성합니다.</Heading>}
     <section className="replay-filters" aria-label="리플레이 필터">
