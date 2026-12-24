@@ -56,7 +56,7 @@ function CollegeOverview({ data, season, rows, seasonRows, team, setFilters, lin
   return <>
     <section className="portfolio-hero">
       <div>
-        <p className="hero-label"><span className="status-dot" /> TRACKMAN V3 · 공개 계측 자료</p>
+        <p className="hero-label"><span className="status-dot" />TRACKMAN V3 · 공개 계측 자료</p>
         <h2>실제 투구를 기록에서<br />3D 리플레이까지</h2>
         <p className="hero-copy">미국 대학 야구 연습 경기의 구속, 구종, 플레이트 위치를 분석하고 개별 투구를 재생하세요.</p>
         <div className="inline"><a className="button primary" href={link("/tracking", linkSet)}>실측 3D 리플레이 열기 <span aria-hidden="true">→</span></a>
@@ -152,8 +152,11 @@ function CollegePlayers({ data, season, rows, seasonRows, team, params, setFilte
       <section className="portfolio-profile">
         <PlayerSilhouette size={76} />
         <div><h2>{playerName(selected)}</h2>
-          <p>{[...new Set(pitches.map((p) => collegeTeam(p.team)))].join(" · ")} · {pitches.find((p) => p.hand)?.hand === "Right" ? "우투" :
-            pitches.find((p) => p.hand)?.hand === "Left" ? "좌투" : "투구손 미제공"}</p>
+          <ul className="meta-chips" aria-label="선수 정보">
+            <li>{[...new Set(pitches.map((p) => collegeTeam(p.team)))].join(", ")}</li>
+            <li>{pitches.find((p) => p.hand)?.hand === "Right" ? "우투" :
+              pitches.find((p) => p.hand)?.hand === "Left" ? "좌투" : "투구손 미제공"}</li>
+          </ul>
         </div>
         <div className="inline">
           {first && <a className="button primary" href={link("/tracking", replayParams(first, data))}>3D 리플레이</a>}
@@ -455,7 +458,7 @@ function CollegeContent({ data, path, params, setFilters, link, snapshot, title 
   const changeSeason = (value) => setFilters({ season: value, team: null, player: null, compare: null,
     game: null, date: null, batter: null, type: null });
   return <>
-    <Heading title={title} actions={path !== "/tracking" && path !== "/data" &&
+    <Heading eyebrow={`대학 야구 · ${title}`} title={title} actions={path !== "/tracking" && path !== "/data" &&
       <Select label="시즌" value={season} onChange={changeSeason}>
         {seasons.map((value) => <option key={value}>{value}</option>)}
       </Select>}>

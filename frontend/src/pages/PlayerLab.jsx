@@ -38,7 +38,7 @@ export default function PlayerLab({ league, season, catalog, params, setFilters,
   };
 
   return <>
-    <Heading title="Player Lab" actions={player && <a className="button" href={link("/tracking", { season, team, player })}>
+    <Heading eyebrow={`${league} · Player Lab`} title="Player Lab" actions={player && <a className="button" href={link("/tracking", { season, team, player })}>
       이 투수의 3D 리플레이
     </a>}>{league} · 구종 구성과 투구 특성 비교</Heading>
     <div className="filters">

@@ -13,13 +13,24 @@ import Games from "./pages/Games.jsx";
 import DataEngineering from "./pages/DataEngineering.jsx";
 import "./styles.css";
 
+const Icon = ({ children }) => <svg className="nav-icon" viewBox="0 0 20 20" fill="none"
+  stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>;
+const icons = {
+  overview: <Icon><rect x="3" y="3" width="5.6" height="5.6" rx="1.4" /><rect x="11.4" y="3" width="5.6" height="5.6" rx="1.4" /><rect x="3" y="11.4" width="5.6" height="5.6" rx="1.4" /><rect x="11.4" y="11.4" width="5.6" height="5.6" rx="1.4" /></Icon>,
+  players: <Icon><circle cx="10" cy="6.8" r="3.1" /><path d="M4 16.4c.9-2.7 3.2-4.2 6-4.2s5.1 1.5 6 4.2" /></Icon>,
+  tracking: <Icon><path d="M3 14.5c2.4 0 3.4-6.8 6.3-6.8 2.8 0 2.8 5.2 5.2 5.2 1.2 0 1.9-1.6 2.5-3.4" /><circle cx="9.3" cy="7.8" r="1.1" fill="currentColor" stroke="none" /></Icon>,
+  matchup: <Icon><path d="M4 7h11M12 3.8 15.2 7 12 10.2M16 13H5M8 9.8 4.8 13 8 16.2" /></Icon>,
+  games: <Icon><circle cx="10" cy="10" r="6.8" /><path d="M10 6.4V10l2.5 1.6" /></Icon>,
+  data: <Icon><ellipse cx="10" cy="5" rx="5.8" ry="2.4" /><path d="M4.2 5v5c0 1.3 2.6 2.4 5.8 2.4s5.8-1.1 5.8-2.4V5M4.2 10v5c0 1.3 2.6 2.4 5.8 2.4s5.8-1.1 5.8-2.4v-5" /></Icon>,
+};
+
 const pages = [
-  ["/", "Overview", "▦", Overview],
-  ["/players", "Player Lab", "◎", PlayerLab],
-  ["/tracking", "Pitch Tracking", "∿", Tracking],
-  ["/matchup", "Matchup", "⇄", Matchup],
-  ["/games", "Game Analysis", "◷", Games],
-  ["/data", "Data Engineering", "▤", DataEngineering],
+  ["/", "Overview", "overview", Overview],
+  ["/players", "Player Lab", "players", PlayerLab],
+  ["/tracking", "Pitch Tracking", "tracking", Tracking],
+  ["/matchup", "Matchup", "matchup", Matchup],
+  ["/games", "Game Analysis", "games", Games],
+  ["/data", "Data Engineering", "data", DataEngineering],
 ];
 const PublicKboDirectory = lazy(() => import("./pages/PublicKboDirectory.jsx"));
 const PublicKboPlayers = lazy(() => import("./pages/PublicKboPlayers.jsx"));
@@ -74,24 +85,34 @@ export default function App() {
   const setFilters = (values) => {
     window.location.hash = link(path, { ...Object.fromEntries(route.params), ...values });
   };
+  const scopeLabel = college ? "대학 야구 공개 계측" : `${league} · ${isSnapshot ? "공개 스냅샷" : "실제 트래킹 데이터"}`;
   return (
     <div className="workspace">
       <header className="topbar">
-        <button className="mobile-menu" aria-expanded={menuOpen} aria-controls="page-navigation"
-          onClick={() => setMenuOpen(!menuOpen)}>☰ 메뉴</button>
-        <a href={link("/")} className="brand"><span className="brand-mark">◈</span>PITCHFLOW</a>
+        <button className="mobile-menu" aria-label="☰ 메뉴" aria-expanded={menuOpen} aria-controls="page-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" /></svg>메뉴</button>
+        <a href={link("/")} className="brand">
+          <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0c2340" /><circle cx="16" cy="16" r="8.4" fill="none" stroke="#7db6f2" strokeWidth="1.3" /><path d="M9.9 13.1c3.4 1.3 6 3.9 7.2 7.6M22.1 18.9c-3.4-1.3-6-3.9-7.2-7.6" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" /><circle cx="16" cy="16" r="1.6" fill="#ffffff" /></svg></span>
+          <span className="brand-name">PITCHFLOW</span>
+          <span className="brand-tag" aria-hidden="true">BASEBALL<br />TRACKING</span>
+        </a>
         <div className="league-switch" role="group" aria-label="리그">
           {scopes.map((item) => <a key={item} href={link(path, { league: item, tab: trackingTab })}
             aria-current={item === league ? "true" : undefined}>{item === COLLEGE ? "대학 야구 데모" : item}</a>)}
         </div>
       </header>
       <aside className={`sidebar ${menuOpen ? "expanded" : ""}`}>
-        <nav aria-label="주 메뉴" id="page-navigation">{pages.map(([item, label, icon]) => (
-          <a href={link(item, { season: route.params.get("season") })} key={item}
-            aria-current={path === item ? "page" : undefined}><span aria-hidden="true">{icon}</span>{label}</a>
-        ))}</nav>
-        <div className="sidebar-footer"><span className="status-dot" />{college ? "대학 야구" : league} · {isSnapshot ? "공개 스냅샷" : "실제 트래킹 데이터"}
+        <nav aria-label="주 메뉴" id="page-navigation">
+          <p className="nav-label">Analytics</p>
+          {pages.map(([item, label, icon]) => (
+            <a href={link(item, { season: route.params.get("season") })} key={item}
+              aria-current={path === item ? "page" : undefined}>{icons[icon]}<span>{label}</span></a>
+          ))}
+        </nav>
+        <div className="sidebar-footer">
+          <span className="scope-pill"><span className="status-dot" />{scopeLabel}</span>
           <p>독립 야구 데이터 분석 프로젝트</p>
+          <a className="sidebar-link" href="https://github.com/yeninni/pitchflow" target="_blank" rel="noreferrer">소스와 산출물 · GitHub ↗</a>
         </div>
       </aside>
       <main key={`${league}:${path}`} id="main-content">

@@ -20,7 +20,7 @@ export default function Overview({ league, season, catalog, params, setFilters, 
   const scope = `${league} · ${season} 정규시즌${team ? ` · ${team}` : ""}`;
 
   return <>
-    <Heading title="Overview" actions={<a className="button primary" href={link("/tracking", { season })}>3D 투구 열기 <span aria-hidden="true">↗</span></a>}>
+    <Heading eyebrow={`${league} · Overview`} title="Overview" actions={<a className="button primary" href={link("/tracking", { season })}>3D 투구 열기 <span aria-hidden="true">↗</span></a>}>
       {scope} 투구와 트래킹 데이터 현황
     </Heading>
     {league === "KBO" && <aside className="portfolio-featured" aria-label="두산 베어스 분석">

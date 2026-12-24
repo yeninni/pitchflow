@@ -26,7 +26,7 @@ export default function DataEngineering({ league, params, setFilters }) {
   const otherLeague = league === "KBO" ? "MLB" : "KBO";
   const other = useRequest(`${otherLeague}:${start}:${end}`, (signal) => api.dataHealth({ league: otherLeague, start, end }, signal));
   return <>
-    <Heading title="Data Engineering">{league} · 수집 출처, 검증 규칙, 적재 이력</Heading>
+    <Heading eyebrow={`${league} · Data Engineering`} title="Data Engineering">{league} · 수집 출처, 검증 규칙, 적재 이력</Heading>
     <div className="filters">
       <label className="field"><span>시작일</span><input type="date" value={start} onChange={(event) => setFilters({ start: event.target.value, p: "", run: "" })} /></label>
       <label className="field"><span>종료일</span><input type="date" value={end} onChange={(event) => setFilters({ end: event.target.value, p: "", run: "" })} /></label>

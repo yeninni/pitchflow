@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>PITCHFLOW · 이동 중</title>
+    <link rel="icon" type="image/svg+xml" href="/pitchflow/favicon.svg" />
+    <style>
+      html { color-scheme: light; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3f6fa;
+        font: 14px/1.55 "SUIT", Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif; color: #0f1f33; }
+      main { max-width: 420px; padding: 28px 24px; background: #ffffff; border: 1px solid #e3e8f0; border-radius: 14px;
+        box-shadow: 0 8px 24px rgb(15 31 51 / 5%); }
+      strong { display: block; font-size: 16px; margin-bottom: 6px; color: #0c2340; }
+      p { margin: 0 0 14px; color: #5c6b7e; }
+      a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 8px;
+        background: #1668c7; color: #ffffff; font-weight: 700; text-decoration: none; }
+    </style>
+    <script>
+      (function () {
+        var base = /\/pitchflow\//.test(location.pathname) ? "/pitchflow/" : "/";
+        var route = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) : "";
+        var query = location.search || "";
+        var target = base + (route ? "#/" + route.replace(/^\/+/, "") : (query ? "#/" + query : ""));
+        if (route || query) target += route && query ? query : "";
+        location.replace(target || base);
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <strong>PITCHFLOW</strong>
+      <p>요청한 주소를 분석 화면으로 연결하고 있습니다. 자동으로 이동하지 않으면 아래 링크를 누르세요.</p>
+      <a href="/pitchflow/">PITCHFLOW Overview 열기</a>
+    </main>
+  </body>
+</html>
