@@ -38,3 +38,62 @@ Wikidata: https://www.wikidata.org/w/index.php?title=Q12613974&oldid=2559212350
 Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%B0%AC%EA%B7%9C&oldid=42982154
 Contributor history: https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%B0%AC%EA%B7%9C&action=history
 Official cross-check: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=61101
+
+고영표
+Wikidata: https://www.wikidata.org/w/index.php?title=Q16219743&oldid=2568922529
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%98%81%ED%91%9C&oldid=42983099
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%98%81%ED%91%9C&action=history
+Official link: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=64001
+
+소형준
+Wikidata: https://www.wikidata.org/w/index.php?title=Q97420960&oldid=2586009960
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%98%95%EC%A4%80&oldid=42983177
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%98%95%EC%A4%80&action=history
+Official link: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=50030
+
+안우진
+Wikidata: https://www.wikidata.org/w/index.php?title=Q31180602&oldid=2541496246
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%9A%B0%EC%A7%84&oldid=42658615
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%9A%B0%EC%A7%84&action=history
+Official link: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=68341
+
+문동주
+Wikidata: https://www.wikidata.org/w/index.php?title=Q112021313&oldid=2586010946
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EB%8F%99%EC%A3%BC_(%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98)&oldid=42965352
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EB%8F%99%EC%A3%BC_(%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98)&action=history
+Official link: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=52701
+
+구창모
+Wikidata: https://www.wikidata.org/w/index.php?title=Q18730820&oldid=2518074977
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EC%B0%BD%EB%AA%A8_(%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98)&oldid=42699544
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EC%B0%BD%EB%AA%A8_(%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98)&action=history
+Official link: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=65933
+
+박세웅
+Wikidata: https://www.wikidata.org/w/index.php?title=Q14850145&oldid=2541449496
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EB%B0%95%EC%84%B8%EC%9B%85_(1995%EB%85%84)&oldid=42703187
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EB%B0%95%EC%84%B8%EC%9B%85_(1995%EB%85%84)&action=history
+Official link: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=64021
+
+이의리
+Wikidata: https://www.wikidata.org/w/index.php?title=Q107109570&oldid=2585106307
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%9D%98%EB%A6%AC&oldid=42982530
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%9D%98%EB%A6%AC&action=history
+Official link: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=51648
+
+김건우
+Wikidata: https://www.wikidata.org/w/index.php?title=Q105704921&oldid=2586011295
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EA%B1%B4%EC%9A%B0_(2002%EB%85%84)&oldid=42902254
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EA%B1%B4%EC%9A%B0_(2002%EB%85%84)&action=history
+Official link: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=51867
+
+문승원
+Wikidata: https://www.wikidata.org/w/index.php?title=Q16081073&oldid=2569004865
+Wikipedia: https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EC%8A%B9%EC%9B%90&oldid=42883636
+Contributor history: https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EC%8A%B9%EC%9B%90&action=history
+Official link: https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=62869
+
+For players from 고영표 to 문승원, the team is adapted from the listed Wikipedia revision (CC BY-SA 4.0).
+
+Corrections to the Wikipedia tables, checked against the KBO record pages on 2026-12-31:
+소형준 2021 strikeouts 86 -> 85, 박세웅 2024 ERA 4.79 -> 4.78

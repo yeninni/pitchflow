@@ -24,13 +24,69 @@
         "license": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "seasons": [
-        {"season": 2026, "games": 27, "wins": 11, "losses": 7, "era": 2.24, "outs": 483, "strikeouts": 197},
-        {"season": 2025, "games": 19, "wins": 5, "losses": 7, "era": 4.2, "outs": 328, "strikeouts": 107},
-        {"season": 2024, "games": 30, "wins": 15, "losses": 9, "era": 4.24, "outs": 503, "strikeouts": 154},
-        {"season": 2023, "games": 23, "wins": 12, "losses": 7, "era": 2.9, "outs": 382, "strikeouts": 106},
-        {"season": 2022, "games": 27, "wins": 8, "losses": 9, "era": 3.78, "outs": 443, "strikeouts": 138},
-        {"season": 2021, "games": 21, "wins": 4, "losses": 7, "era": 4.1, "outs": 296, "strikeouts": 96},
-        {"season": 2018, "games": 32, "wins": 3, "losses": 1, "era": 7.55, "outs": 93, "strikeouts": 26}
+        {
+          "season": 2026,
+          "games": 27,
+          "wins": 11,
+          "losses": 7,
+          "era": 2.24,
+          "outs": 483,
+          "strikeouts": 197
+        },
+        {
+          "season": 2025,
+          "games": 19,
+          "wins": 5,
+          "losses": 7,
+          "era": 4.2,
+          "outs": 328,
+          "strikeouts": 107
+        },
+        {
+          "season": 2024,
+          "games": 30,
+          "wins": 15,
+          "losses": 9,
+          "era": 4.24,
+          "outs": 503,
+          "strikeouts": 154
+        },
+        {
+          "season": 2023,
+          "games": 23,
+          "wins": 12,
+          "losses": 7,
+          "era": 2.9,
+          "outs": 382,
+          "strikeouts": 106
+        },
+        {
+          "season": 2022,
+          "games": 27,
+          "wins": 8,
+          "losses": 9,
+          "era": 3.78,
+          "outs": 443,
+          "strikeouts": 138
+        },
+        {
+          "season": 2021,
+          "games": 21,
+          "wins": 4,
+          "losses": 7,
+          "era": 4.1,
+          "outs": 296,
+          "strikeouts": 96
+        },
+        {
+          "season": 2018,
+          "games": 32,
+          "wins": 3,
+          "losses": 1,
+          "era": 7.55,
+          "outs": 93,
+          "strikeouts": 26
+        }
       ]
     },
     {
@@ -54,16 +110,96 @@
         "license": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "seasons": [
-        {"season": 2026, "games": 61, "wins": 6, "losses": 5, "era": 3.18, "outs": 204, "strikeouts": 90},
-        {"season": 2025, "games": 73, "wins": 4, "losses": 4, "era": 4.05, "outs": 200, "strikeouts": 72},
-        {"season": 2024, "games": 59, "wins": 5, "losses": 4, "era": 3.99, "outs": 196, "strikeouts": 59},
-        {"season": 2023, "games": 36, "wins": 5, "losses": 3, "era": 5.49, "outs": 118, "strikeouts": 28},
-        {"season": 2022, "games": 21, "wins": 6, "losses": 8, "era": 4.93, "outs": 296, "strikeouts": 83},
-        {"season": 2021, "games": 35, "wins": 5, "losses": 6, "era": 6.29, "outs": 236, "strikeouts": 53},
-        {"season": 2020, "games": 42, "wins": 5, "losses": 11, "era": 4.64, "outs": 396, "strikeouts": 85},
-        {"season": 2019, "games": 29, "wins": 17, "losses": 4, "era": 3.64, "outs": 490, "strikeouts": 90},
-        {"season": 2018, "games": 40, "wins": 10, "losses": 3, "era": 5.28, "outs": 368, "strikeouts": 90},
-        {"season": 2017, "games": 20, "wins": 3, "losses": 3, "era": 5.55, "outs": 107, "strikeouts": 26}
+        {
+          "season": 2026,
+          "games": 61,
+          "wins": 6,
+          "losses": 5,
+          "era": 3.18,
+          "outs": 204,
+          "strikeouts": 90
+        },
+        {
+          "season": 2025,
+          "games": 73,
+          "wins": 4,
+          "losses": 4,
+          "era": 4.05,
+          "outs": 200,
+          "strikeouts": 72
+        },
+        {
+          "season": 2024,
+          "games": 59,
+          "wins": 5,
+          "losses": 4,
+          "era": 3.99,
+          "outs": 196,
+          "strikeouts": 59
+        },
+        {
+          "season": 2023,
+          "games": 36,
+          "wins": 5,
+          "losses": 3,
+          "era": 5.49,
+          "outs": 118,
+          "strikeouts": 28
+        },
+        {
+          "season": 2022,
+          "games": 21,
+          "wins": 6,
+          "losses": 8,
+          "era": 4.93,
+          "outs": 296,
+          "strikeouts": 83
+        },
+        {
+          "season": 2021,
+          "games": 35,
+          "wins": 5,
+          "losses": 6,
+          "era": 6.29,
+          "outs": 236,
+          "strikeouts": 53
+        },
+        {
+          "season": 2020,
+          "games": 42,
+          "wins": 5,
+          "losses": 11,
+          "era": 4.64,
+          "outs": 396,
+          "strikeouts": 85
+        },
+        {
+          "season": 2019,
+          "games": 29,
+          "wins": 17,
+          "losses": 4,
+          "era": 3.64,
+          "outs": 490,
+          "strikeouts": 90
+        },
+        {
+          "season": 2018,
+          "games": 40,
+          "wins": 10,
+          "losses": 3,
+          "era": 5.28,
+          "outs": 368,
+          "strikeouts": 90
+        },
+        {
+          "season": 2017,
+          "games": 20,
+          "wins": 3,
+          "losses": 3,
+          "era": 5.55,
+          "outs": 107,
+          "strikeouts": 26
+        }
       ]
     },
     {
@@ -87,15 +223,87 @@
         "license": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "seasons": [
-        {"season": 2026, "games": 2, "wins": 0, "losses": 0, "era": 0.0, "outs": 6, "strikeouts": 1},
-        {"season": 2025, "games": 47, "wins": 4, "losses": 7, "era": 4.71, "outs": 321, "strikeouts": 62},
-        {"season": 2024, "games": 24, "wins": 6, "losses": 7, "era": 6.46, "outs": 330, "strikeouts": 72},
-        {"season": 2023, "games": 26, "wins": 3, "losses": 10, "era": 4.93, "outs": 323, "strikeouts": 71},
-        {"season": 2022, "games": 30, "wins": 8, "losses": 13, "era": 3.6, "outs": 495, "strikeouts": 113},
-        {"season": 2021, "games": 29, "wins": 12, "losses": 4, "era": 3.3, "outs": 475, "strikeouts": 113},
-        {"season": 2020, "games": 42, "wins": 10, "losses": 2, "era": 3.8, "outs": 369, "strikeouts": 94},
-        {"season": 2019, "games": 34, "wins": 1, "losses": 2, "era": 2.65, "outs": 163, "strikeouts": 38},
-        {"season": 2018, "games": 6, "wins": 0, "losses": 0, "era": 10.61, "outs": 28, "strikeouts": 5}
+        {
+          "season": 2026,
+          "games": 2,
+          "wins": 0,
+          "losses": 0,
+          "era": 0.0,
+          "outs": 6,
+          "strikeouts": 1
+        },
+        {
+          "season": 2025,
+          "games": 47,
+          "wins": 4,
+          "losses": 7,
+          "era": 4.71,
+          "outs": 321,
+          "strikeouts": 62
+        },
+        {
+          "season": 2024,
+          "games": 24,
+          "wins": 6,
+          "losses": 7,
+          "era": 6.46,
+          "outs": 330,
+          "strikeouts": 72
+        },
+        {
+          "season": 2023,
+          "games": 26,
+          "wins": 3,
+          "losses": 10,
+          "era": 4.93,
+          "outs": 323,
+          "strikeouts": 71
+        },
+        {
+          "season": 2022,
+          "games": 30,
+          "wins": 8,
+          "losses": 13,
+          "era": 3.6,
+          "outs": 495,
+          "strikeouts": 113
+        },
+        {
+          "season": 2021,
+          "games": 29,
+          "wins": 12,
+          "losses": 4,
+          "era": 3.3,
+          "outs": 475,
+          "strikeouts": 113
+        },
+        {
+          "season": 2020,
+          "games": 42,
+          "wins": 10,
+          "losses": 2,
+          "era": 3.8,
+          "outs": 369,
+          "strikeouts": 94
+        },
+        {
+          "season": 2019,
+          "games": 34,
+          "wins": 1,
+          "losses": 2,
+          "era": 2.65,
+          "outs": 163,
+          "strikeouts": 38
+        },
+        {
+          "season": 2018,
+          "games": 6,
+          "wins": 0,
+          "losses": 0,
+          "era": 10.61,
+          "outs": 28,
+          "strikeouts": 5
+        }
       ]
     },
     {
@@ -119,14 +327,78 @@
         "license": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "seasons": [
-        {"season": 2026, "games": 26, "wins": 7, "losses": 9, "era": 4.52, "outs": 436, "strikeouts": 117},
-        {"season": 2025, "games": 27, "wins": 12, "losses": 4, "era": 3.24, "outs": 500, "strikeouts": 108},
-        {"season": 2024, "games": 28, "wins": 15, "losses": 6, "era": 3.66, "outs": 479, "strikeouts": 119},
-        {"season": 2023, "games": 26, "wins": 7, "losses": 7, "era": 3.24, "outs": 450, "strikeouts": 102},
-        {"season": 2022, "games": 27, "wins": 10, "losses": 8, "era": 3.92, "outs": 496, "strikeouts": 130},
-        {"season": 2021, "games": 26, "wins": 14, "losses": 7, "era": 3.06, "outs": 476, "strikeouts": 129},
-        {"season": 2020, "games": 27, "wins": 6, "losses": 10, "era": 4.89, "outs": 420, "strikeouts": 78},
-        {"season": 2019, "games": 26, "wins": 4, "losses": 8, "era": 4.82, "outs": 336, "strikeouts": 68}
+        {
+          "season": 2026,
+          "games": 26,
+          "wins": 7,
+          "losses": 9,
+          "era": 4.52,
+          "outs": 436,
+          "strikeouts": 117
+        },
+        {
+          "season": 2025,
+          "games": 27,
+          "wins": 12,
+          "losses": 4,
+          "era": 3.24,
+          "outs": 500,
+          "strikeouts": 108
+        },
+        {
+          "season": 2024,
+          "games": 28,
+          "wins": 15,
+          "losses": 6,
+          "era": 3.66,
+          "outs": 479,
+          "strikeouts": 119
+        },
+        {
+          "season": 2023,
+          "games": 26,
+          "wins": 7,
+          "losses": 7,
+          "era": 3.24,
+          "outs": 450,
+          "strikeouts": 102
+        },
+        {
+          "season": 2022,
+          "games": 27,
+          "wins": 10,
+          "losses": 8,
+          "era": 3.92,
+          "outs": 496,
+          "strikeouts": 130
+        },
+        {
+          "season": 2021,
+          "games": 26,
+          "wins": 14,
+          "losses": 7,
+          "era": 3.06,
+          "outs": 476,
+          "strikeouts": 129
+        },
+        {
+          "season": 2020,
+          "games": 27,
+          "wins": 6,
+          "losses": 10,
+          "era": 4.89,
+          "outs": 420,
+          "strikeouts": 78
+        },
+        {
+          "season": 2019,
+          "games": 26,
+          "wins": 4,
+          "losses": 8,
+          "era": 4.82,
+          "outs": 336,
+          "strikeouts": 68
+        }
       ]
     },
     {
@@ -150,20 +422,1002 @@
         "license": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "seasons": [
-        {"season": 2026, "games": 31, "wins": 15, "losses": 7, "era": 4.46, "outs": 509, "strikeouts": 102},
-        {"season": 2025, "games": 27, "wins": 11, "losses": 7, "era": 3.03, "outs": 481, "strikeouts": 107},
-        {"season": 2024, "games": 25, "wins": 10, "losses": 6, "era": 3.83, "outs": 402, "strikeouts": 136},
-        {"season": 2023, "games": 30, "wins": 14, "losses": 3, "era": 3.42, "outs": 434, "strikeouts": 103},
-        {"season": 2022, "games": 23, "wins": 6, "losses": 11, "era": 5.04, "outs": 311, "strikeouts": 75},
-        {"season": 2021, "games": 17, "wins": 1, "losses": 8, "era": 3.87, "outs": 272, "strikeouts": 67},
-        {"season": 2020, "games": 27, "wins": 10, "losses": 9, "era": 4.08, "outs": 443, "strikeouts": 138},
-        {"season": 2019, "games": 30, "wins": 3, "losses": 5, "era": 4.97, "outs": 266, "strikeouts": 72},
-        {"season": 2018, "games": 29, "wins": 11, "losses": 11, "era": 5.77, "outs": 440, "strikeouts": 125},
-        {"season": 2017, "games": 27, "wins": 6, "losses": 10, "era": 4.63, "outs": 373, "strikeouts": 113},
-        {"season": 2016, "games": 15, "wins": 3, "losses": 3, "era": 6.51, "outs": 141, "strikeouts": 38},
-        {"season": 2013, "games": 17, "wins": 1, "losses": 1, "era": 4.7, "outs": 132, "strikeouts": 45},
-        {"season": 2012, "games": 18, "wins": 1, "losses": 5, "era": 4.53, "outs": 167, "strikeouts": 31},
-        {"season": 2011, "games": 65, "wins": 9, "losses": 6, "era": 4.46, "outs": 248, "strikeouts": 62}
+        {
+          "season": 2026,
+          "games": 31,
+          "wins": 15,
+          "losses": 7,
+          "era": 4.46,
+          "outs": 509,
+          "strikeouts": 102
+        },
+        {
+          "season": 2025,
+          "games": 27,
+          "wins": 11,
+          "losses": 7,
+          "era": 3.03,
+          "outs": 481,
+          "strikeouts": 107
+        },
+        {
+          "season": 2024,
+          "games": 25,
+          "wins": 10,
+          "losses": 6,
+          "era": 3.83,
+          "outs": 402,
+          "strikeouts": 136
+        },
+        {
+          "season": 2023,
+          "games": 30,
+          "wins": 14,
+          "losses": 3,
+          "era": 3.42,
+          "outs": 434,
+          "strikeouts": 103
+        },
+        {
+          "season": 2022,
+          "games": 23,
+          "wins": 6,
+          "losses": 11,
+          "era": 5.04,
+          "outs": 311,
+          "strikeouts": 75
+        },
+        {
+          "season": 2021,
+          "games": 17,
+          "wins": 1,
+          "losses": 8,
+          "era": 3.87,
+          "outs": 272,
+          "strikeouts": 67
+        },
+        {
+          "season": 2020,
+          "games": 27,
+          "wins": 10,
+          "losses": 9,
+          "era": 4.08,
+          "outs": 443,
+          "strikeouts": 138
+        },
+        {
+          "season": 2019,
+          "games": 30,
+          "wins": 3,
+          "losses": 5,
+          "era": 4.97,
+          "outs": 266,
+          "strikeouts": 72
+        },
+        {
+          "season": 2018,
+          "games": 29,
+          "wins": 11,
+          "losses": 11,
+          "era": 5.77,
+          "outs": 440,
+          "strikeouts": 125
+        },
+        {
+          "season": 2017,
+          "games": 27,
+          "wins": 6,
+          "losses": 10,
+          "era": 4.63,
+          "outs": 373,
+          "strikeouts": 113
+        },
+        {
+          "season": 2016,
+          "games": 15,
+          "wins": 3,
+          "losses": 3,
+          "era": 6.51,
+          "outs": 141,
+          "strikeouts": 38
+        },
+        {
+          "season": 2013,
+          "games": 17,
+          "wins": 1,
+          "losses": 1,
+          "era": 4.7,
+          "outs": 132,
+          "strikeouts": 45
+        },
+        {
+          "season": 2012,
+          "games": 18,
+          "wins": 1,
+          "losses": 5,
+          "era": 4.53,
+          "outs": 167,
+          "strikeouts": 31
+        },
+        {
+          "season": 2011,
+          "games": 65,
+          "wins": 9,
+          "losses": 6,
+          "era": 4.46,
+          "outs": 248,
+          "strikeouts": 62
+        }
+      ]
+    },
+    {
+      "id": "Q16219743",
+      "name": "고영표",
+      "romanName": "Ko Young-pyo",
+      "aliases": [
+        "Young Pyo Ko",
+        "64001"
+      ],
+      "team": "KT 위즈",
+      "position": "투수",
+      "throws": "우투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=64001",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q16219743&oldid=2568922529",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%98%81%ED%91%9C&oldid=42983099",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%98%81%ED%91%9C&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {
+          "season": 2026,
+          "games": 29,
+          "wins": 15,
+          "losses": 7,
+          "era": 3.28,
+          "outs": 518,
+          "strikeouts": 183
+        },
+        {
+          "season": 2025,
+          "games": 29,
+          "wins": 11,
+          "losses": 8,
+          "era": 3.3,
+          "outs": 483,
+          "strikeouts": 154
+        },
+        {
+          "season": 2024,
+          "games": 18,
+          "wins": 6,
+          "losses": 8,
+          "era": 4.95,
+          "outs": 300,
+          "strikeouts": 79
+        },
+        {
+          "season": 2023,
+          "games": 28,
+          "wins": 12,
+          "losses": 7,
+          "era": 2.78,
+          "outs": 524,
+          "strikeouts": 114
+        },
+        {
+          "season": 2022,
+          "games": 28,
+          "wins": 13,
+          "losses": 8,
+          "era": 3.26,
+          "outs": 547,
+          "strikeouts": 156
+        },
+        {
+          "season": 2021,
+          "games": 26,
+          "wins": 11,
+          "losses": 6,
+          "era": 2.92,
+          "outs": 500,
+          "strikeouts": 130
+        },
+        {
+          "season": 2018,
+          "games": 25,
+          "wins": 6,
+          "losses": 9,
+          "era": 5.13,
+          "outs": 426,
+          "strikeouts": 134
+        },
+        {
+          "season": 2017,
+          "games": 25,
+          "wins": 8,
+          "losses": 12,
+          "era": 5.08,
+          "outs": 425,
+          "strikeouts": 125
+        },
+        {
+          "season": 2016,
+          "games": 53,
+          "wins": 2,
+          "losses": 4,
+          "era": 5.59,
+          "outs": 169,
+          "strikeouts": 62
+        },
+        {
+          "season": 2015,
+          "games": 46,
+          "wins": 3,
+          "losses": 4,
+          "era": 5.68,
+          "outs": 171,
+          "strikeouts": 57
+        }
+      ]
+    },
+    {
+      "id": "Q97420960",
+      "name": "소형준",
+      "romanName": "So Hyeong-jun",
+      "aliases": [
+        "Hyeong Jun So",
+        "50030"
+      ],
+      "team": "KT 위즈",
+      "position": "투수",
+      "throws": "우투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=50030",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q97420960&oldid=2586009960",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%98%95%EC%A4%80&oldid=42983177",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%98%95%EC%A4%80&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {
+          "season": 2026,
+          "games": 23,
+          "wins": 10,
+          "losses": 3,
+          "era": 3.15,
+          "outs": 394,
+          "strikeouts": 106
+        },
+        {
+          "season": 2025,
+          "games": 26,
+          "wins": 10,
+          "losses": 7,
+          "era": 3.3,
+          "outs": 442,
+          "strikeouts": 123
+        },
+        {
+          "season": 2024,
+          "games": 6,
+          "wins": 2,
+          "losses": 0,
+          "era": 3.24,
+          "outs": 25,
+          "strikeouts": 3
+        },
+        {
+          "season": 2023,
+          "games": 3,
+          "wins": 0,
+          "losses": 0,
+          "era": 11.45,
+          "outs": 33,
+          "strikeouts": 4
+        },
+        {
+          "season": 2022,
+          "games": 27,
+          "wins": 13,
+          "losses": 6,
+          "era": 3.05,
+          "outs": 514,
+          "strikeouts": 117
+        },
+        {
+          "season": 2021,
+          "games": 24,
+          "wins": 7,
+          "losses": 7,
+          "era": 4.16,
+          "outs": 357,
+          "strikeouts": 85
+        },
+        {
+          "season": 2020,
+          "games": 26,
+          "wins": 13,
+          "losses": 6,
+          "era": 3.86,
+          "outs": 399,
+          "strikeouts": 92
+        }
+      ]
+    },
+    {
+      "id": "Q31180602",
+      "name": "안우진",
+      "romanName": "An Woo-jin",
+      "aliases": [
+        "68341"
+      ],
+      "team": "키움 히어로즈",
+      "position": "투수",
+      "throws": "우투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=68341",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q31180602&oldid=2541496246",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%9A%B0%EC%A7%84&oldid=42658615",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%9A%B0%EC%A7%84&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {
+          "season": 2026,
+          "games": 23,
+          "wins": 5,
+          "losses": 8,
+          "era": 3.54,
+          "outs": 336,
+          "strikeouts": 132
+        },
+        {
+          "season": 2023,
+          "games": 24,
+          "wins": 9,
+          "losses": 7,
+          "era": 2.39,
+          "outs": 452,
+          "strikeouts": 164
+        },
+        {
+          "season": 2022,
+          "games": 30,
+          "wins": 15,
+          "losses": 8,
+          "era": 2.11,
+          "outs": 588,
+          "strikeouts": 224
+        },
+        {
+          "season": 2021,
+          "games": 21,
+          "wins": 8,
+          "losses": 8,
+          "era": 3.26,
+          "outs": 323,
+          "strikeouts": 110
+        },
+        {
+          "season": 2020,
+          "games": 42,
+          "wins": 2,
+          "losses": 3,
+          "era": 3.0,
+          "outs": 108,
+          "strikeouts": 41
+        },
+        {
+          "season": 2019,
+          "games": 19,
+          "wins": 7,
+          "losses": 5,
+          "era": 5.2,
+          "outs": 265,
+          "strikeouts": 80
+        },
+        {
+          "season": 2018,
+          "games": 20,
+          "wins": 2,
+          "losses": 4,
+          "era": 7.19,
+          "outs": 124,
+          "strikeouts": 46
+        }
+      ]
+    },
+    {
+      "id": "Q112021313",
+      "name": "문동주",
+      "romanName": "Moon Dong-ju",
+      "aliases": [
+        "52701"
+      ],
+      "team": "한화 이글스",
+      "position": "투수",
+      "throws": "우투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=52701",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q112021313&oldid=2586010946",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EB%8F%99%EC%A3%BC_(%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98)&oldid=42965352",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EB%8F%99%EC%A3%BC_(%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98)&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {
+          "season": 2026,
+          "games": 6,
+          "wins": 1,
+          "losses": 1,
+          "era": 5.18,
+          "outs": 73,
+          "strikeouts": 18
+        },
+        {
+          "season": 2025,
+          "games": 24,
+          "wins": 11,
+          "losses": 5,
+          "era": 4.02,
+          "outs": 363,
+          "strikeouts": 135
+        },
+        {
+          "season": 2024,
+          "games": 21,
+          "wins": 7,
+          "losses": 7,
+          "era": 5.17,
+          "outs": 334,
+          "strikeouts": 96
+        },
+        {
+          "season": 2023,
+          "games": 23,
+          "wins": 8,
+          "losses": 8,
+          "era": 3.72,
+          "outs": 356,
+          "strikeouts": 95
+        },
+        {
+          "season": 2022,
+          "games": 13,
+          "wins": 1,
+          "losses": 3,
+          "era": 5.65,
+          "outs": 86,
+          "strikeouts": 36
+        }
+      ]
+    },
+    {
+      "id": "Q18730820",
+      "name": "구창모",
+      "romanName": "Koo Chang-mo",
+      "aliases": [
+        "Chang Mo Koo",
+        "65933"
+      ],
+      "team": "NC 다이노스",
+      "position": "투수",
+      "throws": "좌투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=65933",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q18730820&oldid=2518074977",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EC%B0%BD%EB%AA%A8_(%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98)&oldid=42699544",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EC%B0%BD%EB%AA%A8_(%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98)&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {
+          "season": 2026,
+          "games": 29,
+          "wins": 12,
+          "losses": 8,
+          "era": 4.03,
+          "outs": 489,
+          "strikeouts": 133
+        },
+        {
+          "season": 2025,
+          "games": 4,
+          "wins": 1,
+          "losses": 0,
+          "era": 2.51,
+          "outs": 43,
+          "strikeouts": 18
+        },
+        {
+          "season": 2023,
+          "games": 11,
+          "wins": 1,
+          "losses": 3,
+          "era": 2.96,
+          "outs": 155,
+          "strikeouts": 56
+        },
+        {
+          "season": 2022,
+          "games": 19,
+          "wins": 11,
+          "losses": 5,
+          "era": 2.1,
+          "outs": 335,
+          "strikeouts": 108
+        },
+        {
+          "season": 2020,
+          "games": 15,
+          "wins": 9,
+          "losses": 0,
+          "era": 1.74,
+          "outs": 280,
+          "strikeouts": 102
+        },
+        {
+          "season": 2019,
+          "games": 23,
+          "wins": 10,
+          "losses": 7,
+          "era": 3.2,
+          "outs": 321,
+          "strikeouts": 114
+        },
+        {
+          "season": 2018,
+          "games": 36,
+          "wins": 5,
+          "losses": 11,
+          "era": 5.35,
+          "outs": 399,
+          "strikeouts": 116
+        },
+        {
+          "season": 2017,
+          "games": 31,
+          "wins": 7,
+          "losses": 10,
+          "era": 5.32,
+          "outs": 345,
+          "strikeouts": 118
+        },
+        {
+          "season": 2016,
+          "games": 39,
+          "wins": 4,
+          "losses": 1,
+          "era": 4.19,
+          "outs": 206,
+          "strikeouts": 67
+        }
+      ]
+    },
+    {
+      "id": "Q14850145",
+      "name": "박세웅",
+      "romanName": "Park Se-woong",
+      "aliases": [
+        "Se Woong Park",
+        "64021"
+      ],
+      "team": "롯데 자이언츠",
+      "position": "투수",
+      "throws": "우투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=64021",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q14850145&oldid=2541449496",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%95%EC%84%B8%EC%9B%85_(1995%EB%85%84)&oldid=42703187",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%95%EC%84%B8%EC%9B%85_(1995%EB%85%84)&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {
+          "season": 2026,
+          "games": 27,
+          "wins": 3,
+          "losses": 9,
+          "era": 4.64,
+          "outs": 442,
+          "strikeouts": 127
+        },
+        {
+          "season": 2025,
+          "games": 29,
+          "wins": 11,
+          "losses": 13,
+          "era": 4.93,
+          "outs": 482,
+          "strikeouts": 156
+        },
+        {
+          "season": 2024,
+          "games": 30,
+          "wins": 6,
+          "losses": 11,
+          "era": 4.78,
+          "outs": 520,
+          "strikeouts": 124
+        },
+        {
+          "season": 2023,
+          "games": 27,
+          "wins": 9,
+          "losses": 7,
+          "era": 3.45,
+          "outs": 462,
+          "strikeouts": 129
+        },
+        {
+          "season": 2022,
+          "games": 28,
+          "wins": 10,
+          "losses": 11,
+          "era": 3.89,
+          "outs": 472,
+          "strikeouts": 146
+        },
+        {
+          "season": 2021,
+          "games": 28,
+          "wins": 10,
+          "losses": 9,
+          "era": 3.98,
+          "outs": 489,
+          "strikeouts": 125
+        },
+        {
+          "season": 2020,
+          "games": 28,
+          "wins": 8,
+          "losses": 10,
+          "era": 4.7,
+          "outs": 442,
+          "strikeouts": 108
+        },
+        {
+          "season": 2019,
+          "games": 12,
+          "wins": 3,
+          "losses": 6,
+          "era": 4.2,
+          "outs": 180,
+          "strikeouts": 44
+        },
+        {
+          "season": 2018,
+          "games": 14,
+          "wins": 1,
+          "losses": 5,
+          "era": 9.92,
+          "outs": 147,
+          "strikeouts": 40
+        },
+        {
+          "season": 2017,
+          "games": 28,
+          "wins": 12,
+          "losses": 6,
+          "era": 3.68,
+          "outs": 514,
+          "strikeouts": 117
+        },
+        {
+          "season": 2016,
+          "games": 27,
+          "wins": 7,
+          "losses": 12,
+          "era": 5.76,
+          "outs": 417,
+          "strikeouts": 133
+        },
+        {
+          "season": 2015,
+          "games": 31,
+          "wins": 2,
+          "losses": 11,
+          "era": 5.76,
+          "outs": 342,
+          "strikeouts": 82
+        }
+      ]
+    },
+    {
+      "id": "Q107109570",
+      "name": "이의리",
+      "romanName": "Lee Eui-lee",
+      "aliases": [
+        "Eui Lee Lee",
+        "Lee Eui-ri",
+        "51648"
+      ],
+      "team": "KIA 타이거즈",
+      "position": "투수",
+      "throws": "좌투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=51648",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q107109570&oldid=2585106307",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%9D%98%EB%A6%AC&oldid=42982530",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%9D%98%EB%A6%AC&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {
+          "season": 2026,
+          "games": 39,
+          "wins": 3,
+          "losses": 9,
+          "era": 6.68,
+          "outs": 190,
+          "strikeouts": 71
+        },
+        {
+          "season": 2025,
+          "games": 10,
+          "wins": 1,
+          "losses": 4,
+          "era": 7.94,
+          "outs": 119,
+          "strikeouts": 42
+        },
+        {
+          "season": 2024,
+          "games": 4,
+          "wins": 1,
+          "losses": 0,
+          "era": 5.4,
+          "outs": 40,
+          "strikeouts": 14
+        },
+        {
+          "season": 2023,
+          "games": 28,
+          "wins": 11,
+          "losses": 7,
+          "era": 3.96,
+          "outs": 395,
+          "strikeouts": 156
+        },
+        {
+          "season": 2022,
+          "games": 29,
+          "wins": 10,
+          "losses": 10,
+          "era": 3.86,
+          "outs": 462,
+          "strikeouts": 161
+        },
+        {
+          "season": 2021,
+          "games": 19,
+          "wins": 4,
+          "losses": 5,
+          "era": 3.61,
+          "outs": 284,
+          "strikeouts": 93
+        }
+      ]
+    },
+    {
+      "id": "Q105704921",
+      "name": "김건우",
+      "romanName": "Kim Keon-woo",
+      "aliases": [
+        "51867"
+      ],
+      "team": "SSG 랜더스",
+      "position": "투수",
+      "throws": "좌투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=51867",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q105704921&oldid=2586011295",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EA%B1%B4%EC%9A%B0_(2002%EB%85%84)&oldid=42902254",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EA%B1%B4%EC%9A%B0_(2002%EB%85%84)&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {
+          "season": 2026,
+          "games": 28,
+          "wins": 9,
+          "losses": 11,
+          "era": 6.38,
+          "outs": 398,
+          "strikeouts": 120
+        },
+        {
+          "season": 2025,
+          "games": 35,
+          "wins": 5,
+          "losses": 4,
+          "era": 3.82,
+          "outs": 198,
+          "strikeouts": 68
+        },
+        {
+          "season": 2022,
+          "games": 2,
+          "wins": 0,
+          "losses": 0,
+          "era": 9.0,
+          "outs": 9,
+          "strikeouts": 1
+        },
+        {
+          "season": 2021,
+          "games": 6,
+          "wins": 0,
+          "losses": 1,
+          "era": 4.91,
+          "outs": 33,
+          "strikeouts": 7
+        }
+      ]
+    },
+    {
+      "id": "Q16081073",
+      "name": "문승원",
+      "romanName": "Moon Seung-won",
+      "aliases": [
+        "62869"
+      ],
+      "team": "SSG 랜더스",
+      "position": "투수",
+      "throws": "우투",
+      "officialRecord": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Total.aspx?playerId=62869",
+      "profileSource": {
+        "url": "https://www.wikidata.org/w/index.php?title=Q16081073&oldid=2569004865",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "seasonSource": {
+        "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EC%8A%B9%EC%9B%90&oldid=42883636",
+        "history": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EC%8A%B9%EC%9B%90&action=history",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "seasons": [
+        {
+          "season": 2026,
+          "games": 62,
+          "wins": 2,
+          "losses": 2,
+          "era": 3.45,
+          "outs": 188,
+          "strikeouts": 36
+        },
+        {
+          "season": 2025,
+          "games": 23,
+          "wins": 4,
+          "losses": 7,
+          "era": 5.13,
+          "outs": 316,
+          "strikeouts": 61
+        },
+        {
+          "season": 2024,
+          "games": 62,
+          "wins": 6,
+          "losses": 1,
+          "era": 4.5,
+          "outs": 180,
+          "strikeouts": 53
+        },
+        {
+          "season": 2023,
+          "games": 50,
+          "wins": 5,
+          "losses": 8,
+          "era": 5.23,
+          "outs": 315,
+          "strikeouts": 65
+        },
+        {
+          "season": 2022,
+          "games": 23,
+          "wins": 1,
+          "losses": 1,
+          "era": 5.11,
+          "outs": 74,
+          "strikeouts": 25
+        },
+        {
+          "season": 2021,
+          "games": 9,
+          "wins": 2,
+          "losses": 2,
+          "era": 2.86,
+          "outs": 151,
+          "strikeouts": 32
+        },
+        {
+          "season": 2020,
+          "games": 25,
+          "wins": 6,
+          "losses": 8,
+          "era": 3.65,
+          "outs": 437,
+          "strikeouts": 117
+        },
+        {
+          "season": 2019,
+          "games": 26,
+          "wins": 11,
+          "losses": 7,
+          "era": 3.88,
+          "outs": 432,
+          "strikeouts": 99
+        },
+        {
+          "season": 2018,
+          "games": 31,
+          "wins": 8,
+          "losses": 9,
+          "era": 4.6,
+          "outs": 452,
+          "strikeouts": 122
+        },
+        {
+          "season": 2017,
+          "games": 29,
+          "wins": 6,
+          "losses": 12,
+          "era": 5.33,
+          "outs": 466,
+          "strikeouts": 86
+        },
+        {
+          "season": 2016,
+          "games": 20,
+          "wins": 4,
+          "losses": 4,
+          "era": 6.64,
+          "outs": 191,
+          "strikeouts": 49
+        },
+        {
+          "season": 2013,
+          "games": 16,
+          "wins": 0,
+          "losses": 1,
+          "era": 5.55,
+          "outs": 73,
+          "strikeouts": 13
+        },
+        {
+          "season": 2012,
+          "games": 2,
+          "wins": 0,
+          "losses": 0,
+          "era": 4.5,
+          "outs": 6,
+          "strikeouts": 3
+        }
       ]
     }
   ]
