@@ -14,7 +14,7 @@ export default function PublicSnapshot({ path, title, league, season, setFilters
     {path === "/" && league === "KBO" && <div className="quick-grid">
       <section className="portfolio-featured" aria-label="KBO 선수 분석">
         <SpotArt name="search" size={64} />
-        <div><h2>KBO 선수 분석</h2><small>두산·삼성·LG 투수의 정규시즌 성적</small></div>
+        <div><h2>KBO 선수 분석</h2><small>10개 구단 투수의 정규시즌 성적</small></div>
         <a className="button primary" href={link("/players")}>KBO 선수 검색</a>
         <a href={link("/players", { profile: "Q31180692" })}>곽빈 프로필</a>
       </section>
