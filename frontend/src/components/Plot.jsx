@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
-export const mint = "#1668c7";
-export const chartMuted = "#a9bedb";
-export const chartLow = "#e8f0fb";
-export const chartText = "#46566b";
-export const grid = "#e6ebf2";
-const axisStyle = { gridcolor: grid, zerolinecolor: "#c9d6e6", linecolor: "#dfe6ef", tickfont: { color: chartText, size: 11 } };
-const axisTitle = (text) => ({ text, font: { size: 12, color: "#5c6b7e" }, standoff: 10 });
+export const mint = "#1f62d0";
+export const chartMuted = "#a9cdf7";
+export const chartLow = "#f2f8ff";
+export const chartText = "#46566f";
+export const grid = "#e3edf8";
+const axisStyle = { gridcolor: grid, zerolinecolor: "#bcd2ec", linecolor: "#d3e4f6", tickfont: { color: chartText, size: 11 } };
+const axisTitle = (text) => ({ text, font: { size: 12, color: "#51617c" }, standoff: 10 });
 const size = { l: 48, r: 14, t: 14, b: 42 };
 let plotlyPromise;
 const loadPlotly = () => (plotlyPromise ??= import("plotly.js-dist-min").then((module) => module.default ?? module));
@@ -25,8 +25,8 @@ export function Plot({ data, layout, label, onPick, plotRef, className = "" }) {
       return Plotly.react(node, data, {
         paper_bgcolor: "#ffffff", plot_bgcolor: "#ffffff", autosize: true,
         font: { color: chartText, family: "SUIT, Pretendard, system-ui", size: 11.5 },
-        margin: size, hoverlabel: { bgcolor: "#ffffff", bordercolor: "#d5deea", font: { color: "#0f1f33", family: "SUIT, Pretendard, system-ui", size: 12 } },
-        legend: { orientation: "h", y: -0.2, font: { size: 11.5, color: "#46566b" } }, ...layout,
+        margin: size, hoverlabel: { bgcolor: "#ffffff", bordercolor: "#a6c4e6", font: { color: "#1d2b45", family: "SUIT, Pretendard, system-ui", size: 12 } },
+        legend: { orientation: "h", y: -0.2, font: { size: 11.5, color: "#46566f" } }, ...layout,
         xaxis: { ...axisStyle, ...layout.xaxis }, yaxis: { ...axisStyle, ...layout.yaxis },
       }, { displayModeBar: false, responsive: true, scrollZoom: Boolean(layout.scene) }).then(() => {
         if (!active) return;

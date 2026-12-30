@@ -1,6 +1,6 @@
 import {
-  AmbientLight, BoxGeometry, BufferGeometry, CircleGeometry, CylinderGeometry, DirectionalLight,
-  EdgesGeometry, Fog, Line, LineBasicMaterial, LineSegments, Mesh,
+  AmbientLight, BoxGeometry, BufferGeometry, CircleGeometry, Color, CylinderGeometry, DirectionalLight,
+  EdgesGeometry, Fog, InstancedMesh, Line, LineBasicMaterial, LineSegments, Matrix4, Mesh,
   MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, Scene, Shape,
   ShapeGeometry, SphereGeometry, TubeGeometry, CatmullRomCurve3, Vector3, WebGLRenderer,
 } from "three";
@@ -42,16 +42,16 @@ function drawDiamond(scene) {
   const second = [0, corner * 2];
   const third = [-corner, corner];
   const fairGround = [[-68, -8], [68, -8], [68, 75], [-68, 75]];
-  surface(scene, fairGround, 0xcde6d6, -0.048);
+  surface(scene, fairGround, 0x63bf2a, -0.048);
   for (let depth = -4; depth < 56; depth += 6) {
-    surface(scene, [[-55, depth], [55, depth], [55, depth + 3], [-55, depth + 3]], 0xbfdcca, -0.044);
+    surface(scene, [[-55, depth], [55, depth], [55, depth + 3], [-55, depth + 3]], 0x78d038, -0.044);
   }
-  surface(scene, [home, first, second, third], 0xc5a58b, -0.031);
+  surface(scene, [home, first, second, third], 0xff9d5c, -0.031);
   surface(scene, [[0, 3.7], [corner - 3.3, corner], [0, corner * 2 - 4.8], [-corner + 3.3, corner]],
-    0xc3dfcd, -0.025);
-  disc(scene, moundDistance, 2.7, 2.7, -0.016, 0xcbb092);
-  disc(scene, 0, 3.55, 2.82, -0.014, 0xcdb39a);
-  const mound = new Mesh(new CylinderGeometry(1.42, 2.5, 0.24, 56), new MeshStandardMaterial({ color: 0xe2c4a2 }));
+    0x6cc52c, -0.025);
+  disc(scene, moundDistance, 2.7, 2.7, -0.016, 0xf08a48);
+  disc(scene, 0, 3.55, 2.82, -0.014, 0xff9d5c);
+  const mound = new Mesh(new CylinderGeometry(1.42, 2.5, 0.24, 56), new MeshStandardMaterial({ color: 0xffa868 }));
   mound.position.set(0, 0.105, moundDistance);
   scene.add(mound);
   surface(scene, [[-0.305, 18.29], [0.305, 18.29], [0.305, 18.44], [-0.305, 18.44]], 0xf3f4e5, 0.233);
@@ -62,26 +62,45 @@ function drawDiamond(scene) {
     line(scene, box.map(([x, depth]) => [x, depth, 0.014]), 0xffffff);
   }
   for (const [x, depth] of [first, second, third]) {
-    const base = new Mesh(new BoxGeometry(0.46, 0.10, 0.46), new MeshStandardMaterial({ color: 0xe9f1ec }));
+    const base = new Mesh(new BoxGeometry(0.46, 0.10, 0.46), new MeshStandardMaterial({ color: 0xffffff }));
     base.position.set(-x, 0.035, depth);
     base.rotation.y = Math.PI / 4;
     scene.add(base);
   }
   surface(scene, plate, 0xfdfdf9, 0.028);
-  line(scene, [...plate, plate[0]].map(([x, depth]) => [x, depth, 0.03]), 0x73877d);
-  line(scene, [[0, 0.48, 0.014], [0, 17.85, 0.014]], 0x86ad9c);
+  line(scene, [...plate, plate[0]].map(([x, depth]) => [x, depth, 0.03]), 0x8a9bb5);
+  line(scene, [[0, 0.48, 0.014], [0, 17.85, 0.014]], 0xffffff);
   for (const depth of [5, 10, 15]) {
-    line(scene, [[-0.26, depth, .02], [0.26, depth, .02]], 0x86ad9c);
+    line(scene, [[-0.26, depth, .02], [0.26, depth, .02]], 0xffffff);
   }
-  // Distant stepped fencing gives side views a horizon without obscuring the pitch.
+  // The wall and stands give side views a horizon without obscuring the pitch.
+  const seats = [];
   for (const [x, depth, width] of [[-40, 46, 28], [0, 55, 52], [40, 46, 28]]) {
-    for (let row = 0; row < 3; row++) {
-      const stand = new Mesh(new BoxGeometry(width, .52, 1.8),
-        new MeshBasicMaterial({ color: [0x7696a0, 0x92aeb4, 0xb6c9ca][row] }));
-      stand.position.set(x, .35 + row * .49, depth + row * 1.25);
+    const wall = new Mesh(new BoxGeometry(width, 1.5, .5), new MeshBasicMaterial({ color: 0x2b74dd, fog: false }));
+    wall.position.set(x, .75, depth - 1.2);
+    const cap = new Mesh(new BoxGeometry(width, .22, .56), new MeshBasicMaterial({ color: 0xffc531, fog: false }));
+    cap.position.set(x, 1.6, depth - 1.2);
+    scene.add(wall, cap);
+    for (let row = 0; row < 5; row++) {
+      const stand = new Mesh(new BoxGeometry(width, 1.5 + row * .8, 1.5), new MeshBasicMaterial({ color: 0x3f86e4, fog: false }));
+      stand.position.set(x, .75 + row * .4, depth + row * 1.4);
       scene.add(stand);
+      for (let seat = -width / 2 + .7; seat < width / 2 - .3; seat += 1.15) seats.push([x + seat, 1.85 + row * .8, depth + row * 1.4]);
     }
   }
+  const shirts = [0xffffff, 0xe8322c, 0xf5cb5c, 0x7fa9d2, 0x1f62d0, 0x37b56a];
+  const hair = [0x2c211d, 0x173f8f, 0x5b3d2c, 0xffffff];
+  const bodies = new InstancedMesh(new SphereGeometry(.42, 8, 6), new MeshBasicMaterial({ fog: false }), seats.length);
+  const heads = new InstancedMesh(new SphereGeometry(.24, 8, 6), new MeshBasicMaterial({ fog: false }), seats.length);
+  const place = new Matrix4();
+  const tint = new Color();
+  seats.forEach(([x, height, depth], i) => {
+    bodies.setMatrixAt(i, place.makeTranslation(x, height, depth));
+    bodies.setColorAt(i, tint.set(shirts[(i * 7 + (i >> 2)) % shirts.length]));
+    heads.setMatrixAt(i, place.makeTranslation(x, height + .52, depth));
+    heads.setColorAt(i, tint.set(hair[(i * 5 + (i >> 3)) % hair.length]));
+  });
+  scene.add(bodies, heads);
 }
 
 function strikeZone(scene, track) {
@@ -90,24 +109,24 @@ function strikeZone(scene, track) {
   const front = track.plane;
   const shape = new BoxGeometry(halfPlate * 2, high - low, plateDepth);
   const center = new Vector3(0, (high + low) / 2, front - plateDepth / 2);
-  const volume = new Mesh(shape, new MeshBasicMaterial({ color: 0x62bfad, transparent: true,
-    opacity: 0.16, depthWrite: false }));
-  const edges = new LineSegments(new EdgesGeometry(shape), new LineBasicMaterial({ color: 0x276b61 }));
+  const volume = new Mesh(shape, new MeshBasicMaterial({ color: 0xffffff, transparent: true,
+    opacity: 0.3, depthWrite: false }));
+  const edges = new LineSegments(new EdgesGeometry(shape), new LineBasicMaterial({ color: 0x173f8f }));
   volume.position.copy(center);
   edges.position.copy(center);
   scene.add(volume, edges);
   for (const fraction of [1 / 3, 2 / 3]) {
     const x = -halfPlate + 2 * halfPlate * fraction;
     const height = low + (high - low) * fraction;
-    line(scene, [[x, front, low], [x, front, high]], 0x67998d);
-    line(scene, [[-halfPlate, front, height], [halfPlate, front, height]], 0x67998d);
+    line(scene, [[x, front, low], [x, front, high]], 0x173f8f);
+    line(scene, [[-halfPlate, front, height], [halfPlate, front, height]], 0x173f8f);
   }
 }
 
 function makeBaseball(scene) {
   const radius = 0.118;
   const ball = new Mesh(new SphereGeometry(radius, 18, 14),
-    new MeshStandardMaterial({ color: 0xfff9ed, roughness: 0.92 }));
+    new MeshStandardMaterial({ color: 0xffffff, roughness: 0.92 }));
   const nodes = [];
   for (let i = 0; i < 48; i++) {
     const angle = i * Math.PI / 24;
@@ -116,18 +135,18 @@ function makeBaseball(scene) {
       Math.sin(angle) * Math.cos(elevation)).multiplyScalar(radius * 1.004));
   }
   ball.add(new Mesh(new TubeGeometry(new CatmullRomCurve3(nodes, true), 48, 0.011, 5, true),
-    new MeshBasicMaterial({ color: 0xb64c4b })));
+    new MeshBasicMaterial({ color: 0xe8322c })));
   scene.add(ball);
   return ball;
 }
 
 export function createFlightScene(canvas, context, tracks, positionAt) {
   const renderer = new WebGLRenderer({ canvas, context });
-  renderer.setClearColor(0xf0f5f3);
+  renderer.setClearColor(0x9ad8ff);
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const scene = new Scene();
   const camera = new PerspectiveCamera(40, 1, 0.1, 145);
-  scene.fog = new Fog(0xf0f5f3, 42, 105);
+  scene.fog = new Fog(0x9ad8ff, 42, 105);
   scene.add(new AmbientLight(0xd9eeff, 1.5));
   const sun = new DirectionalLight(0xffefd1, 2.5);
   sun.position.set(-7, 14, 3);

@@ -35,6 +35,7 @@ done
 if [[ -f "$repo/frontend/src/assets/fonts/SUIT-LICENSE.txt" ]]; then
   cp "$repo/frontend/src/assets/fonts/SUIT-LICENSE.txt" "$output/third-party-licenses/SUIT.txt"
 fi
+cp "$repo/frontend/src/assets/fonts/Jua-LICENSE.txt" "$output/third-party-licenses/Jua.txt"
 cp "$summary" "$output/summary.json"
 if [[ "$kbo_aggregates" == 1 ]]; then
   cp -r -- "$PITCHFLOW_KBO_AGGREGATES" "$output/kbo-aggregates"

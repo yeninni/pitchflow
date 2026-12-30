@@ -198,7 +198,7 @@ export default function PublicDemo({ path, title, league, params, setFilters, li
   const real = !tracking || tab === "real" || (tab !== "simulation" && Boolean(replay.data?.source));
   const demo = useRequest(league === "MLB" && real ? "retrosheet-2024-ws" : null, loadDemo);
   return <>
-    <Heading eyebrow={`${league} · ${tracking ? "Pitch Tracking" : title}`} title={title}>{tracking ? "구종별 궤적을 비교하고 투구 장면을 재생하세요." : `${league} · 공개 정적 데모`}</Heading>
+    <Heading title={title}>{tracking ? "구종별 궤적을 비교하고 투구 장면을 재생하세요." : `${league} · 공개 정적 데모`}</Heading>
     {tracking && <div className="tracking-tabs" role="group" aria-label="투구 데이터 종류">
       <button aria-pressed={real} onClick={() => setFilters({ tab: "real" })}>실제 데이터</button>
       <button aria-pressed={!real} onClick={() => setFilters({ tab: "simulation" })}>3D 시뮬레이션</button>

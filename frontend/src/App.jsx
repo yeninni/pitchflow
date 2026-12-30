@@ -92,9 +92,8 @@ export default function App() {
         <button className="mobile-menu" aria-label="☰ 메뉴" aria-expanded={menuOpen} aria-controls="page-navigation"
           onClick={() => setMenuOpen(!menuOpen)}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" /></svg>메뉴</button>
         <a href={link("/")} className="brand">
-          <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0c2340" /><circle cx="16" cy="16" r="8.4" fill="none" stroke="#7db6f2" strokeWidth="1.3" /><path d="M9.9 13.1c3.4 1.3 6 3.9 7.2 7.6M22.1 18.9c-3.4-1.3-6-3.9-7.2-7.6" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" /><circle cx="16" cy="16" r="1.6" fill="#ffffff" /></svg></span>
+          <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffffff" /><path d="M7.2 5.9c4 5.6 4 14.6 0 20.2M24.8 5.9c-4 5.6-4 14.6 0 20.2" fill="none" stroke="#e8322c" strokeWidth="2.1" strokeLinecap="round" /></svg></span>
           <span className="brand-name">PITCHFLOW</span>
-          <span className="brand-tag" aria-hidden="true">BASEBALL<br />TRACKING</span>
         </a>
         <div className="league-switch" role="group" aria-label="리그">
           {scopes.map((item) => <a key={item} href={link(path, { league: item, tab: trackingTab })}
@@ -103,7 +102,6 @@ export default function App() {
       </header>
       <aside className={`sidebar ${menuOpen ? "expanded" : ""}`}>
         <nav aria-label="주 메뉴" id="page-navigation">
-          <p className="nav-label">Analytics</p>
           {pages.map(([item, label, icon]) => (
             <a href={link(item, { season: route.params.get("season") })} key={item}
               aria-current={path === item ? "page" : undefined}>{icons[icon]}<span>{label}</span></a>

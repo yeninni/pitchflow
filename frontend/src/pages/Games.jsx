@@ -17,7 +17,7 @@ export default function Games({ league, season, catalog, params, setFilters, lin
     allPages(api.pitchList, { league, season, game_id: id }, signal), api.innings(id, { league }, signal),
   ]));
   return <>
-    <Heading eyebrow={`${league} · Game Analysis`} title="Game Analysis">{league} · 경기 진행과 실제 투구 로그</Heading>
+    <Heading title="Game Analysis">{league} · 경기 진행과 실제 투구 로그</Heading>
     <div className="filters">
       <SeasonField {...{ catalog, season }} setSeason={(value) => setFilters({ season: value, date: "", game: "" })} />
       <Select label="구단" value={team} onChange={(value) => setFilters({ team: value, date: "", game: "" })}>
@@ -75,7 +75,7 @@ function GameCharts({ league, game, score, pitches, innings, season, link }) {
   });
   if (smooth && pitcher && type) {
     const sample = selected.filter((row) => row.velocity_kmh != null);
-    scatter.push({ type: "scatter", mode: "lines", name: "최근 5구 평균", line: { color: "#193651", width: 2 }, x: sample.map((row) => row.sequence),
+    scatter.push({ type: "scatter", mode: "lines", name: "최근 5구 평균", line: { color: "#173f8f", width: 2 }, x: sample.map((row) => row.sequence),
       y: sample.map((_, i) => i < 4 ? null : sample.slice(i - 4, i + 1).reduce((sum, row) => sum + row.velocity_kmh, 0) / 5) });
   }
   const jump = (point) => { if (point?.customdata) window.location.hash = link("/tracking", { season, game: game.game_id, pitch: point.customdata }); };

@@ -18,9 +18,9 @@ export function teamLabel(league, team) {
 }
 export const code = (pitchType) => pitchType ?? "미분류";
 export const pitchColor = (pitchType) => ({
-  FF: "#d1495b", FB: "#d1495b", KN: "#7a6f86", SI: "#dd7a35", FC: "#8a63d2", SL: "#2f6fd0", ST: "#5a9be8",
-  CU: "#c2901c", KC: "#a36a1f", CH: "#2e9e76", FS: "#6a9a3c", FO: "#6a9a3c",
-})[pitchType] ?? "#7b8ba1";
+  FF: "#e8322c", FB: "#e8322c", KN: "#8b7768", SI: "#ff8a3c", FC: "#8a5fd6", SL: "#1f62d0", ST: "#56b0f0",
+  CU: "#f2b01e", KC: "#a8693c", CH: "#37a84f", FS: "#8ec63f", FO: "#8ec63f",
+})[pitchType] ?? "#7d8ba3";
 export const pitchSymbol = (index) => ["circle", "diamond", "square", "cross", "x"][index % 5];
 
 export function useRequest(key, request) {
@@ -54,8 +54,11 @@ export function Result({ request, children, empty = "표시할 데이터가 없�
   return request.data == null ? <p className="state">{empty}</p> : children(request.data);
 }
 
-export function Heading({ title, children, actions, eyebrow }) {
-  return <div className="heading"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h1>{title}</h1>{children && <p>{children}</p>}</div>{actions}</div>;
+export function Heading({ title, children, actions }) {
+  return <div className="heading" data-scene={title}>
+    <div className="heading-art" aria-hidden="true" />
+    <div className="heading-copy"><h1>{title}</h1>{children && <p>{children}</p>}
+    {actions && <div className="heading-actions">{actions}</div>}</div></div>;
 }
 
 export function Panel({ title, note, className = "", action, children }) {

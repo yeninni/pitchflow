@@ -80,7 +80,7 @@ function Profile({ player }) {
 export default function PublicKboDirectory({ params, setFilters, children }) {
   const directory = useRequest("kbo-player-profiles", loadDirectory);
   return <>
-    <Heading eyebrow="KBO · Player Lab" title="Player Lab">KBO · 공개 선수 프로필과 정규시즌 기록</Heading>
+    <Heading title="Player Lab">KBO · 공개 선수 프로필과 정규시즌 기록</Heading>
     <Result request={directory}>{({ players }) => <Directory {...{ players, params, setFilters }} />}</Result>
     {children}
   </>;
