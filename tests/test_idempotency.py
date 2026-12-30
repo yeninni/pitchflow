@@ -89,3 +89,16 @@ def test_serialization_failure_retries_once(pg_sessions, monkeypatch, tmp_path, 
     assert delays == [0.25]
     with pg_sessions() as db:
         assert db.scalar(text("SELECT inserted_count FROM etl_runs")) == 2
+
+
+def test_real_stage_times_are_recorded_for_success_and_failure(pg_sessions, monkeypatch, tmp_path, day, synthetic, batch):
+    assert run.process_day(day, tmp_path, batch(synthetic)) == "success"
+    monkeypatch.setattr(load, "load_day", lambda *_: (_ for _ in ()).throw(RuntimeError("stop")))
+    assert run.process_day(day, tmp_path, batch(synthetic)) == "failed"
+    with pg_sessions() as db:
+        rows = db.execute(text("SELECT run_id,stage,status,ended_at>=started_at AS ordered FROM etl_stage_runs ORDER BY run_id,started_at")).all()
+    first, second = ([r for r in rows if r.run_id == i] for i in sorted({r.run_id for r in rows}))
+    assert [r.stage for r in first] == ["raw_storage", "extract", "transform", "validation", "postgresql"]
+    assert {r.status for r in first} == {"success"}
+    assert [r.status for r in second][-1] == "failed"
+    assert all(r.ordered for r in rows)

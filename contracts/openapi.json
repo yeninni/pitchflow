@@ -64,6 +64,49 @@
         "title": "Analysis[PitchTypeSummary]",
         "type": "object"
       },
+      "Comment": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "evidence": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "default": {},
+            "title": "Evidence",
+            "type": "object"
+          },
+          "held": {
+            "default": false,
+            "title": "Held",
+            "type": "boolean"
+          },
+          "sample": {
+            "title": "Sample",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "text",
+          "sample"
+        ],
+        "title": "Comment",
+        "type": "object"
+      },
       "DailyOverview": {
         "properties": {
           "accepted_count": {
@@ -287,6 +330,38 @@
         "title": "InningSummary",
         "type": "object"
       },
+      "Items_PipelineStage_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PipelineStage"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "Items[PipelineStage]",
+        "type": "object"
+      },
+      "Items_PitcherHit_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PitcherHit"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "Items[PitcherHit]",
+        "type": "object"
+      },
       "Items_QualityCheck_": {
         "properties": {
           "items": {
@@ -301,6 +376,54 @@
           "items"
         ],
         "title": "Items[QualityCheck]",
+        "type": "object"
+      },
+      "Items_QualityHistory_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/QualityHistory"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "Items[QualityHistory]",
+        "type": "object"
+      },
+      "Items_QualityResult_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/QualityResult"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "Items[QualityResult]",
+        "type": "object"
+      },
+      "Items_QualityRule_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/QualityRule"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "Items[QualityRule]",
         "type": "object"
       },
       "Items_SeasonSummary_": {
@@ -333,6 +456,22 @@
           "items"
         ],
         "title": "Items[TeamSummary]",
+        "type": "object"
+      },
+      "Items_TypeCount_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TypeCount"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "Items[TypeCount]",
         "type": "object"
       },
       "Items_VectorSummary_": {
@@ -474,6 +613,82 @@
           "measurement_policy"
         ],
         "title": "Locations",
+        "type": "object"
+      },
+      "Metric": {
+        "properties": {
+          "denominator": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Denominator"
+          },
+          "formula": {
+            "title": "Formula",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "numerator": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numerator"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "value",
+          "unit",
+          "formula",
+          "numerator",
+          "denominator",
+          "note"
+        ],
+        "title": "Metric",
         "type": "object"
       },
       "Movement": {
@@ -717,6 +932,32 @@
         "title": "Page[Player]",
         "type": "object"
       },
+      "Page_QualityIssue_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/QualityIssue"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "limit",
+          "offset"
+        ],
+        "title": "Page[QualityIssue]",
+        "type": "object"
+      },
       "Page_Rejection_": {
         "properties": {
           "items": {
@@ -800,6 +1041,113 @@
           "speed_mps"
         ],
         "title": "PathPoint",
+        "type": "object"
+      },
+      "PipelineStage": {
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "input_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Count"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "output_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Count"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "label",
+          "status",
+          "started_at",
+          "ended_at",
+          "duration_seconds",
+          "input_count",
+          "output_count",
+          "detail",
+          "error"
+        ],
+        "title": "PipelineStage",
         "type": "object"
       },
       "Pitch": {
@@ -1469,6 +1817,56 @@
         "title": "PitchTypeSummary",
         "type": "object"
       },
+      "PitcherHit": {
+        "properties": {
+          "external_id": {
+            "title": "External Id",
+            "type": "string"
+          },
+          "pitch_count": {
+            "title": "Pitch Count",
+            "type": "integer"
+          },
+          "player_id": {
+            "title": "Player Id",
+            "type": "integer"
+          },
+          "player_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Player Name"
+          },
+          "teams": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Teams",
+            "type": "array"
+          }
+        },
+        "required": [
+          "player_id",
+          "player_name",
+          "external_id",
+          "pitch_count",
+          "teams"
+        ],
+        "title": "PitcherHit",
+        "type": "object"
+      },
       "PitcherSummary": {
         "properties": {
           "avg_velocity_kmh": {
@@ -1641,6 +2039,288 @@
         "title": "QualityCheck",
         "type": "object"
       },
+      "QualityHistory": {
+        "properties": {
+          "checked": {
+            "title": "Checked",
+            "type": "integer"
+          },
+          "executed_at": {
+            "title": "Executed At",
+            "type": "string"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "overall": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overall"
+          }
+        },
+        "required": [
+          "executed_at",
+          "checked",
+          "failed",
+          "overall"
+        ],
+        "title": "QualityHistory",
+        "type": "object"
+      },
+      "QualityIssue": {
+        "properties": {
+          "game_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Game Date"
+          },
+          "record_key": {
+            "title": "Record Key",
+            "type": "string"
+          },
+          "rule_id": {
+            "title": "Rule Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_id",
+          "game_date",
+          "record_key"
+        ],
+        "title": "QualityIssue",
+        "type": "object"
+      },
+      "QualityOverview": {
+        "properties": {
+          "anomalies": {
+            "title": "Anomalies",
+            "type": "object"
+          },
+          "dimensions": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Dimensions",
+            "type": "object"
+          },
+          "executed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Executed At"
+          },
+          "league": {
+            "title": "League",
+            "type": "string"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "missing": {
+            "items": {
+              "type": "object"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "months": {
+            "items": {
+              "type": "object"
+            },
+            "title": "Months",
+            "type": "array"
+          },
+          "overall": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overall"
+          },
+          "seasons": {
+            "items": {
+              "type": "object"
+            },
+            "title": "Seasons",
+            "type": "array"
+          },
+          "teams": {
+            "items": {
+              "type": "object"
+            },
+            "title": "Teams",
+            "type": "array"
+          },
+          "totals": {
+            "title": "Totals",
+            "type": "object"
+          }
+        },
+        "required": [
+          "league",
+          "executed_at",
+          "totals",
+          "seasons",
+          "months",
+          "teams",
+          "missing",
+          "anomalies",
+          "dimensions",
+          "overall",
+          "method"
+        ],
+        "title": "QualityOverview",
+        "type": "object"
+      },
+      "QualityResult": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "cause": {
+            "title": "Cause",
+            "type": "string"
+          },
+          "checked": {
+            "title": "Checked",
+            "type": "integer"
+          },
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "executed_at": {
+            "title": "Executed At",
+            "type": "string"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "failure_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Pct"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rule_id": {
+            "title": "Rule Id",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_id",
+          "dimension",
+          "name",
+          "target",
+          "severity",
+          "cause",
+          "action",
+          "checked",
+          "failed",
+          "failure_pct",
+          "status",
+          "executed_at"
+        ],
+        "title": "QualityResult",
+        "type": "object"
+      },
+      "QualityRule": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "cause": {
+            "title": "Cause",
+            "type": "string"
+          },
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rule_id": {
+            "title": "Rule Id",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_id",
+          "dimension",
+          "name",
+          "target",
+          "severity",
+          "cause",
+          "action"
+        ],
+        "title": "QualityRule",
+        "type": "object"
+      },
       "Reconstructed": {
         "properties": {
           "acceleration_mps2": {
@@ -1809,6 +2489,136 @@
           "rule_name"
         ],
         "title": "Rejection",
+        "type": "object"
+      },
+      "Report": {
+        "properties": {
+          "comments": {
+            "items": {
+              "$ref": "#/components/schemas/Comment"
+            },
+            "title": "Comments",
+            "type": "array"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "title": "Kpis",
+            "type": "array"
+          },
+          "league": {
+            "title": "League",
+            "type": "object"
+          },
+          "locations": {
+            "title": "Locations",
+            "type": "object"
+          },
+          "movement": {
+            "items": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Movement",
+            "type": "array"
+          },
+          "performance": {
+            "items": {
+              "type": "object"
+            },
+            "title": "Performance",
+            "type": "array"
+          },
+          "player": {
+            "title": "Player",
+            "type": "object"
+          },
+          "season": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Season"
+          },
+          "situations": {
+            "title": "Situations",
+            "type": "object"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "thresholds": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Thresholds",
+            "type": "object"
+          },
+          "trend": {
+            "items": {
+              "type": "object"
+            },
+            "title": "Trend",
+            "type": "array"
+          },
+          "types": {
+            "items": {
+              "type": "object"
+            },
+            "title": "Types",
+            "type": "array"
+          },
+          "velocity": {
+            "additionalProperties": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "title": "Velocity",
+            "type": "object"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "source",
+          "season",
+          "player",
+          "kpis",
+          "types",
+          "locations",
+          "situations",
+          "performance",
+          "velocity",
+          "movement",
+          "trend",
+          "league",
+          "comments",
+          "thresholds"
+        ],
+        "title": "Report",
         "type": "object"
       },
       "Run": {
@@ -2004,6 +2814,19 @@
         "title": "SeasonSummary",
         "type": "object"
       },
+      "Section": {
+        "properties": {
+          "data": {
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Section",
+        "type": "object"
+      },
       "SourceCapabilities": {
         "properties": {
           "artifact_revision": {
@@ -2138,6 +2961,230 @@
           "trajectory"
         ],
         "title": "TrajectoryReply",
+        "type": "object"
+      },
+      "TunnelGroup": {
+        "properties": {
+          "avg_velocity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Velocity"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "pitches": {
+            "items": {
+              "type": "object"
+            },
+            "title": "Pitches",
+            "type": "array"
+          },
+          "representative": {
+            "title": "Representative",
+            "type": "object"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "count",
+          "avg_velocity",
+          "representative",
+          "pitches"
+        ],
+        "title": "TunnelGroup",
+        "type": "object"
+      },
+      "TunnelPair": {
+        "properties": {
+          "first": {
+            "title": "First",
+            "type": "string"
+          },
+          "flight_time_difference_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flight Time Difference Ms"
+          },
+          "plate_distance_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plate Distance Cm"
+          },
+          "release_distance_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Distance Cm"
+          },
+          "second": {
+            "title": "Second",
+            "type": "string"
+          },
+          "separation_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Separation Cm"
+          },
+          "tunnel_distance_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tunnel Distance Cm"
+          },
+          "velocity_difference_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Velocity Difference Kmh"
+          }
+        },
+        "required": [
+          "first",
+          "second",
+          "release_distance_cm",
+          "tunnel_distance_cm",
+          "plate_distance_cm",
+          "separation_cm",
+          "velocity_difference_kmh",
+          "flight_time_difference_ms"
+        ],
+        "title": "TunnelPair",
+        "type": "object"
+      },
+      "Tunneling": {
+        "properties": {
+          "depth_m": {
+            "title": "Depth M",
+            "type": "number"
+          },
+          "excluded": {
+            "title": "Excluded",
+            "type": "integer"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/TunnelGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/TunnelPair"
+            },
+            "title": "Pairs",
+            "type": "array"
+          },
+          "plane_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plane M"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "depth_m",
+          "plane_m",
+          "groups",
+          "pairs",
+          "excluded",
+          "reason"
+        ],
+        "title": "Tunneling",
+        "type": "object"
+      },
+      "TypeCount": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "trajectory_count": {
+            "title": "Trajectory Count",
+            "type": "integer"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "count",
+          "trajectory_count"
+        ],
+        "title": "TypeCount",
         "type": "object"
       },
       "Unavailable": {
@@ -3753,6 +4800,105 @@
         ]
       }
     },
+    "/api/v1/players/search": {
+      "get": {
+        "operationId": "search_api_v1_players_search_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "schema": {
+              "maximum": 9998,
+              "minimum": 1871,
+              "title": "Season",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 120,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "team",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Team"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_PitcherHit_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search",
+        "tags": [
+          "scouting"
+        ]
+      }
+    },
     "/api/v1/players/{player_id}": {
       "get": {
         "operationId": "get_player_api_v1_players__player_id__get",
@@ -4034,6 +5180,164 @@
         ]
       }
     },
+    "/api/v1/players/{player_id}/performance-trend": {
+      "get": {
+        "operationId": "performance_api_v1_players__player_id__performance_trend_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "title": "Player Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "schema": {
+              "maximum": 9998,
+              "minimum": 1871,
+              "title": "Season",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Section"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Performance",
+        "tags": [
+          "scouting"
+        ]
+      }
+    },
+    "/api/v1/players/{player_id}/pitch-location": {
+      "get": {
+        "operationId": "location_api_v1_players__player_id__pitch_location_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "title": "Player Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "schema": {
+              "maximum": 9998,
+              "minimum": 1871,
+              "title": "Season",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Section"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Location",
+        "tags": [
+          "scouting"
+        ]
+      }
+    },
     "/api/v1/players/{player_id}/pitch-summary": {
       "get": {
         "operationId": "pitch_summary_api_v1_players__player_id__pitch_summary_get",
@@ -4133,6 +5437,743 @@
         "summary": "Pitch Summary",
         "tags": [
           "players"
+        ]
+      }
+    },
+    "/api/v1/players/{player_id}/pitch-types": {
+      "get": {
+        "operationId": "types_api_v1_players__player_id__pitch_types_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "title": "Player Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "schema": {
+              "maximum": 9998,
+              "minimum": 1871,
+              "title": "Season",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_TypeCount_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Types",
+        "tags": [
+          "scouting"
+        ]
+      }
+    },
+    "/api/v1/players/{player_id}/scouting-report": {
+      "get": {
+        "operationId": "scouting_api_v1_players__player_id__scouting_report_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "title": "Player Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "schema": {
+              "maximum": 9998,
+              "minimum": 1871,
+              "title": "Season",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Scouting",
+        "tags": [
+          "scouting"
+        ]
+      }
+    },
+    "/api/v1/players/{player_id}/situational-stats": {
+      "get": {
+        "operationId": "situational_api_v1_players__player_id__situational_stats_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "title": "Player Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "schema": {
+              "maximum": 9998,
+              "minimum": 1871,
+              "title": "Season",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Section"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Situational",
+        "tags": [
+          "scouting"
+        ]
+      }
+    },
+    "/api/v1/players/{player_id}/tunneling": {
+      "get": {
+        "operationId": "tunnel_api_v1_players__player_id__tunneling_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "title": "Player Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "schema": {
+              "maximum": 9998,
+              "minimum": 1871,
+              "title": "Season",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          },
+          {
+            "description": "쉼표로 구분한 구종 코드 최대 4개. 비우면 전체",
+            "in": "query",
+            "name": "types",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "쉼표로 구분한 구종 코드 최대 4개. 비우면 전체",
+              "maxLength": 40,
+              "title": "Types",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "depth_m",
+            "required": false,
+            "schema": {
+              "default": 7.25424,
+              "exclusiveMinimum": 0.5,
+              "maximum": 15.0,
+              "title": "Depth M",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sample",
+            "required": false,
+            "schema": {
+              "default": 400,
+              "maximum": 400,
+              "minimum": 1,
+              "title": "Sample",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tunneling"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tunnel",
+        "tags": [
+          "scouting"
+        ]
+      }
+    },
+    "/api/v1/quality/history": {
+      "get": {
+        "operationId": "history_api_v1_quality_history_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_QualityHistory_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History",
+        "tags": [
+          "quality"
+        ]
+      }
+    },
+    "/api/v1/quality/issues": {
+      "get": {
+        "operationId": "issues_api_v1_quality_issues_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "rule_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Rule Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_QualityIssue_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Issues",
+        "tags": [
+          "quality"
+        ]
+      }
+    },
+    "/api/v1/quality/overview": {
+      "get": {
+        "operationId": "overview_api_v1_quality_overview_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityOverview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Overview",
+        "tags": [
+          "quality"
+        ]
+      }
+    },
+    "/api/v1/quality/pipeline": {
+      "get": {
+        "description": "Latest recorded run per stage. A stage without a record stays unrecorded.",
+        "operationId": "pipeline_api_v1_quality_pipeline_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_PipelineStage_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Pipeline",
+        "tags": [
+          "quality"
+        ]
+      }
+    },
+    "/api/v1/quality/results": {
+      "get": {
+        "operationId": "results_api_v1_quality_results_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "league",
+            "required": false,
+            "schema": {
+              "default": "KBO",
+              "enum": [
+                "KBO",
+                "MLB"
+              ],
+              "title": "League",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dimension",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "completeness",
+                    "uniqueness",
+                    "validity",
+                    "consistency",
+                    "freshness"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dimension"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pass",
+                    "warn",
+                    "fail",
+                    "not_applicable"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_QualityResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Results",
+        "tags": [
+          "quality"
+        ]
+      }
+    },
+    "/api/v1/quality/rules": {
+      "get": {
+        "operationId": "rules_api_v1_quality_rules_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_QualityRule_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Rules",
+        "tags": [
+          "quality"
         ]
       }
     },

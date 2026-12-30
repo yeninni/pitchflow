@@ -9,7 +9,7 @@ PITCHFLOW는 두 사람이 공동 개발하는 야구 트래킹 데이터 엔지
 - **검증 기록** · [KBO 적재 및 측정 결과](docs/kbo_results.md), [출처·이용 권한](docs/source_audit.md), [MLB 비파괴 마이그레이션](docs/migration_plan.md)
 
 - `etl/` · 날짜별 CSV, 원본 Parquet, 품질 검증, 오류 격리, UPSERT 및 이력
-- `backend/` · PostgreSQL Alembic 마이그레이션, FastAPI 조회 경로 19개
+- `backend/` · PostgreSQL Alembic 마이그레이션, FastAPI 조회 경로 40개
 - `contracts/` · 두 팀원이 공유하는 OpenAPI 3.1 계약
 - `frontend/` · KBO 기본 선택, MLB 전환, 시즌·구단·투수 및 벡터 분석
 - `tests/` · 합성 fixture를 사용하는 테스트와 별도 실데이터 정합성 테스트
@@ -66,6 +66,16 @@ python -m etl.run --start 2025-04-01 --end 2025-04-07
 
 공식 내보내기를 수집 경계로 사용하고 파일 적재부터 자동화합니다. MLB 이용약관의 자동 스크립트 수집 제한을 확인해 라이브 pybaseball 수집과 네트워크 재시도는 이번 단계에서 실행하지 않았습니다. 원본 파일과 로컬 로그는 `data/`에 보관하며 Git에서 제외합니다. [MLB Terms of Use](https://www.mlb.com/official-information/terms-of-use)
 
+## 분석과 품질 검증
+
+Pitch Lab(`#/pitch-lab`), Scouting Report(`#/scouting`), Data Quality(`#/quality`)는 로컬에서 DB를, 공개 사이트에서 생성된 정적 파일을 읽습니다.
+
+```bash
+alembic upgrade head
+python -m etl.quality --league KBO   # 품질 규칙 18개 실행과 결과 저장
+python -m etl.export_analysis        # frontend/public/data 재생성
+```
+
 ## 테스트
 
 ```bash
@@ -73,7 +83,9 @@ make contract
 python -m pytest -q
 RUN_DB_TESTS=1 python -m pytest -q
 RUN_DB_TESTS=1 STATCAST_REAL_DIR=data/inbox   KBO_REAL_DIR=data/kbo/hf-e2cd82b064902a4d42de128de6bf9043e62c6d80 python -m pytest -q
+npm --prefix frontend test
 npm --prefix frontend run build
+PITCHFLOW_PUBLIC_URL=http://127.0.0.1:3001/pitchflow/ npm --prefix frontend run test:analysis
 ```
 
 로컬 API와 React가 실행 중이고 실제 CSV가 적재된 환경에서는 브라우저 대조도 실행할 수 있습니다.
@@ -92,6 +104,7 @@ DB 테스트는 임시 PostgreSQL 스키마를 생성해 합성 fixture를 격�
 
 - [프로젝트 명세](PROJECT_SPEC.md) · [팀 협업](docs/collaboration.md) · [API 계약 사용법](docs/api_contract.md)
 - [실행 및 테스트 기록](docs/development_log.md) · [측정 기록](docs/benchmark.md)
+- [투구 터널링](docs/pitch_tunneling.md) · [전력분석 보고서](docs/scouting_report.md) · [데이터 품질](docs/data_quality.md) · [ETL 단계](docs/etl_pipeline.md) · [배포](docs/deployment.md) · [작업 현황](TASKS.md)
 - [아키텍처](docs/architecture.md) · [데이터 사전](docs/data_dictionary.md) · [ERD](docs/erd.md)
 
 

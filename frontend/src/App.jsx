@@ -15,7 +15,13 @@ import "./styles.css";
 
 const Icon = ({ children }) => <svg className="nav-icon" viewBox="0 0 20 20" fill="none"
   stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>;
+const PitchLab = lazy(() => import("./pages/PitchLab.jsx"));
+const ScoutingReport = lazy(() => import("./pages/ScoutingReport.jsx"));
+const QualityCenter = lazy(() => import("./pages/QualityCenter.jsx"));
 const icons = {
+  lab: <Icon><path d="M3 5c5 0 7 3 14 1M3 9.5c5 0 8 .5 14 5.5" /><path d="M10.5 3v14" strokeDasharray="1.6 2" /></Icon>,
+  report: <Icon><path d="M5 2.8h7l3.4 3.4v11H5z" /><path d="M7.8 13.6v-2.4M10.2 13.6V9M12.6 13.6v-3.4" /></Icon>,
+  quality: <Icon><path d="M10 2.6 16 5v4.6c0 3.8-2.6 6.4-6 7.8-3.4-1.4-6-4-6-7.8V5z" /><path d="m7.3 9.8 2 2 3.5-3.8" /></Icon>,
   overview: <Icon><rect x="3" y="3" width="5.6" height="5.6" rx="1.4" /><rect x="11.4" y="3" width="5.6" height="5.6" rx="1.4" /><rect x="3" y="11.4" width="5.6" height="5.6" rx="1.4" /><rect x="11.4" y="11.4" width="5.6" height="5.6" rx="1.4" /></Icon>,
   players: <Icon><circle cx="10" cy="6.8" r="3.1" /><path d="M4 16.4c.9-2.7 3.2-4.2 6-4.2s5.1 1.5 6 4.2" /></Icon>,
   tracking: <Icon><path d="M3 14.5c2.4 0 3.4-6.8 6.3-6.8 2.8 0 2.8 5.2 5.2 5.2 1.2 0 1.9-1.6 2.5-3.4" /><circle cx="9.3" cy="7.8" r="1.1" fill="currentColor" stroke="none" /></Icon>,
@@ -28,13 +34,17 @@ const pages = [
   ["/", "Overview", "overview", Overview],
   ["/players", "Player Lab", "players", PlayerLab],
   ["/tracking", "Pitch Tracking", "tracking", Tracking],
+  ["/pitch-lab", "Pitch Lab", "lab", PitchLab],
+  ["/scouting", "Scouting Report", "report", ScoutingReport],
   ["/matchup", "Matchup", "matchup", Matchup],
   ["/games", "Game Analysis", "games", Games],
   ["/data", "Data Engineering", "data", DataEngineering],
+  ["/quality", "Data Quality", "quality", QualityCenter],
 ];
 const PublicKboDirectory = lazy(() => import("./pages/PublicKboDirectory.jsx"));
 const PublicKboPlayers = lazy(() => import("./pages/PublicKboPlayers.jsx"));
 const CollegePortfolio = lazy(() => import("./pages/CollegePortfolio.jsx"));
+const analysisPaths = new Set(["/pitch-lab", "/scouting", "/quality"]);
 const isSnapshot = import.meta.env.VITE_DATA_MODE === "snapshot";
 
 async function getSnapshot(signal) {
@@ -114,7 +124,9 @@ export default function App() {
         </div>
       </aside>
       <main key={`${league}:${path}`} id="main-content">
-        {isSnapshot && league === "KBO" && path === "/players" ?
+        {isSnapshot && analysisPaths.has(path) ? <Suspense fallback={<p className="state" role="status">분석 화면을 불러오는 중…</p>}>
+          <Page {...{ league, setFilters, link }} params={route.params} />
+        </Suspense> : isSnapshot && league === "KBO" && path === "/players" ?
           <Suspense fallback={<p className="state">KBO 선수 정보를 불러오는 중…</p>}>
             <PublicKboDirectory params={route.params} setFilters={setFilters}>
               {import.meta.env.VITE_KBO_AGGREGATES === "1" &&
@@ -133,7 +145,8 @@ export default function App() {
           if (!items.length) return <p className="state">{league}에 적재된 경기 데이터가 없습니다.</p>;
           const requested = route.params.get("season");
           const season = items.some((row) => String(row.season) === requested) ? requested : String(items[0].season);
-          return <Page {...{ league, season, setFilters, link }} catalog={items} params={route.params} />;
+          return <Suspense fallback={<p className="state" role="status">분석 화면을 불러오는 중…</p>}>
+            <Page {...{ league, season, setFilters, link }} catalog={items} params={route.params} /></Suspense>;
         }}</Result>}
       </main>
     </div>

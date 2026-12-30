@@ -140,7 +140,7 @@ function makeBaseball(scene) {
   return ball;
 }
 
-export function createFlightScene(canvas, context, tracks, positionAt) {
+export function createFlightScene(canvas, context, tracks) {
   const renderer = new WebGLRenderer({ canvas, context });
   renderer.setClearColor(0x9ad8ff);
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -155,7 +155,16 @@ export function createFlightScene(canvas, context, tracks, positionAt) {
   strikeZone(scene, tracks.find(({ zone: [low, high], plane }) =>
     Number.isFinite(low) && Number.isFinite(high) && Number.isFinite(plane) && high > low));
 
-  const balls = tracks.map((track) => {
+  for (const track of tracks.filter((item) => item.faint)) {
+    const geometry = new BufferGeometry().setFromPoints(track.points.map(({ x_m, y_m, z_m }) => vector([x_m, y_m, z_m])));
+    scene.add(new Line(geometry, new LineBasicMaterial({ color: track.color, transparent: true, opacity: 0.38, fog: false })));
+  }
+  const solid = tracks.filter((item) => !item.faint);
+  const gate = new Mesh(new BoxGeometry(2.4, 2.4, 0.02), new MeshBasicMaterial({ color: 0xffc531, transparent: true, opacity: 0.24, depthWrite: false, fog: false }));
+  const gateEdge = new LineSegments(new EdgesGeometry(gate.geometry), new LineBasicMaterial({ color: 0xdc2f28, fog: false }));
+  gate.visible = gateEdge.visible = false;
+  scene.add(gate, gateEdge);
+  const balls = solid.map((track) => {
     const points = track.points.map(({ x_m, y_m, z_m }) => vector([x_m, y_m, z_m]));
     const path = new CatmullRomCurve3(points);
     scene.add(new Mesh(new TubeGeometry(path, 40, 0.043, 6),
@@ -170,7 +179,7 @@ export function createFlightScene(canvas, context, tracks, positionAt) {
   const cameraOffset = new Vector3();
   let oldWidth, oldHeight;
   return {
-    draw(settings, time) {
+    draw(settings, time, { positionAt, marker }) {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       if (!width || !height) return;
@@ -181,12 +190,23 @@ export function createFlightScene(canvas, context, tracks, positionAt) {
         oldWidth = width;
         oldHeight = height;
       }
+      gate.visible = gateEdge.visible = marker != null;
+      if (marker != null) for (const part of [gate, gateEdge]) part.position.set(0, 1.25, marker);
+      if (settings.eye) {
+        camera.position.fromArray(settings.eye);
+        camera.fov = 48;
+        camera.zoom = settings.zoom * Math.min(1, camera.aspect);
+        camera.updateProjectionMatrix();
+        camera.lookAt(...settings.target);
+      } else {
+      if (camera.fov !== 40 || camera.zoom !== 1) { camera.fov = 40; camera.zoom = 1; camera.updateProjectionMatrix(); }
       const radius = 26 * Math.max(1, 1.08 / camera.aspect) / settings.zoom;
       cameraOffset.setFromSphericalCoords(radius, settings.phi, settings.theta);
       camera.position.copy(target).add(cameraOffset);
       camera.lookAt(target);
+      }
       balls.forEach((ball, i) => {
-        const [x, depth, height] = positionAt(tracks[i], time);
+        const [x, depth, height] = positionAt(solid[i], time);
         ball.position.set(-x, height, depth);
         ball.rotation.set(time * 12, time * 18, time * 8 + i);
       });
