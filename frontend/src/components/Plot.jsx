@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
-export const mint = "#1668c7";
-export const chartMuted = "#a9bedb";
-export const chartLow = "#e8f0fb";
-export const chartText = "#46566b";
-export const grid = "#e6ebf2";
-const axisStyle = { gridcolor: grid, zerolinecolor: "#c9d6e6", linecolor: "#dfe6ef", tickfont: { color: chartText, size: 11 } };
-const axisTitle = (text) => ({ text, font: { size: 12, color: "#5c6b7e" }, standoff: 10 });
+export const mint = "#2a5485";
+export const chartMuted = "#bfd0e3";
+export const chartLow = "#f4f6f9";
+export const chartText = "#52617a";
+export const grid = "#e6eaf1";
+const axisStyle = { gridcolor: grid, zerolinecolor: "#c8d2e0", linecolor: "#dde3ec", tickfont: { color: chartText, size: 11 } };
+const axisTitle = (text) => ({ text, font: { size: 12, color: "#516075" }, standoff: 10 });
 const size = { l: 48, r: 14, t: 14, b: 42 };
 let plotlyPromise;
 const loadPlotly = () => (plotlyPromise ??= import("plotly.js-dist-min").then((module) => module.default ?? module));
@@ -24,9 +24,9 @@ export function Plot({ data, layout, label, onPick, plotRef, className = "" }) {
       if (plotRef) plotRef.current = { Plotly, node };
       return Plotly.react(node, data, {
         paper_bgcolor: "#ffffff", plot_bgcolor: "#ffffff", autosize: true,
-        font: { color: chartText, family: "SUIT, Pretendard, system-ui", size: 11.5 },
-        margin: size, hoverlabel: { bgcolor: "#ffffff", bordercolor: "#d5deea", font: { color: "#0f1f33", family: "SUIT, Pretendard, system-ui", size: 12 } },
-        legend: { orientation: "h", y: -0.2, font: { size: 11.5, color: "#46566b" } }, ...layout,
+        font: { color: chartText, family: "S-Core Dream, SUIT, Pretendard, system-ui", size: 11.5 },
+        margin: size, hoverlabel: { bgcolor: "#ffffff", bordercolor: "#c2ccda", font: { color: "#162235", family: "S-Core Dream, SUIT, Pretendard, system-ui", size: 12 } },
+        legend: { orientation: "h", y: -0.2, font: { size: 11.5, color: "#52617a" } }, ...layout,
         xaxis: { ...axisStyle, ...layout.xaxis }, yaxis: { ...axisStyle, ...layout.yaxis },
       }, { displayModeBar: false, responsive: true, scrollZoom: Boolean(layout.scene) }).then(() => {
         if (!active) return;

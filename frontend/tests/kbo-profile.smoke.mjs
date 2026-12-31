@@ -16,9 +16,9 @@ try {
     await page.goto(base);
     await page.getByRole("link", { name: "KBO 선수 검색", exact: true }).click();
     const search = page.getByRole("searchbox", { name: "선수 이름 또는 구단" });
-    await page.getByText("검색 결과 5명 · 공개 표본 5명", { exact: true }).waitFor();
+    await page.getByText("검색 결과 14명 · 공개 표본 14명", { exact: true }).waitFor();
     await search.fill("두산");
-    await page.getByText("검색 결과 3명 · 공개 표본 5명", { exact: true }).waitFor();
+    await page.getByText("검색 결과 3명 · 공개 표본 14명", { exact: true }).waitFor();
     await page.getByRole("button", { name: "이영하 · 두산 베어스", exact: true }).click();
     await page.getByRole("heading", { name: "이영하", exact: true }).waitFor();
     await search.fill("원태인");
@@ -26,6 +26,14 @@ try {
     await page.getByRole("heading", { name: "원태인", exact: true }).waitFor();
     const won = page.getByRole("row").filter({ has: page.getByRole("rowheader", { name: "2026", exact: true }) });
     assert.deepEqual(await won.getByRole("cell").allTextContents(), ["26", "7", "9", "4.52", "145 1/3", "117"]);
+    for (const team of ["두산", "삼성", "LG", "KT", "키움", "한화", "NC", "롯데", "KIA", "SSG"]) {
+      await search.fill(team);
+      await page.locator(".directory-chips button").first().waitFor();
+    }
+    await search.fill("소형준");
+    await page.getByRole("heading", { name: "소형준", exact: true }).waitFor();
+    const so = page.getByRole("row").filter({ has: page.getByRole("rowheader", { name: "2021", exact: true }) });
+    assert.deepEqual(await so.getByRole("cell").allTextContents(), ["24", "7", "7", "4.16", "119", "85"]);
     await search.fill("이름 없음");
     await page.getByText("공개 표본에서 일치하는 선수를 찾지 못했습니다.", { exact: true }).waitFor();
     assert.equal(await page.getByRole("heading", { name: "곽빈", exact: true }).count(), 0);

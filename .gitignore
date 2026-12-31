@@ -11,6 +11,8 @@ __pycache__/
 # 데이터 (원본·중간 산출물 커밋 금지)
 data/
 !data/.gitkeep
+# 공개 라이선스 자료와 집계로 생성한 정적 분석 파일
+!frontend/public/data/
 
 # 로그·캐시
 *.log

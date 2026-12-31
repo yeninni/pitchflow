@@ -29,9 +29,12 @@ if [[ -n "${PITCHFLOW_KBO_AGGREGATES:-}" ]]; then
 fi
 PAGES_BASE="${PAGES_BASE:-/pitchflow/}" VITE_KBO_AGGREGATES="$kbo_aggregates" VITE_DATA_MODE=snapshot npm --prefix "$repo/frontend" run build -- --outDir "$output"
 mkdir "$output/third-party-licenses"
-for package in react react-dom scheduler plotly.js-dist-min three; do
+for package in react react-dom scheduler plotly.js-dist-min three jspdf; do
   cp "$repo/frontend/node_modules/$package/LICENSE" "$output/third-party-licenses/$package.txt"
 done
+if [[ -f "$repo/frontend/src/assets/fonts/S-CoreDream-LICENSE.txt" ]]; then
+  cp "$repo/frontend/src/assets/fonts/S-CoreDream-LICENSE.txt" "$output/third-party-licenses/S-CoreDream.txt"
+fi
 if [[ -f "$repo/frontend/src/assets/fonts/SUIT-LICENSE.txt" ]]; then
   cp "$repo/frontend/src/assets/fonts/SUIT-LICENSE.txt" "$output/third-party-licenses/SUIT.txt"
 fi

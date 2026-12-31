@@ -8,7 +8,7 @@ import rawCoverage from "../measurements/kbo-raw-coverage.json";
 const fields = [["pitch_type", "구종"], ["velocity", "구속"], ["spin", "회전수"], ["plate", "플레이트 위치"],
   ["release", "릴리스/추적 위치"], ["vectors", "속도·가속도 벡터"]];
 const statusLabel = { success: "성공", failed: "실패", empty: "빈 결과", running: "실행 중" };
-const statusColor = { success: mint, failed: "#b34051", empty: "#6e8498", running: "#a86a22" };
+const statusColor = { success: mint, failed: "#b43a32", empty: "#6e8498", running: "#9a6a24" };
 const dateFormat = (value) => value ? new Date(value).toLocaleString("ko-KR", { timeZone: "UTC" }) : "—";
 
 export default function DataEngineering({ league, params, setFilters }) {
@@ -26,7 +26,7 @@ export default function DataEngineering({ league, params, setFilters }) {
   const otherLeague = league === "KBO" ? "MLB" : "KBO";
   const other = useRequest(`${otherLeague}:${start}:${end}`, (signal) => api.dataHealth({ league: otherLeague, start, end }, signal));
   return <>
-    <Heading eyebrow={`${league} · Data Engineering`} title="Data Engineering">{league} · 수집 출처, 검증 규칙, 적재 이력</Heading>
+    <Heading title="Data Engineering">{league} · 수집 출처, 검증 규칙, 적재 이력</Heading>
     <div className="filters">
       <label className="field"><span>시작일</span><input type="date" value={start} onChange={(event) => setFilters({ start: event.target.value, p: "", run: "" })} /></label>
       <label className="field"><span>종료일</span><input type="date" value={end} onChange={(event) => setFilters({ end: event.target.value, p: "", run: "" })} /></label>
@@ -68,7 +68,7 @@ export default function DataEngineering({ league, params, setFilters }) {
               return <Plot label="ETL 실행 처리량과 시간" data={[
                 { type: "bar", name: "수집 행", x: ordered.map((r) => String(r.run_id)), y: ordered.map((r) => r.fetched_count), marker: { color: mint } },
                 { type: "scatter", name: "시간", mode: "lines+markers", x: ordered.map((r) => String(r.run_id)), y: ordered.map((r) => r.duration_seconds),
-                  yaxis: "y2", line: { color: "#ac6921" } },
+                  yaxis: "y2", line: { color: "#a3742a" } },
               ]} layout={{ ...axes("실행 ID", "원본 행"), margin: { l: 55, r: 50, t: 12, b: 49 }, xaxis: { type: "category", title: "실행 ID" },
                 yaxis2: { title: "초", overlaying: "y", side: "right", showgrid: false } }} />;
             }}</Result>

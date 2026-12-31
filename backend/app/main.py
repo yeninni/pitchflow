@@ -6,7 +6,7 @@ from starlette.responses import JSONResponse
 
 from .config import get_settings
 
-from .routers import analytics, games, health, overview, pipeline, players, ui
+from .routers import analytics, games, health, overview, pipeline, players, quality, scouting, ui
 
 app = FastAPI(
     title="PITCHFLOW API",
@@ -30,8 +30,10 @@ if settings.public_ui_only:
 
 app.include_router(health.router, prefix="/api/v1", tags=["health"])
 app.include_router(overview.router, prefix="/api/v1", tags=["overview"])
+app.include_router(scouting.router, prefix="/api/v1", tags=["scouting"])
 app.include_router(players.router, prefix="/api/v1", tags=["players"])
 app.include_router(games.router, prefix="/api/v1", tags=["games"])
 app.include_router(pipeline.router, prefix="/api/v1", tags=["pipeline"])
 app.include_router(analytics.router, prefix="/api/v1", tags=["analytics"])
 app.include_router(ui.router, prefix="/api/v1", tags=["ui"])
+app.include_router(quality.router, prefix="/api/v1", tags=["quality"])

@@ -57,3 +57,18 @@ make contract
 `GET /ui/pitches`는 선택적으로 `team`과 `game_date`를 받아 투구를 경기 당시 수비팀과 날짜로 좁힙니다. `replay_candidate`는 필요한 벡터를 갖춘 후보를 표시하며, 최종 재생 가능 여부는 `GET /pitches/{id}/trajectory`의 `trajectory.status`로 확인합니다. 궤적 응답의 `pitch`에는 `league`, `pitcher_team`, `opponent_team`, `balls`, `strikes`가 추가됐습니다. 확인할 수 없는 값은 `null`입니다. [리플레이 사용법](ui_delivery.md)
 
 `GET /games`의 선택적 `pitcher_id`는 지정된 리그와 날짜 범위에서 해당 투수가 실제 투구한 경기만 반환합니다. `team`을 함께 지정하면 해당 투수가 그 구단의 수비팀으로 등판한 경기만 반환합니다. 두 값을 생략하면 기존 경기 목록과 페이지네이션을 사용합니다.
+
+## 분석과 품질 경로
+
+모든 경로는 읽기 전용이며 `league` 기본값은 KBO입니다. 선수 경로는 `season`이 필수입니다.
+
+| 경로 | 반환 |
+|---|---|
+| `GET /players/search` | 시즌 투수 검색. `q`, `team`, `limit` |
+| `GET /players/{id}/pitch-types` | 구종별 투구 수와 궤적 복원 가능 수 |
+| `GET /players/{id}/tunneling` | 투구, 대표 궤적, 구종 쌍 지표. `types` 최대 4개, `depth_m`, `sample` |
+| `GET /players/{id}/scouting-report` | 보고서 전체 |
+| `GET /players/{id}/pitch-location` | 보고서의 위치 부분 |
+| `GET /players/{id}/situational-stats` | 보고서의 상황 부분 |
+| `GET /players/{id}/performance-trend` | 보고서의 투구 수 구간 부분 |
+| `GET /quality/overview`, `/rules`, `/results`, `/issues`, `/pipeline`, `/history` | 저장된 마지막 품질 검증. 실행 기록이 없으면 404, 단계 기록이 없으면 `unrecorded` |

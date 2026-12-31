@@ -4,14 +4,14 @@ import { callName, groupBy, pitchNames } from "../api/college.js";
 
 const zone = {
   x0: -21.59, x1: 21.59, y0: 46, y1: 107,
-  type: "rect", line: { color: "#1668c7", width: 2, dash: "dot" },
+  type: "rect", line: { color: "#1e3f68", width: 2, dash: "dot" },
 };
 const grid = [
   ...[1, 2].map((i) => ({ type: "line", x0: zone.x0 + (zone.x1 - zone.x0) * i / 3,
     x1: zone.x0 + (zone.x1 - zone.x0) * i / 3, y0: zone.y0, y1: zone.y1 })),
   ...[1, 2].map((i) => ({ type: "line", x0: zone.x0, x1: zone.x1, y0: zone.y0 + (zone.y1 - zone.y0) * i / 3,
     y1: zone.y0 + (zone.y1 - zone.y0) * i / 3 })),
-].map((line) => ({ ...line, line: { color: "#b3c5dc", width: 1, dash: "dot" } }));
+].map((line) => ({ ...line, line: { color: "#7f93b2", width: 1, dash: "dot" } }));
 
 export function MixChart({ rows, comparison, title = "구종별 사용 비율" }) {
   const groups = groupBy(rows, (p) => p.type);
@@ -38,7 +38,7 @@ export function LocationChart({ rows, mode = "density", onReplay, selected, titl
   const heat = {
     type: "histogram2d", x: points.map((p) => p.plate[0]), y: points.map((p) => p.plate[1]),
     xbins: { start: -92, end: 92, size: 8 }, ybins: { start: -8, end: 168, size: 8 },
-    colorscale: [[0, "#f4f8fe"], [.25, "#c6daf4"], [.6, "#5f97dc"], [1, "#0f3f86"]],
+    colorscale: [[0, "#f2f5f9"], [.3, "#b9c9dc"], [.65, "#5c82ab"], [1, "#1e3f68"]],
     showscale: false, hovertemplate: "%{z}구<extra></extra>",
   };
   const dots = (mode === "sequence" ? [[null, points]] : [...byType]).map(([type, pitches]) => ({

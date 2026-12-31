@@ -62,6 +62,7 @@ function CollegeOverview({ data, season, rows, seasonRows, team, setFilters, lin
         <div className="inline"><a className="button primary" href={link("/tracking", linkSet)}>실측 3D 리플레이 열기 <span aria-hidden="true">→</span></a>
           <a className="button" href={link("/players", { season, player: leading?.id })}>선수 분석 열기</a></div>
       </div>
+      <div className="hero-art" aria-hidden="true" />
       <div className="hero-board">
         <span className="hero-label">선택 시즌 · {season}</span>
         <strong>{n(rows.length)} <small>구</small></strong>
@@ -82,7 +83,7 @@ function CollegeOverview({ data, season, rows, seasonRows, team, setFilters, lin
       <Panel title="구단별 구속 비교" className="span-6" note={`${season} · 수비 당시 구단 · 실측값 기준`}>
         <Plot label="구단별 평균 구속" data={[{ type: "bar", x: teams.map((r) => collegeTeam(r.team)),
           y: teams.map((r) => r.average), customdata: teams.map((r) => r.samples),
-          marker: { color: teams.map((r) => r.team === team || !team ? mint : "#a7bac9") },
+          marker: { color: teams.map((r) => r.team === team || !team ? mint : "#bfd0e3") },
           hovertemplate: "%{x} · %{y:.2f} km/h · %{customdata}구<extra></extra>" }]} layout={axes("수비 구단", "평균 구속 (km/h)")}
           onPick={(point) => point && setFilters({ team: teams[point.pointIndex]?.team })} />
       </Panel>
@@ -246,7 +247,7 @@ function CollegeMatchup({ data, season, rows, params, setFilters, link }) {
     <div className="versus-card">
       <div><PlayerSilhouette /><div><small>투수</small><strong>{pitcher ? playerName(pitcher) : "—"}</strong></div></div>
       <span aria-hidden="true">VS</span>
-      <div><PlayerSilhouette /><div><small>타자</small><strong>{batter ? playerName(batter) : "—"}</strong></div></div>
+      <div><PlayerSilhouette role="batter" /><div><small>타자</small><strong>{batter ? playerName(batter) : "—"}</strong></div></div>
     </div>
     <Metrics values={[
       ["맞대결 투구", n(selected.length), `${n(new Set(selected.map((p) => p.game)).size)}경기`],
@@ -458,7 +459,7 @@ function CollegeContent({ data, path, params, setFilters, link, snapshot, title 
   const changeSeason = (value) => setFilters({ season: value, team: null, player: null, compare: null,
     game: null, date: null, batter: null, type: null });
   return <>
-    <Heading eyebrow={`대학 야구 · ${title}`} title={title} actions={path !== "/tracking" && path !== "/data" &&
+    <Heading title={title} actions={path !== "/tracking" && path !== "/data" &&
       <Select label="시즌" value={season} onChange={changeSeason}>
         {seasons.map((value) => <option key={value}>{value}</option>)}
       </Select>}>
