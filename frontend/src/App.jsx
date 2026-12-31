@@ -102,7 +102,7 @@ export default function App() {
         <button className="mobile-menu" aria-label="☰ 메뉴" aria-expanded={menuOpen} aria-controls="page-navigation"
           onClick={() => setMenuOpen(!menuOpen)}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" /></svg>메뉴</button>
         <a href={link("/")} className="brand">
-          <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffffff" /><path d="M7.2 5.9c4 5.6 4 14.6 0 20.2M24.8 5.9c-4 5.6-4 14.6 0 20.2" fill="none" stroke="#e8322c" strokeWidth="2.1" strokeLinecap="round" /></svg></span>
+          <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffffff" /><path d="M7.2 5.9c4 5.6 4 14.6 0 20.2M24.8 5.9c-4 5.6-4 14.6 0 20.2" fill="none" stroke="#b43a32" strokeWidth="2.1" strokeLinecap="round" /></svg></span>
           <span className="brand-name">PITCHFLOW</span>
         </a>
         <div className="league-switch" role="group" aria-label="리그">

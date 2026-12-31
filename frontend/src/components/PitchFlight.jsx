@@ -98,17 +98,17 @@ function drawProjection(canvas, tracks, time, projection, marker, positionAt) {
     ctx.setLineDash([]);
   };
   ctx.font = '12px "S-Core Dream", SUIT, system-ui';
-  ctx.fillStyle = "#51617c";
+  ctx.fillStyle = "#516075";
   ctx.fillText("높이 (m)", 12, 18);
   ctx.fillText(front ? "좌우 (m)" : "깊이 (m)", width - 61, height - 7);
   const step = Math.max(1, Math.ceil((zMax - zMin) / 6));
   for (let heightM = zMin; heightM <= zMax; heightM += step) {
-    trace([[0, yMin, heightM], [0, yMax, heightM]], "#cfe0f3");
+    trace([[0, yMin, heightM], [0, yMax, heightM]], "#cbd6e4");
     ctx.fillText(String(heightM), 10, vertical(heightM) + 4);
   }
   const horizontalStep = front ? Math.max(0.5, Math.ceil((yMax - yMin) / 5)) : 5;
   for (let value = front ? yMin : 0; value <= yMax; value += horizontalStep) {
-    trace([[value, value, zMin], [value, value, zMax]], "#cfe0f3");
+    trace([[value, value, zMin], [value, value, zMax]], "#cbd6e4");
     ctx.fillText(String(value), horizontal(value) - 4, height - 17);
   }
   const zoneTrack = tracks.find(({ zone: [low, high] }) => Number.isFinite(low) && Number.isFinite(high) && high > low);
@@ -116,11 +116,11 @@ function drawProjection(canvas, tracks, time, projection, marker, positionAt) {
   if (front && Number.isFinite(low) && Number.isFinite(high)) {
     const half = 0.2159;
     trace([[-half, 0, low], [half, 0, low], [half, 0, high],
-      [-half, 0, high], [-half, 0, low]], "#1f62d0", 1, [3, 3]);
+      [-half, 0, high], [-half, 0, low]], "#2a5485", 1, [3, 3]);
   }
   if (marker && !front) {
-    trace([[0, marker, zMin], [0, marker, zMax]], "#dc2f28", 1.5, [5, 4]);
-    ctx.fillStyle = "#b0231d";
+    trace([[0, marker, zMin], [0, marker, zMax]], "#b43a32", 1.5, [5, 4]);
+    ctx.fillStyle = "#8f2b24";
     ctx.fillText("기준 거리", horizontal(marker) + 4, 34);
   }
   for (const track of tracks.filter((item) => item.faint)) {
@@ -137,7 +137,7 @@ function drawProjection(canvas, tracks, time, projection, marker, positionAt) {
     ctx.fill();
     ctx.strokeStyle = "#ffffff";
     ctx.stroke();
-    ctx.fillStyle = "#51617c";
+    ctx.fillStyle = "#516075";
   }
 }
 

@@ -24,7 +24,7 @@ export function PitcherPicker({ league, season, params, setFilters, children }) 
     const matches = pool.filter((row) => row.player_name.toLowerCase().includes(text) || String(row.player_id).includes(text));
     const reset = { player: null };
     return <>
-      <div className="filters">
+      <div className="filters pitcher-filters">
         {isSnapshot && <Select label="시즌" value={year} onChange={(value) => setFilters({ season: value, ...reset })}>
           {seasons.map((value) => <option key={value}>{value}</option>)}</Select>}
         <Select label="구단" value={team} onChange={(value) => setFilters({ team: value, ...reset })}>

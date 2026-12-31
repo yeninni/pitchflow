@@ -69,7 +69,7 @@ function Locations({ report }) {
     const own = locations[key].filter((p) => p[2] === t.type);
     return { type: "scatter", mode: "markers", name: t.name, x: own.map((p) => p[0]), y: own.map((p) => p[1]), marker: { color: pitchColor(t.type), symbol: pitchSymbol(i), size: 10, line: { color: "#ffffff", width: 1 } } };
   }).filter((t) => t.x.length), layout: { ...axes("좌우 (cm)", "높이 (cm)"), showlegend: true, xaxis: { ...axes("좌우 (cm)", "").xaxis, range: [-75, 75] }, yaxis: { ...axes("", "높이 (cm)").yaxis, range: [0, 170] },
-    shapes: [{ type: "rect", x0: -21.59, x1: 21.59, y0: 46, y1: 107, line: { color: "#dc2f28", width: 2 } }] } }])), [locations, types]);
+    shapes: [{ type: "rect", x0: -21.59, x1: 21.59, y0: 46, y1: 107, line: { color: "#b43a32", width: 2 } }] } }])), [locations, types]);
   return <div className="dashboard-grid">
     <Panel title="위치 히트맵" className="span-6" note="빈도와 성과 비율은 따로 골라 보세요."><ZoneMap {...{ locations, types }} /></Panel>
     {[["whiffs", "헛스윙 위치"], ["hits", "안타 허용 위치"], ["putaways", "삼진을 잡은 마지막 공"]].map(([key, title]) => <Panel key={key} title={title} className="span-6" note={`포수가 본 방향 · ${n(locations[key].length)}구`}>

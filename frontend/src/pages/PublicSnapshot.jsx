@@ -5,12 +5,13 @@ import { Heading, Metrics, Panel, Select, Table, n, percent } from "../component
 export default function PublicSnapshot({ path, title, league, season, setFilters, link, snapshot }) {
   const rows = snapshot.seasons.filter((row) => row.league === league);
   const selected = rows.find((row) => String(row.season) === season);
-  const tag = new Date(snapshot.captured_at).toLocaleString("ko-KR", { timeZone: "UTC" });
+  const captured = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(snapshot.captured_at)).map(({ type, value }) => [type, value]));
+  const tag = `${captured.year}-${captured.month}-${captured.day} ${captured.hour}:${captured.minute}`;
   const capturedDate = new Date(snapshot.captured_at).toISOString().slice(0, 10);
   const runs = snapshot.runs.filter((row) => row.league === league);
   const total = (key) => runs.reduce((sum, row) => sum + (row[key] ?? 0), 0);
   return <>
-    <Heading title={title}>{league} · 공개 스냅샷 · {tag} UTC</Heading>
+    <Heading title={title}>{league} · 공개 스냅샷 · {tag} KST</Heading>
     {path === "/" && league === "KBO" && <div className="quick-grid">
       <section className="portfolio-featured" aria-label="KBO 선수 분석">
         <SpotArt name="search" size={64} />

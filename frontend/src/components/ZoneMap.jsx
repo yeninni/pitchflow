@@ -13,9 +13,9 @@ export function zoneCells(grid, mode, minimum) {
     .map((c) => ({ ...c, value: c.whole ? c.part / c.whole : null, low: mode === "pitches" ? total < minimum : c.whole < minimum }));
   return { total, cells, max: Math.max(0.0001, ...cells.filter((c) => !c.low && c.value != null).map((c) => c.value)) };
 }
-// One blue ramp, light to dark.
+// One slate-blue ramp, light to dark.
 export function zoneShade(share) {
-  const from = [230, 240, 255], to = [23, 63, 143];
+  const from = [233, 239, 246], to = [30, 63, 104];
   return from.map((v, i) => Math.round(v + (to[i] - v) * Math.min(1, Math.max(0, share))));
 }
 
@@ -35,14 +35,14 @@ export function ZoneMap({ locations, types }) {
         const cell = cells.find((c) => c.col === col && c.row === row);
         const share = cell && !cell.low && cell.value != null ? cell.value / max : null;
         const x = col * unit, y = (4 - row) * unit;
-        return <g key={i}><rect x={x + 1} y={y + 1} width={unit - 2} height={unit - 2} rx="4" fill={share == null ? "#f0f3f8" : `rgb(${zoneShade(share)})`} />
-          <text x={x + unit / 2} y={y + unit / 2 + 1} textAnchor="middle" fontSize="13" fontWeight="700" fill={share > .45 ? "#ffffff" : "#1d2b45"}>
+        return <g key={i}><rect x={x + 1} y={y + 1} width={unit - 2} height={unit - 2} rx="4" fill={share == null ? "#eef2f7" : `rgb(${zoneShade(share)})`} />
+          <text x={x + unit / 2} y={y + unit / 2 + 1} textAnchor="middle" fontSize="13" fontWeight="700" fill={share > .45 ? "#ffffff" : "#162235"}>
             {!cell || !cell.whole ? "" : cell.low ? "–" : percent(cell.part, cell.whole, 0)}</text>
-          {cell && cell.whole > 0 && <text x={x + unit / 2} y={y + unit / 2 + 16} textAnchor="middle" fontSize="10" fill={share > .45 ? "#ffffff" : "#1d2b45"}>
+          {cell && cell.whole > 0 && <text x={x + unit / 2} y={y + unit / 2 + 16} textAnchor="middle" fontSize="10" fill={share > .45 ? "#ffffff" : "#162235"}>
             {mode === "pitches" ? `${cell.part}구` : `${cell.part}/${cell.whole}`}</text>}
           <title>{cell ? `${zoneModes[mode].label} ${cell.part}/${cell.whole}` : "투구 없음"}</title></g>;
       })}
-      <rect x={unit} y={unit} width={unit * 3} height={unit * 3} fill="none" stroke="#dc2f28" strokeWidth="2.5" />
+      <rect x={unit} y={unit} width={unit * 3} height={unit * 3} fill="none" stroke="#b43a32" strokeWidth="2.5" />
     </svg>
     <p className="footnote">포수가 본 방향. 빨간 상자는 참고 스트라이크존이며 바깥 칸은 존 밖 전체입니다. {mode === "pitches" ? `표본 ${n(total)}구` : `분모는 ${zoneModes[mode].of}이고, ${locations.min_cell}개보다 적은 칸은 –로 표시합니다.`}
       {total < 60 && <strong> 표본이 적어 경향으로 해석하기 어렵습니다.</strong>}</p>

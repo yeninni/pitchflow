@@ -42,19 +42,19 @@ function drawDiamond(scene) {
   const second = [0, corner * 2];
   const third = [-corner, corner];
   const fairGround = [[-68, -8], [68, -8], [68, 75], [-68, 75]];
-  surface(scene, fairGround, 0x63bf2a, -0.048);
+  surface(scene, fairGround, 0x5e8b63, -0.048);
   for (let depth = -4; depth < 56; depth += 6) {
-    surface(scene, [[-55, depth], [55, depth], [55, depth + 3], [-55, depth + 3]], 0x78d038, -0.044);
+    surface(scene, [[-55, depth], [55, depth], [55, depth + 3], [-55, depth + 3]], 0x6b9a6f, -0.044);
   }
-  surface(scene, [home, first, second, third], 0xff9d5c, -0.031);
+  surface(scene, [home, first, second, third], 0xb58e70, -0.031);
   surface(scene, [[0, 3.7], [corner - 3.3, corner], [0, corner * 2 - 4.8], [-corner + 3.3, corner]],
-    0x6cc52c, -0.025);
-  disc(scene, moundDistance, 2.7, 2.7, -0.016, 0xf08a48);
-  disc(scene, 0, 3.55, 2.82, -0.014, 0xff9d5c);
-  const mound = new Mesh(new CylinderGeometry(1.42, 2.5, 0.24, 56), new MeshStandardMaterial({ color: 0xffa868 }));
+    0x648f66, -0.025);
+  disc(scene, moundDistance, 2.7, 2.7, -0.016, 0xa98160);
+  disc(scene, 0, 3.55, 2.82, -0.014, 0xb58e70);
+  const mound = new Mesh(new CylinderGeometry(1.42, 2.5, 0.24, 56), new MeshStandardMaterial({ color: 0xae8768 }));
   mound.position.set(0, 0.105, moundDistance);
   scene.add(mound);
-  surface(scene, [[-0.305, 18.29], [0.305, 18.29], [0.305, 18.44], [-0.305, 18.44]], 0xf3f4e5, 0.233);
+  surface(scene, [[-0.305, 18.29], [0.305, 18.29], [0.305, 18.44], [-0.305, 18.44]], 0xe7e5d8, 0.233);
   for (const side of [-1, 1]) {
     surface(scene, [[-0.03, 0], [0.03, 0], [side * 46 + 0.03, 46], [side * 46 - 0.03, 46]], 0xffffff, 0.013);
     const box = [[side * 0.39, -0.58], [side * 1.54, -0.58], [side * 1.54, 1.25],
@@ -76,20 +76,20 @@ function drawDiamond(scene) {
   // The wall and stands give side views a horizon without obscuring the pitch.
   const seats = [];
   for (const [x, depth, width] of [[-40, 46, 28], [0, 55, 52], [40, 46, 28]]) {
-    const wall = new Mesh(new BoxGeometry(width, 1.5, .5), new MeshBasicMaterial({ color: 0x2b74dd, fog: false }));
+    const wall = new Mesh(new BoxGeometry(width, 1.5, .5), new MeshBasicMaterial({ color: 0x2c4463, fog: false }));
     wall.position.set(x, .75, depth - 1.2);
-    const cap = new Mesh(new BoxGeometry(width, .22, .56), new MeshBasicMaterial({ color: 0xffc531, fog: false }));
+    const cap = new Mesh(new BoxGeometry(width, .22, .56), new MeshBasicMaterial({ color: 0x4d6e96, fog: false }));
     cap.position.set(x, 1.6, depth - 1.2);
     scene.add(wall, cap);
     for (let row = 0; row < 5; row++) {
-      const stand = new Mesh(new BoxGeometry(width, 1.5 + row * .8, 1.5), new MeshBasicMaterial({ color: 0x3f86e4, fog: false }));
+      const stand = new Mesh(new BoxGeometry(width, 1.5 + row * .8, 1.5), new MeshBasicMaterial({ color: 0x3a567a, fog: false }));
       stand.position.set(x, .75 + row * .4, depth + row * 1.4);
       scene.add(stand);
       for (let seat = -width / 2 + .7; seat < width / 2 - .3; seat += 1.15) seats.push([x + seat, 1.85 + row * .8, depth + row * 1.4]);
     }
   }
-  const shirts = [0xffffff, 0xe8322c, 0xf5cb5c, 0x7fa9d2, 0x1f62d0, 0x37b56a];
-  const hair = [0x2c211d, 0x173f8f, 0x5b3d2c, 0xffffff];
+  const shirts = [0xe6ebf1, 0xa8524a, 0xc4a66a, 0x8fa6bf, 0x3f6591, 0x5d8a6d];
+  const hair = [0x2c211d, 0x2a4a73, 0x5b3d2c, 0xe6ebf1];
   const bodies = new InstancedMesh(new SphereGeometry(.42, 8, 6), new MeshBasicMaterial({ fog: false }), seats.length);
   const heads = new InstancedMesh(new SphereGeometry(.24, 8, 6), new MeshBasicMaterial({ fog: false }), seats.length);
   const place = new Matrix4();
@@ -111,15 +111,15 @@ function strikeZone(scene, track) {
   const center = new Vector3(0, (high + low) / 2, front - plateDepth / 2);
   const volume = new Mesh(shape, new MeshBasicMaterial({ color: 0xffffff, transparent: true,
     opacity: 0.3, depthWrite: false }));
-  const edges = new LineSegments(new EdgesGeometry(shape), new LineBasicMaterial({ color: 0x173f8f }));
+  const edges = new LineSegments(new EdgesGeometry(shape), new LineBasicMaterial({ color: 0x1e3f68 }));
   volume.position.copy(center);
   edges.position.copy(center);
   scene.add(volume, edges);
   for (const fraction of [1 / 3, 2 / 3]) {
     const x = -halfPlate + 2 * halfPlate * fraction;
     const height = low + (high - low) * fraction;
-    line(scene, [[x, front, low], [x, front, high]], 0x173f8f);
-    line(scene, [[-halfPlate, front, height], [halfPlate, front, height]], 0x173f8f);
+    line(scene, [[x, front, low], [x, front, high]], 0x1e3f68);
+    line(scene, [[-halfPlate, front, height], [halfPlate, front, height]], 0x1e3f68);
   }
 }
 
@@ -135,20 +135,20 @@ function makeBaseball(scene) {
       Math.sin(angle) * Math.cos(elevation)).multiplyScalar(radius * 1.004));
   }
   ball.add(new Mesh(new TubeGeometry(new CatmullRomCurve3(nodes, true), 48, 0.011, 5, true),
-    new MeshBasicMaterial({ color: 0xe8322c })));
+    new MeshBasicMaterial({ color: 0xb3443c })));
   scene.add(ball);
   return ball;
 }
 
 export function createFlightScene(canvas, context, tracks) {
   const renderer = new WebGLRenderer({ canvas, context });
-  renderer.setClearColor(0x9ad8ff);
+  renderer.setClearColor(0xcfd9e4);
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const scene = new Scene();
   const camera = new PerspectiveCamera(40, 1, 0.1, 145);
-  scene.fog = new Fog(0x9ad8ff, 42, 105);
-  scene.add(new AmbientLight(0xd9eeff, 1.5));
-  const sun = new DirectionalLight(0xffefd1, 2.5);
+  scene.fog = new Fog(0xcfd9e4, 42, 105);
+  scene.add(new AmbientLight(0xe3eaf3, 1.5));
+  const sun = new DirectionalLight(0xf3efe6, 2.5);
   sun.position.set(-7, 14, 3);
   scene.add(sun);
   drawDiamond(scene);
@@ -160,8 +160,8 @@ export function createFlightScene(canvas, context, tracks) {
     scene.add(new Line(geometry, new LineBasicMaterial({ color: track.color, transparent: true, opacity: 0.38, fog: false })));
   }
   const solid = tracks.filter((item) => !item.faint);
-  const gate = new Mesh(new BoxGeometry(2.4, 2.4, 0.02), new MeshBasicMaterial({ color: 0xffc531, transparent: true, opacity: 0.24, depthWrite: false, fog: false }));
-  const gateEdge = new LineSegments(new EdgesGeometry(gate.geometry), new LineBasicMaterial({ color: 0xdc2f28, fog: false }));
+  const gate = new Mesh(new BoxGeometry(2.4, 2.4, 0.02), new MeshBasicMaterial({ color: 0x8aa4c2, transparent: true, opacity: 0.24, depthWrite: false, fog: false }));
+  const gateEdge = new LineSegments(new EdgesGeometry(gate.geometry), new LineBasicMaterial({ color: 0xb43a32, fog: false }));
   gate.visible = gateEdge.visible = false;
   scene.add(gate, gateEdge);
   const balls = solid.map((track) => {

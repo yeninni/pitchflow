@@ -9,7 +9,7 @@ import { fixed, metricNames, outcomeNames, signed } from "./lab/names.js";
 
 const modes = [["type", "대표 궤적"], ["pitch", "개별 투구"], ["spread", "궤적 분포"], ["single", "한 투구 재생"]];
 const FAINT_LIMIT = 100;
-const pitchShades = ["#e8322c", "#1f62d0", "#37a84f", "#8a5fd6"];
+const pitchShades = ["#b3443c", "#2a5485", "#4f8a63", "#7a63ad"];
 const emptyFilters = { date: "", opponent: "", count: "", inning: "", outcome: "", side: "" };
 const average = (values) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 const distinct = (rows, key) => [...new Set(rows.map(key).filter((value) => value != null && value !== ""))].sort((a, b) => String(a).localeCompare(String(b), "ko", { numeric: true }));
@@ -83,13 +83,13 @@ function Details({ groups, items, plane, depth }) {
     data: pairs.map(([a, b], i) => {
       const points = separationCurve(a, b, plane);
       return { type: "scatter", mode: "lines", name: `${a.label} / ${b.label}`, x: points.map((p) => p.depth / FEET_TO_M), y: points.map((p) => p.gap),
-        line: { width: 2.5, color: ["#1f62d0", "#dc2f28", "#23803a", "#8a5fd6", "#b36b00", "#1d2b45"][i], dash: ["solid", "dash", "dot", "dashdot", "longdash", "longdashdot"][i] },
+        line: { width: 2.5, color: ["#2a5485", "#b43a32", "#3f7a55", "#7a63ad", "#a3742a", "#162235"][i], dash: ["solid", "dash", "dot", "dashdot", "longdash", "longdashdot"][i] },
         hovertemplate: "플레이트까지 %{x:.1f} ft<br>간격 %{y:.1f} cm<extra>%{fullData.name}</extra>" };
     }),
     layout: { ...axes("홈플레이트까지 거리 (ft)", "두 공의 간격 (cm)"), xaxis: { ...axes("홈플레이트까지 거리 (ft)", "").xaxis, autorange: "reversed" },
       showlegend: true, legend: { orientation: "h", y: -0.32 },
-      shapes: [{ type: "line", x0: depth / FEET_TO_M, x1: depth / FEET_TO_M, yref: "paper", y0: 0, y1: 1, line: { color: "#b0231d", dash: "dot", width: 1.5 } }],
-      annotations: [{ x: depth / FEET_TO_M, yref: "paper", y: 1, text: "기준 거리", showarrow: false, xanchor: "left", xshift: 5, font: { color: "#b0231d", size: 11 } }] },
+      shapes: [{ type: "line", x0: depth / FEET_TO_M, x1: depth / FEET_TO_M, yref: "paper", y0: 0, y1: 1, line: { color: "#8f2b24", dash: "dot", width: 1.5 } }],
+      annotations: [{ x: depth / FEET_TO_M, yref: "paper", y: 1, text: "기준 거리", showarrow: false, xanchor: "left", xshift: 5, font: { color: "#8f2b24", size: 11 } }] },
   }), [pairs, plane, depth]);
   const scatter = (pick, label) => groups.map((g, i) => {
     const points = g.rows.map(pick).filter(Boolean);
@@ -99,7 +99,7 @@ function Details({ groups, items, plane, depth }) {
   });
   const release = useMemo(() => ({ data: scatter((p) => p.release, "릴리스"), layout: { ...axes("좌우 (cm)", "높이 (cm)"), showlegend: true } }), [groups]); // eslint-disable-line react-hooks/exhaustive-deps
   const plate = useMemo(() => ({ data: scatter((p) => p.plate, "플레이트"), layout: { ...axes("좌우 (cm)", "높이 (cm)"), showlegend: true,
-    shapes: [{ type: "rect", x0: -21.59, x1: 21.59, y0: 46, y1: 107, line: { color: "#173f8f", width: 2 } }] } }), [groups]); // eslint-disable-line react-hooks/exhaustive-deps
+    shapes: [{ type: "rect", x0: -21.59, x1: 21.59, y0: 46, y1: 107, line: { color: "#1e3f68", width: 2 } }] } }), [groups]); // eslint-disable-line react-hooks/exhaustive-deps
   return <div className="dashboard-grid">
     <Panel title="거리에 따른 두 공의 간격" className="span-12" note="같은 거리에서 잰 간격입니다. 왼쪽이 릴리스, 오른쪽이 홈플레이트입니다.">
       {pairs.length ? <Plot label="거리별 궤적 간격" {...curve} /> : <p className="state">비교할 투구가 2개 이상 필요합니다.</p>}

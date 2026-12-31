@@ -6,7 +6,7 @@ import { zoneCells, zoneShade } from "../components/ZoneMap.jsx";
 import { pitchColor, teamLabel } from "../components/shared.jsx";
 
 const W = 210, H = 297, M = 14, INNER = W - 2 * M;
-const ink = "#1d2b45", muted = "#51617c", navy = "#173f8f", blue = "#1f62d0", red = "#dc2f28", line = "#d3e4f6", soft = "#f2f8ff", yellow = "#ffc531";
+const ink = "#162235", muted = "#516075", navy = "#182b47", blue = "#2a5485", red = "#b43a32", line = "#dde3ec", soft = "#f2f5f9", accent = "#36557e";
 const num = (value, digits = 1, unit = "") => value == null ? "N/A" : `${Number(value).toFixed(digits)}${unit}`;
 const ascii = (text) => String(text).replace(/[–−—]/g, "-");
 const tick = (value) => Number.isInteger(value) ? String(value) : value.toFixed(1);
@@ -38,13 +38,13 @@ export async function buildReport(report, created = new Date()) {
     return Array.isArray(lines) ? lines.length * size * 0.3528 * 1.45 : size * 0.3528 * 1.45;
   };
   const box = (x, y, w, h, fill, stroke) => { if (fill) pdf.setFillColor(fill); if (stroke) pdf.setDrawColor(stroke).setLineWidth(0.25); pdf.roundedRect(x, y, w, h, 1.6, 1.6, fill && stroke ? "FD" : fill ? "F" : "S"); };
-  const title = (value, y, x = M, width = INNER) => { text(value, x, y, { size: 12, style: "bold", color: navy }); pdf.setDrawColor(yellow).setLineWidth(0.8).line(x, y + 2, x + Math.min(width, 16), y + 2); };
+  const title = (value, y, x = M, width = INNER) => { text(value, x, y, { size: 12, style: "bold", color: navy }); pdf.setDrawColor(accent).setLineWidth(0.8).line(x, y + 2, x + Math.min(width, 16), y + 2); };
   const dot = (type, x, y, r = 1.2) => { pdf.setFillColor(pitchColor(type)); pdf.circle(x, y, r, "F"); };
   const generated = created.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" });
 
   const header = (page, name) => {
-    pdf.setFillColor("#2368cf").rect(0, 0, W, 13, "F");
-    pdf.setFillColor(yellow).rect(0, 13, W, 1.4, "F");
+    pdf.setFillColor("#162740").rect(0, 0, W, 13, "F");
+    pdf.setFillColor(accent).rect(0, 13, W, 1.4, "F");
     text("PITCHFLOW", M, 8.6, { size: 12, style: "bold", color: "#ffffff" });
     text(`${player.name} · ${report.season} 시즌 · ${name}`, W - M, 8.4, { size: 8.5, color: "#ffffff", align: "right" });
     pdf.setDrawColor(line).setLineWidth(0.25).line(M, H - 14, W - M, H - 14);
@@ -59,7 +59,7 @@ export async function buildReport(report, created = new Date()) {
       if (item.type) dot(item.type, x + 2.4, top + height / 2);
       text(item.value ?? "", i ? x + widths[i] - 1.8 : x + (item.type ? 4.8 : 1.6), top + height * .67, { size, style, color: item.color ?? color, align: i ? "right" : "left" });
       x += widths[i]; }); };
-    pdf.setFillColor("#e6f0ff").rect(M, y, INNER, height, "F");
+    pdf.setFillColor("#edf2f8").rect(M, y, INNER, height, "F");
     place(head, y, "bold", navy);
     rows.forEach((row, r) => { const top = y + height * (r + 1); place(row, top, "normal", ink); pdf.setDrawColor(line).setLineWidth(.2).line(M, top + height, W - M, top + height); });
     return y + height * (rows.length + 1);
@@ -127,7 +127,7 @@ export async function buildReport(report, created = new Date()) {
   if (report.movement.length) {
     const span = Math.ceil(Math.max(20, ...report.movement.flatMap((m) => [Math.abs(m[0]), Math.abs(m[1])])) / 10) * 10;
     const [px, py] = frame(M + 106, y + 12, 70, 66, [-span, span], [-span, span], "좌우 cm (포수가 본 방향)", "상하 cm");
-    pdf.setDrawColor("#a6c4e6").setLineWidth(.3).line(px(0), py(-span), px(0), py(span)).line(px(-span), py(0), px(span), py(0));
+    pdf.setDrawColor("#c2ccda").setLineWidth(.3).line(px(0), py(-span), px(0), py(span)).line(px(-span), py(0), px(span), py(0));
     pdf.setDrawColor("#ffffff").setLineWidth(.15);
     for (const m of report.movement) { pdf.setFillColor(pitchColor(m[2])); pdf.circle(px(m[0]), py(m[1]), .95, "FD"); }
   } else text("운동 벡터가 없어 계산하지 않음", M + 98, y + 14, { size: 8.5, color: muted });

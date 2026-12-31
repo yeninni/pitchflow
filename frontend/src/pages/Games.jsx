@@ -75,7 +75,7 @@ function GameCharts({ league, game, score, pitches, innings, season, link }) {
   });
   if (smooth && pitcher && type) {
     const sample = selected.filter((row) => row.velocity_kmh != null);
-    scatter.push({ type: "scatter", mode: "lines", name: "최근 5구 평균", line: { color: "#173f8f", width: 2 }, x: sample.map((row) => row.sequence),
+    scatter.push({ type: "scatter", mode: "lines", name: "최근 5구 평균", line: { color: "#1e3f68", width: 2 }, x: sample.map((row) => row.sequence),
       y: sample.map((_, i) => i < 4 ? null : sample.slice(i - 4, i + 1).reduce((sum, row) => sum + row.velocity_kmh, 0) / 5) });
   }
   const jump = (point) => { if (point?.customdata) window.location.hash = link("/tracking", { season, game: game.game_id, pitch: point.customdata }); };

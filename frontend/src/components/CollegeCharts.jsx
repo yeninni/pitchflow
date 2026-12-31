@@ -4,7 +4,7 @@ import { callName, groupBy, pitchNames } from "../api/college.js";
 
 const zone = {
   x0: -21.59, x1: 21.59, y0: 46, y1: 107,
-  type: "rect", line: { color: "#173f8f", width: 2, dash: "dot" },
+  type: "rect", line: { color: "#1e3f68", width: 2, dash: "dot" },
 };
 const grid = [
   ...[1, 2].map((i) => ({ type: "line", x0: zone.x0 + (zone.x1 - zone.x0) * i / 3,
@@ -38,7 +38,7 @@ export function LocationChart({ rows, mode = "density", onReplay, selected, titl
   const heat = {
     type: "histogram2d", x: points.map((p) => p.plate[0]), y: points.map((p) => p.plate[1]),
     xbins: { start: -92, end: 92, size: 8 }, ybins: { start: -8, end: 168, size: 8 },
-    colorscale: [[0, "#f4f9ff"], [.25, "#ffd98a"], [.6, "#ff8a4a"], [1, "#c9231f"]],
+    colorscale: [[0, "#f2f5f9"], [.3, "#b9c9dc"], [.65, "#5c82ab"], [1, "#1e3f68"]],
     showscale: false, hovertemplate: "%{z}구<extra></extra>",
   };
   const dots = (mode === "sequence" ? [[null, points]] : [...byType]).map(([type, pitches]) => ({

@@ -1,5 +1,5 @@
 export const outcomeNames = { ball: "볼", called: "루킹 스트라이크", swinging: "헛스윙", foul: "파울", inplay: "인플레이", hbp: "몸에 맞는 공", other: "기타" };
-export const outcomeColors = { ball: "#a9cdf7", called: "#1f62d0", foul: "#ffc531", swinging: "#e8322c", inplay: "#37a84f", hbp: "#8b7768", other: "#c9d3e0" };
+export const outcomeColors = { ball: "#bfd0e3", called: "#2a5485", foul: "#c79a3c", swinging: "#b3443c", inplay: "#4f8a63", hbp: "#8a7a6c", other: "#c9d3e0" };
 export const metricNames = [
   ["release_distance_cm", "릴리스 거리", "cm", "두 투구가 손을 떠난 위치의 차이"],
   ["tunnel_distance_cm", "터널 거리", "cm", "기준 거리에서 두 공의 간격"],

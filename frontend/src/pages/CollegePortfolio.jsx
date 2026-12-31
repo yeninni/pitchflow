@@ -83,7 +83,7 @@ function CollegeOverview({ data, season, rows, seasonRows, team, setFilters, lin
       <Panel title="구단별 구속 비교" className="span-6" note={`${season} · 수비 당시 구단 · 실측값 기준`}>
         <Plot label="구단별 평균 구속" data={[{ type: "bar", x: teams.map((r) => collegeTeam(r.team)),
           y: teams.map((r) => r.average), customdata: teams.map((r) => r.samples),
-          marker: { color: teams.map((r) => r.team === team || !team ? mint : "#a9cdf7") },
+          marker: { color: teams.map((r) => r.team === team || !team ? mint : "#bfd0e3") },
           hovertemplate: "%{x} · %{y:.2f} km/h · %{customdata}구<extra></extra>" }]} layout={axes("수비 구단", "평균 구속 (km/h)")}
           onPick={(point) => point && setFilters({ team: teams[point.pointIndex]?.team })} />
       </Panel>

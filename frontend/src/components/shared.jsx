@@ -18,8 +18,8 @@ export function teamLabel(league, team) {
 }
 export const code = (pitchType) => pitchType ?? "미분류";
 export const pitchColor = (pitchType) => ({
-  FF: "#e8322c", FB: "#e8322c", KN: "#8b7768", SI: "#ff8a3c", FC: "#8a5fd6", SL: "#1f62d0", ST: "#56b0f0",
-  CU: "#f2b01e", KC: "#a8693c", CH: "#37a84f", FS: "#8ec63f", FO: "#8ec63f",
+  FF: "#b3443c", FB: "#b3443c", KN: "#8a7a6c", SI: "#c97a3e", FC: "#7a63ad", SL: "#2a5485", ST: "#5a8ab5",
+  CU: "#c79a3c", KC: "#9a6b48", CH: "#4f8a63", FS: "#86a35a", FO: "#86a35a",
 })[pitchType] ?? "#7d8ba3";
 export const pitchSymbol = (index) => ["circle", "diamond", "square", "cross", "x"][index % 5];
 
