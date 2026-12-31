@@ -42,7 +42,7 @@ function draw(canvas, points, index, pixels) {
     ctx.lineWidth = thickness;
     ctx.stroke();
   };
-  ctx.font = "12px SUIT, system-ui";
+  ctx.font = '12px "S-Core Dream", SUIT, system-ui';
   ctx.fillStyle = "#51617c";
   ctx.fillText("영상 y (px)", 12, 18);
   ctx.fillText("영상 x (px)", width - 78, height - 8);

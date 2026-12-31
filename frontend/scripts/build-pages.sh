@@ -32,10 +32,12 @@ mkdir "$output/third-party-licenses"
 for package in react react-dom scheduler plotly.js-dist-min three jspdf; do
   cp "$repo/frontend/node_modules/$package/LICENSE" "$output/third-party-licenses/$package.txt"
 done
+if [[ -f "$repo/frontend/src/assets/fonts/S-CoreDream-LICENSE.txt" ]]; then
+  cp "$repo/frontend/src/assets/fonts/S-CoreDream-LICENSE.txt" "$output/third-party-licenses/S-CoreDream.txt"
+fi
 if [[ -f "$repo/frontend/src/assets/fonts/SUIT-LICENSE.txt" ]]; then
   cp "$repo/frontend/src/assets/fonts/SUIT-LICENSE.txt" "$output/third-party-licenses/SUIT.txt"
 fi
-cp "$repo/frontend/src/assets/fonts/Jua-LICENSE.txt" "$output/third-party-licenses/Jua.txt"
 cp "$summary" "$output/summary.json"
 if [[ "$kbo_aggregates" == 1 ]]; then
   cp -r -- "$PITCHFLOW_KBO_AGGREGATES" "$output/kbo-aggregates"

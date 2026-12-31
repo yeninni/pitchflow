@@ -24,8 +24,8 @@ export function Plot({ data, layout, label, onPick, plotRef, className = "" }) {
       if (plotRef) plotRef.current = { Plotly, node };
       return Plotly.react(node, data, {
         paper_bgcolor: "#ffffff", plot_bgcolor: "#ffffff", autosize: true,
-        font: { color: chartText, family: "SUIT, Pretendard, system-ui", size: 11.5 },
-        margin: size, hoverlabel: { bgcolor: "#ffffff", bordercolor: "#a6c4e6", font: { color: "#1d2b45", family: "SUIT, Pretendard, system-ui", size: 12 } },
+        font: { color: chartText, family: "S-Core Dream, SUIT, Pretendard, system-ui", size: 11.5 },
+        margin: size, hoverlabel: { bgcolor: "#ffffff", bordercolor: "#a6c4e6", font: { color: "#1d2b45", family: "S-Core Dream, SUIT, Pretendard, system-ui", size: 12 } },
         legend: { orientation: "h", y: -0.2, font: { size: 11.5, color: "#46566f" } }, ...layout,
         xaxis: { ...axisStyle, ...layout.xaxis }, yaxis: { ...axisStyle, ...layout.yaxis },
       }, { displayModeBar: false, responsive: true, scrollZoom: Boolean(layout.scene) }).then(() => {

@@ -97,7 +97,7 @@ function drawProjection(canvas, tracks, time, projection, marker, positionAt) {
     ctx.stroke();
     ctx.setLineDash([]);
   };
-  ctx.font = "12px SUIT, system-ui";
+  ctx.font = '12px "S-Core Dream", SUIT, system-ui';
   ctx.fillStyle = "#51617c";
   ctx.fillText("높이 (m)", 12, 18);
   ctx.fillText(front ? "좌우 (m)" : "깊이 (m)", width - 61, height - 7);
